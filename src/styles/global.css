@@ -1,0 +1,630 @@
+/* ============================================================
+   GLOBAL — el trazo del lápiz rojo, sobre blanco
+   Tipografía masiva en caja de frase; el fondo recorre tonos
+   con el scroll; ni un elemento decorativo sin oficio.
+   ============================================================ */
+
+@import './fonts.css';
+@import './tokens.css';
+
+/* --- Base ------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+html.lenis {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+body {
+  overflow-x: clip;
+  background: var(--blanco);
+  color: var(--tinta);
+  font-family: var(--font);
+  font-size: var(--t-base);
+  line-height: 1.6;
+  font-kerning: normal;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* el lienzo que muta con el scroll */
+#fondo {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-fondo);
+  background: var(--blanco);
+  pointer-events: none;
+  transition: background-color 700ms var(--ease-inout);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #fondo {
+    transition: none;
+  }
+}
+
+/* sin JS no hay morphing: cada sección pinta su tono */
+html:not(.js) [data-bg='crema'] {
+  background: var(--crema);
+}
+
+html:not(.js) [data-bg='arena'] {
+  background: var(--arena);
+}
+
+html:not(.js) [data-bg='tinta'] {
+  background: var(--tinta-fondo);
+}
+
+::selection {
+  background: var(--selection-bg);
+  color: var(--selection-fg);
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+main {
+  overflow-x: clip;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* --- Utilidades ------------------------------------------- */
+.wrap {
+  max-width: 90rem;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.wrap-prosa {
+  max-width: 46rem;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: calc(var(--z-preloader) + 1);
+  padding: 10px 18px;
+  background: var(--tinta);
+  color: var(--blanco);
+  border-radius: var(--radio);
+  font-size: var(--t-sm);
+  text-decoration: none;
+  /* invisible salvo con foco de teclado: el clip evita que iOS lo
+     pinte durante el rebote del scroll (translateY solo no basta) */
+  clip-path: inset(50%);
+  transform: translateY(-72px);
+  transition: transform var(--dur-2) var(--ease-out);
+}
+
+.skip-link:focus-visible {
+  clip-path: none;
+  transform: translateY(0);
+}
+
+.seccion {
+  padding-block: var(--sp-seccion);
+  position: relative;
+}
+
+/* --- Tipos ------------------------------------------------- */
+h1,
+h2,
+h3 {
+  font-weight: 650;
+  line-height: 1.05;
+  letter-spacing: var(--track-display);
+  text-wrap: balance;
+}
+
+/* kicker: el trazo del lápiz antes de la palabra — en caja de frase */
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  font-size: var(--t-sm);
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--tinta-3);
+}
+
+.kicker::before {
+  content: '';
+  width: 1.4rem;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--lapiz);
+}
+
+.sec--tinta .kicker {
+  color: var(--tinta-3-ctx);
+}
+
+.lead {
+  font-size: var(--t-lg);
+  line-height: 1.55;
+  color: var(--tinta-2);
+  max-width: 62ch;
+  text-wrap: pretty;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+/* --- Acciones ----------------------------------------------- */
+.accion {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.5em;
+  font-size: var(--t-lg);
+  font-weight: 600;
+  color: inherit;
+  text-decoration: none;
+  position: relative;
+  transition: font-weight var(--dur-2) var(--ease-out);
+}
+
+.accion::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.18em;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--lapiz);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--dur-3) var(--ease-out-expo);
+}
+
+.accion:hover {
+  font-weight: 760;
+}
+
+.accion:hover::after {
+  transform: scaleX(1);
+}
+
+.accion .flecha {
+  font-weight: 480;
+  transition: translate var(--dur-2) var(--ease-out);
+}
+
+.accion:hover .flecha {
+  translate: 5px 0;
+}
+
+.accion-caja {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  padding: 0.9em 1.6em;
+  background: var(--tinta);
+  color: var(--blanco);
+  border: 0;
+  border-radius: 999px;
+  font-size: var(--t-sm);
+  font-weight: 650;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background var(--dur-2) var(--ease-out), translate var(--dur-2) var(--ease-out);
+}
+
+.accion-caja:hover {
+  background: var(--lapiz);
+  translate: 0 -2px;
+}
+
+.accion-caja:active {
+  translate: 0 0;
+}
+
+.enlace {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, currentColor 30%, transparent);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.22em;
+  transition: text-decoration-color var(--dur-1) linear, color var(--dur-1) linear;
+}
+
+.enlace:hover {
+  color: var(--lapiz-hondo);
+  text-decoration-color: var(--lapiz);
+}
+
+.sec--tinta .enlace:hover {
+  color: var(--blanco);
+}
+
+/* --- El momento oscuro: cada pieza sabe hablar sobre tinta ----- */
+.sec--tinta .lead,
+.sec--tinta .fila-meta,
+.sec--tinta .campo > label {
+  color: var(--tinta-3-ctx);
+}
+
+.sec--tinta .campo :is(input, textarea) {
+  border-bottom-color: var(--tinta-3-ctx);
+  color: var(--blanco);
+}
+
+.sec--tinta .campo :is(input, textarea):focus-visible {
+  border-bottom-color: var(--lapiz);
+}
+
+.sec--tinta .accion-caja {
+  background: var(--blanco);
+  color: var(--tinta);
+}
+
+.sec--tinta .accion-caja:hover {
+  background: var(--lapiz);
+  color: var(--blanco);
+}
+
+.sec--tinta .indice {
+  border-top-color: var(--blanco);
+}
+
+.sec--tinta .indice > li {
+  border-bottom-color: var(--linea-ctx);
+}
+
+/* --- Vidrio (rótulos sobre foto: transparencia con oficio) ---- */
+.vidrio {
+  background: var(--papel-alto);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  backdrop-filter: blur(16px) saturate(1.4);
+  box-shadow: inset 0 0 0 1px oklch(100% 0 0 / 0.45);
+}
+
+/* --- Revelados -------------------------------------------- */
+.js [data-split] {
+  opacity: 0.001;
+}
+
+/* el párrafo que se construye: las palabras arrancan apagadas */
+.js [data-words] {
+  opacity: 0.001;
+}
+
+.js [data-words].split-listo {
+  opacity: 1;
+}
+
+.js [data-words].split-listo .sw {
+  opacity: 0.13;
+}
+
+html:not(.js) [data-words],
+html:not(.js) [data-words] .sw {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js [data-words],
+  .js [data-words].split-listo .sw {
+    opacity: 1;
+  }
+}
+
+/* mientras el lienzo está en tinta, los CTAs sueltos siguen legibles */
+html[data-fondo='tinta'] main .accion {
+  color: var(--blanco);
+}
+
+.js [data-split].split-listo {
+  opacity: 1;
+}
+
+.js .reveal {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+.js .reveal.is-in {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity var(--dur-4) var(--ease-out) var(--reveal-delay, 0ms),
+    transform var(--dur-4) var(--ease-out) var(--reveal-delay, 0ms);
+}
+
+/* --- Índices numerados ---------------------------------------- */
+.indice {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border-top: 1.5px solid var(--tinta);
+}
+
+.indice > li {
+  border-bottom: 1px solid var(--linea);
+}
+
+.fila {
+  display: grid;
+  grid-template-columns: 3.2rem 1fr auto;
+  align-items: baseline;
+  gap: var(--sp-md);
+  padding-block: 1.3rem;
+  text-decoration: none;
+  color: inherit;
+}
+
+.fila-num {
+  font-size: var(--t-sm);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--tinta-3);
+  transition: color var(--dur-1) linear;
+}
+
+.fila-titulo {
+  font-size: var(--t-xl);
+  font-weight: 540;
+  line-height: 1.18;
+  letter-spacing: -0.015em;
+  max-width: 30ch;
+  text-wrap: balance;
+  transition: font-weight var(--dur-3) var(--ease-out);
+}
+
+.fila-meta {
+  font-size: var(--t-xs);
+  color: var(--tinta-3);
+  font-weight: 600;
+}
+
+li:hover > .fila .fila-num,
+.fila:hover .fila-num {
+  color: var(--lapiz);
+}
+
+li:hover > .fila .fila-titulo,
+.fila:hover .fila-titulo {
+  font-weight: 720;
+}
+
+/* la flecha se asoma con el hover, dibujada en lápiz */
+.fila-titulo::after {
+  content: '→';
+  display: inline-block;
+  margin-left: 0.45em;
+  font-weight: 480;
+  color: var(--lapiz);
+  opacity: 0;
+  translate: -8px 0;
+  transition: opacity var(--dur-2) linear, translate var(--dur-3) var(--ease-out-expo);
+}
+
+li:hover > .fila .fila-titulo::after,
+.fila:hover .fila-titulo::after {
+  opacity: 1;
+  translate: 0 0;
+}
+
+@media (max-width: 40rem) {
+  .fila {
+    grid-template-columns: 2.4rem 1fr;
+  }
+
+  .fila-meta {
+    grid-column: 2;
+  }
+}
+
+/* --- Formulario de papel ------------------------------------ */
+.campo {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.campo > label {
+  font-size: var(--t-sm);
+  font-weight: 600;
+  color: var(--tinta-3);
+}
+
+.campo :is(input, textarea) {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  border-bottom: 1.5px solid var(--tinta-3);
+  border-radius: 0;
+  padding: 0.55em 0.1em;
+  font-size: var(--t-lg);
+  font-weight: 480;
+  transition: border-color var(--dur-2) var(--ease-out);
+}
+
+.campo :is(input, textarea)::placeholder {
+  color: color-mix(in oklab, var(--tinta-3) 55%, transparent);
+}
+
+.campo :is(input, textarea):focus-visible {
+  outline: none;
+  border-bottom-color: var(--lapiz);
+}
+
+.campo[data-error='true'] > label {
+  color: var(--lapiz-hondo);
+}
+
+.campo[data-error='true'] :is(input, textarea) {
+  border-bottom-color: var(--lapiz);
+}
+
+.campo-err {
+  font-size: var(--t-xs);
+  color: var(--lapiz-hondo);
+  min-height: 1.2em;
+  visibility: hidden;
+}
+
+.campo[data-error='true'] .campo-err {
+  visibility: visible;
+}
+
+/* --- Marquee --------------------------------------------------- */
+.marquee {
+  overflow: clip;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.marquee-pista {
+  display: inline-flex;
+  gap: 3rem;
+  padding-right: 3rem;
+  animation: marquee 28s linear infinite;
+  will-change: transform;
+}
+
+.marquee:hover .marquee-pista {
+  animation-play-state: paused;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* --- Cursor propio ------------------------------------------ */
+.cursor-punto,
+.cursor-aro {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: var(--z-cursor);
+  pointer-events: none;
+  border-radius: 50%;
+  translate: -50% -50%;
+}
+
+.cursor-punto {
+  width: 8px;
+  height: 8px;
+  background: var(--lapiz);
+}
+
+.cursor-aro {
+  width: 38px;
+  height: 38px;
+  border: 1.5px solid color-mix(in oklab, var(--lapiz) 65%, transparent);
+  transition: width var(--dur-2) var(--ease-out), height var(--dur-2) var(--ease-out),
+    background var(--dur-2) var(--ease-out), opacity var(--dur-2) linear;
+}
+
+html[data-cursor='accion'] .cursor-aro {
+  width: 64px;
+  height: 64px;
+  background: color-mix(in oklab, var(--lapiz) 12%, transparent);
+}
+
+html[data-cursor='texto'] .cursor-aro {
+  opacity: 0;
+}
+
+@media (pointer: coarse) {
+  .cursor-punto,
+  .cursor-aro {
+    display: none;
+  }
+}
+
+html.has-cursor,
+html.has-cursor a,
+html.has-cursor button,
+html.has-cursor [role='button'],
+html.has-cursor input,
+html.has-cursor textarea,
+html.has-cursor label {
+  cursor: none;
+}
+
+/* --- Movimiento reducido / sin JS ----------------------------- */
+html:not(.js) [data-split],
+html:not(.js) .reveal {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js [data-split] {
+    opacity: 1;
+  }
+
+  .js .reveal {
+    opacity: 0;
+    transform: none;
+  }
+
+  .js .reveal.is-in {
+    transition: opacity 200ms linear;
+  }
+
+  .marquee-pista {
+    animation: none;
+  }
+
+  .cursor-punto,
+  .cursor-aro {
+    display: none;
+  }
+
+  html.has-cursor,
+  html.has-cursor a,
+  html.has-cursor button {
+    cursor: auto;
+  }
+}

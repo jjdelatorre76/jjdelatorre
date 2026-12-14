@@ -1,0 +1,76 @@
+---
+/**
+ * Hueco reservado para material que aún no ha llegado (fotos en alta, logos,
+ * la pieza animada del libro…). Se ve, ocupa su sitio real y dice qué falta,
+ * para que nadie confunda «pendiente» con «roto» y para que el maquetado ya
+ * esté resuelto cuando llegue el archivo definitivo.
+ */
+import { t, type Locale } from '@/i18n/designed';
+
+interface Props {
+  locale: Locale;
+  /** qué material concreto falta, p. ej. "Fotografías oficiales en alta" */
+  que: string;
+  /** proporción del hueco: '16/9', '3/2', '1/1'… */
+  ratio?: string;
+}
+
+const { locale, que, ratio = '3 / 2' } = Astro.props;
+const d = t(locale);
+---
+
+<div class="hueco" style={`aspect-ratio: ${ratio}`} role="note">
+  <span class="hueco-marca" aria-hidden="true">◻</span>
+  <p class="hueco-que">{que}</p>
+  <p class="hueco-nota">{d.archivo.pendienteMaterial}</p>
+</div>
+
+<style>
+  .hueco {
+    display: grid;
+    place-content: center;
+    gap: 0.35rem;
+    padding: var(--sp-md);
+    text-align: center;
+    border-radius: var(--radio-foto);
+    border: 1.5px dashed color-mix(in oklab, var(--tinta) 26%, transparent);
+    background: repeating-linear-gradient(
+      -45deg,
+      transparent 0 10px,
+      color-mix(in oklab, var(--tinta) 4%, transparent) 10px 20px
+    );
+  }
+
+  .hueco-marca {
+    font-size: var(--t-lg);
+    color: var(--tinta-3);
+    line-height: 1;
+  }
+
+  .hueco-que {
+    font-size: var(--t-sm);
+    font-weight: 650;
+    color: var(--tinta-2);
+    max-width: 26ch;
+    margin-inline: auto;
+  }
+
+  .hueco-nota {
+    font-size: var(--t-xs);
+    color: var(--tinta-3);
+    letter-spacing: 0.02em;
+  }
+
+  :global(.sec--tinta) .hueco {
+    border-color: color-mix(in oklab, var(--blanco) 30%, transparent);
+    background: repeating-linear-gradient(
+      -45deg,
+      transparent 0 10px,
+      color-mix(in oklab, var(--blanco) 6%, transparent) 10px 20px
+    );
+  }
+
+  :global(.sec--tinta) .hueco-que { color: var(--tinta-2-ctx); }
+  :global(.sec--tinta) .hueco-nota,
+  :global(.sec--tinta) .hueco-marca { color: var(--tinta-3-ctx); }
+</style>

@@ -1,0 +1,15 @@
+---
+/* OCULTO (sep 2026): el guion bajo lo saca del build. El equipo de JJ lo
+   reactivará cuando Cami cierre el manual de marca y lleguen los assets.
+   Para publicarlo: renombrar a prensa.astro y restaurar los enlaces del
+   menú, el pie, Noticias y Escenarios. */
+import Base from '@/layouts/Base.astro';
+import PrensaView from '@/components/PrensaView.astro';
+import { t } from '@/i18n/designed';
+
+const d = t('es');
+---
+
+<Base locale="es" title={d.meta.prensaTitle} description={d.meta.prensaDescription} path="/prensa">
+  <PrensaView locale="es" />
+</Base>

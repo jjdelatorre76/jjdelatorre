@@ -1,0 +1,536 @@
+{
+  "_": "Única fuente de datos biográficos y cifras. Si un dato cambia, cambia aquí.",
+  "updated": 2026,
+  "cifras": {
+    "anios": "20+",
+    "continentes": 4,
+    "paises": "20+",
+    "startups": 3,
+    "inversiones": 14,
+    "mentorias": "150+",
+    "keynotes": "100+",
+    "equipoRaven": "200+"
+  },
+  "empresas": [
+    "IBM",
+    "Orange",
+    "TeliaSonera",
+    "Etisalat",
+    "Booz & Company"
+  ],
+  "reconocimientoUnico": "Silver Award · Nonfiction Book Awards",
+  "asientos": [
+    {
+      "num": "01",
+      "rol": "El directivo",
+      "linea1": "IBM, Orange, TeliaSonera, Etisalat, Booz & Company. Veinte países.",
+      "linea2": "Aprendí cómo piensan las grandes organizaciones — y por qué les cuesta tanto cambiar.",
+      "img": "dubai",
+      "en": {
+        "rol": "The executive",
+        "linea1": "IBM, Orange, TeliaSonera, Etisalat, Booz & Company. Twenty countries.",
+        "linea2": "I learned how large organizations think — and why change is so hard for them."
+      }
+    },
+    {
+      "num": "02",
+      "rol": "El fundador",
+      "linea1": "Tres startups creadas y vendidas.",
+      "linea2": "Aprendí que el cambio no se aprueba en comité: se decide y se ejecuta, casi siempre con miedo.",
+      "img": "santiago",
+      "en": {
+        "rol": "The founder",
+        "linea1": "Three startups founded and sold.",
+        "linea2": "I learned that change isn’t approved in committee: it’s decided and executed, almost always with fear."
+      }
+    },
+    {
+      "num": "03",
+      "rol": "El mentor e inversor",
+      "linea1": "150+ compañías mentorizadas, 14 inversiones ángel, dos aceleradoras creadas de cero — la primera incubadora TIC de Arabia Saudí entre ellas.",
+      "linea2": "Aprendí que la generosidad escala mejor que el consejo.",
+      "img": "riad",
+      "en": {
+        "rol": "The mentor and investor",
+        "linea1": "150+ companies mentored, 14 angel investments, two accelerators built from scratch — Saudi Arabia’s first ICT incubator among them.",
+        "linea2": "I learned that generosity scales better than advice."
+      }
+    },
+    {
+      "num": "04",
+      "rol": "El autor y la voz",
+      "linea1": "Un libro premiado, 100+ escenarios, columnas y asesorías a la ONU y la OCDE.",
+      "linea2": "Aprendí que una idea solo transforma si quien la escucha sale con herramientas.",
+      "img": "escenario",
+      "en": {
+        "rol": "The author and the voice",
+        "linea1": "An award-winning book, 100+ stages, columns, and advisory work for the UN and the OECD.",
+        "linea2": "I learned that an idea only transforms when the person hearing it leaves with tools."
+      }
+    }
+  ],
+  "historia": [
+    {
+      "lugar": "Chile",
+      "titulo": "El ingeniero que hacía preguntas raras",
+      "cuerpo": "Ingeniería Industrial en la Universidad Adolfo Ibáñez. Las becas y los primeros premios me enseñaron pronto que el esfuerzo abre puertas — pero fue la curiosidad la que decidió cuáles cruzar.",
+      "img": "santiago",
+      "en": {
+        "lugar": "Chile",
+        "titulo": "The engineer who asked strange questions",
+        "cuerpo": "Industrial Engineering at Universidad Adolfo Ibáñez. Scholarships and early awards taught me quickly that effort opens doors — but it was curiosity that decided which ones to walk through."
+      }
+    },
+    {
+      "lugar": "Europa",
+      "titulo": "El salto deliberado",
+      "cuerpo": "MBA en INSEAD, donde presidí el Club de Emprendedores y gané el Eli Lilly Innovation Award. Primera gran decisión de diseño: salir de la trayectoria cómoda para mezclarme con el mundo. Luego Booz & Company y Orange — el premio André Cloud de excelencia me confirmó algo incómodo: era bueno en el mundo corporativo, y eso era precisamente el riesgo de quedarme para siempre.",
+      "img": "paris",
+      "en": {
+        "lugar": "Europe",
+        "titulo": "The deliberate leap",
+        "cuerpo": "MBA at INSEAD, where I chaired the Entrepreneurs Club and won the Eli Lilly Innovation Award. My first big design decision: leave the comfortable path to mix with the world. Then Booz & Company and Orange — the André Cloud excellence award confirmed something uncomfortable: I was good in the corporate world, and that was precisely the risk of staying forever."
+      }
+    },
+    {
+      "lugar": "Oriente Medio",
+      "titulo": "Donde aprendí a hacer lo imposible",
+      "cuerpo": "Etisalat —un portafolio de 8.200 millones de dólares y operaciones en 10 países africanos— e Intigral, donde lancé productos para millones de usuarios. Y la decisión de la que más orgulloso estoy: crear InspireU, la primera incubadora TIC de Arabia Saudí, y Afkar.me, el primer acelerador 360 de Oriente Medio. Nadie creía que se pudiera hacer allí. Esa es la definición exacta de mi trabajo desde entonces.",
+      "img": "riad",
+      "en": {
+        "lugar": "Middle East",
+        "titulo": "Where I learned to do the impossible",
+        "cuerpo": "Etisalat — an $8.2 billion portfolio and operations in 10 African countries — and Intigral, where I launched products for millions of users. And the decision I’m proudest of: creating InspireU, Saudi Arabia’s first ICT incubator, and Afkar.me, the Middle East’s first 360 accelerator. Nobody believed it could be done there. That is the exact definition of my work ever since."
+      }
+    },
+    {
+      "lugar": "Dubái",
+      "titulo": "El traductor entre dos mundos",
+      "cuerpo": "Partner y líder de Transformación Digital en IBM para Oriente Medio, África y Turquía. Mi trabajo era traducir: entre la tecnología y el negocio, entre el cuartel general y el mercado, entre lo que las empresas decían querer y lo que de verdad necesitaban decidir.",
+      "img": "dubai",
+      "en": {
+        "lugar": "Dubai",
+        "titulo": "The translator between two worlds",
+        "cuerpo": "Partner and Digital Transformation lead at IBM for the Middle East, Africa and Turkey. My job was to translate: between technology and business, between headquarters and the market, between what companies said they wanted and what they really needed to decide."
+      }
+    },
+    {
+      "lugar": "Chile, otra vez",
+      "titulo": "La vuelta con propósito",
+      "cuerpo": "Tras casi dos décadas fuera, volví con una idea fija: traer todo ese know-how a América Latina. En 2022 fundé Raven para hacerlo. Hoy Raven tiene vida y equipo propios — y un capítulo propio en esta web.",
+      "img": "santiago",
+      "en": {
+        "lugar": "Chile, again",
+        "titulo": "Coming back with a purpose",
+        "cuerpo": "After almost two decades abroad, I came back with one fixed idea: bring all that know-how to Latin America. In 2022 I founded Raven to do it. Today Raven has a life and a team of its own — and a chapter of its own on this site."
+      }
+    },
+    {
+      "lugar": "Madrid",
+      "titulo": "El nodo",
+      "cuerpo": "Hoy vivo en Madrid, el punto exacto donde Europa y Latinoamérica diseñan juntas. Desde aquí escribo, subo a escenarios, asesoro e invierto. Y sigo coleccionando cruces.",
+      "img": "madrid",
+      "en": {
+        "lugar": "Madrid",
+        "titulo": "The hub",
+        "cuerpo": "Today I live in Madrid, the exact point where Europe and Latin America design together. From here I write, take the stage, advise and invest. And I keep collecting crossroads."
+      }
+    }
+  ],
+  "talks": [
+    {
+      "num": "01",
+      "titulo": "Transformation. Designed.",
+      "cuerpo": "La tesis del libro en directo: por qué toda transformación exitosa es, en el fondo, un reto de diseño — y cómo reencuadrar el cambio para construir organizaciones que no sobreviven a la disrupción: la crean.",
+      "specs": "60–90 min · Estrategia, liderazgo · Boards y comités de dirección",
+      "en": {
+        "titulo": "Transformation. Designed.",
+        "cuerpo": "The book’s thesis, live: why every successful transformation is, at heart, a design challenge — and how to reframe change to build organizations that don’t survive disruption: they create it.",
+        "specs": "60–90 min · Strategy, leadership · Boards and executive committees"
+      }
+    },
+    {
+      "num": "02",
+      "titulo": "La trampa de la transformación digital.",
+      "cuerpo": "El error más caro: tratarla como un proyecto de tecnología. Los cinco patrones organizativos que garantizan el fracaso y los comportamientos de liderazgo que de verdad mueven la aguja.",
+      "specs": "45–60 min · Digital, cultura",
+      "en": {
+        "titulo": "The digital transformation trap.",
+        "cuerpo": "The most expensive mistake: treating it as a technology project. The five organizational patterns that guarantee failure and the leadership behaviors that truly move the needle.",
+        "specs": "45–60 min · Digital, culture"
+      }
+    },
+    {
+      "num": "03",
+      "titulo": "El diseño no es un departamento.",
+      "cuerpo": "Cómo las compañías más innovadoras del mundo convirtieron el diseño en capacidad organizativa — y cómo un CEO incorpora esa cultura en cada función.",
+      "specs": "45–60 min · Innovación, cultura",
+      "en": {
+        "titulo": "Design is not a department.",
+        "cuerpo": "How the world’s most innovative companies turned design into an organizational capability — and how a CEO builds that culture into every function.",
+        "specs": "45–60 min · Innovation, culture"
+      }
+    },
+    {
+      "num": "04",
+      "titulo": "Liderar lo que no se puede predecir.",
+      "cuerpo": "Veinte años dirigiendo equipos en Latinoamérica, Europa, África y Oriente Medio, destilados en marcos para navegar la ambigüedad, alinear culturas distintas y tomar decisiones que se sostienen.",
+      "specs": "30–60 min · Liderazgo",
+      "en": {
+        "titulo": "Leading what can’t be predicted.",
+        "cuerpo": "Twenty years leading teams across Latin America, Europe, Africa and the Middle East, distilled into frameworks to navigate ambiguity, align different cultures and make decisions that hold.",
+        "specs": "30–60 min · Leadership"
+      }
+    }
+  ],
+  "escenariosDonde": "Volcano Innovation Summit · Disrupt Fest LATAM · Hangar360 · ETM Day · Genesys CX Executive Summit · IAB Conecta · YPO · Innova Summit",
+  "capitulos": [
+    {
+      "num": "01",
+      "titulo": "El impacto y el conductor",
+      "cuerpo": "Por qué la tecnología rompió los negocios tradicionales — y por qué el diseño, no la tecnología, es el verdadero conductor de la transformación.",
+      "en": {
+        "titulo": "The impact and the driver",
+        "cuerpo": "Why technology broke traditional businesses — and why design, not technology, is the real driver of transformation."
+      }
+    },
+    {
+      "num": "02",
+      "titulo": "Un nuevo comienzo",
+      "cuerpo": "Digitización, digitalización, transformación y disrupción no son sinónimos. Confundirlos cuesta millones.",
+      "en": {
+        "titulo": "A new beginning",
+        "cuerpo": "Digitization, digitalization, transformation and disruption are not synonyms. Confusing them costs millions."
+      }
+    },
+    {
+      "num": "03",
+      "titulo": "El diseño importa",
+      "cuerpo": "De la Revolución Industrial a hoy: cómo el diseño pasó de la estética a la experiencia — y al balance.",
+      "en": {
+        "titulo": "Design matters",
+        "cuerpo": "From the Industrial Revolution to today: how design moved from aesthetics to experience — and to the bottom line."
+      }
+    },
+    {
+      "num": "04",
+      "titulo": "Diseñar experiencias",
+      "cuerpo": "Del producto al usuario: los fundamentos de los negocios basados en experiencia.",
+      "en": {
+        "titulo": "Designing experiences",
+        "cuerpo": "From product to user: the foundations of experience-based businesses."
+      }
+    },
+    {
+      "num": "05",
+      "titulo": "Entregar la transformación",
+      "cuerpo": "El marco completo: alinear propósito de negocio y experiencia de cliente, y ejecutar.",
+      "en": {
+        "titulo": "Delivering the transformation",
+        "cuerpo": "The full framework: aligning business purpose and customer experience, and executing."
+      }
+    },
+    {
+      "num": "06",
+      "titulo": "Casos y toolkit",
+      "cuerpo": "Las compañías que lo hicieron, y las herramientas para que tú lo hagas.",
+      "en": {
+        "titulo": "Cases and toolkit",
+        "cuerpo": "The companies that did it, and the tools for you to do it."
+      }
+    }
+  ],
+  "ideas": [
+    {
+      "num": "01",
+      "linea": "Leadership. Designed.",
+      "titulo": "La IA en tres niveles: eficiencia, experiencia, modelo de negocio. Solo el tercero asegura tu supervivencia."
+    },
+    {
+      "num": "02",
+      "linea": "Business. Designed.",
+      "titulo": "Lo que aprendí montando una incubadora donde nadie creía posible montarla."
+    },
+    {
+      "num": "03",
+      "linea": "Careers. Designed.",
+      "titulo": "Tu carrera también es un producto: deja de gestionarla como un currículum."
+    },
+    {
+      "num": "04",
+      "linea": "Countries. Designed.",
+      "titulo": "Los próximos cuatro años de la IA decidirán la década de Chile. Y de España."
+    },
+    {
+      "num": "05",
+      "linea": "Business. Designed.",
+      "titulo": "Cinco patrones que garantizan el fracaso de una transformación (los he visto de cerca)."
+    },
+    {
+      "num": "06",
+      "linea": "Leadership. Designed.",
+      "titulo": "Por qué el mentor es el modelo de liderazgo que la IA no puede sustituir."
+    }
+  ],
+  "lineasEditoriales": [
+    {
+      "nombre": "Leadership. Designed.",
+      "des": "Decisiones, equipos y la cabeza del líder en tiempos de IA.",
+      "en": {
+        "des": "Decisions, teams and the leader’s mind in the age of AI."
+      }
+    },
+    {
+      "nombre": "Business. Designed.",
+      "des": "Modelos de negocio, disrupción, tecnología con resultado.",
+      "en": {
+        "des": "Business models, disruption, technology that delivers results."
+      }
+    },
+    {
+      "nombre": "Countries. Designed.",
+      "des": "IA y competitividad, Chile, el eje Madrid–Latam. Las columnas en La Tercera viven aquí.",
+      "en": {
+        "des": "AI and competitiveness, Chile, the Madrid–Latam axis. The columns in La Tercera live here."
+      }
+    }
+  ],
+  "familia": {
+    "esposa": "María",
+    "hijos": [
+      "Cayetano",
+      "Borja",
+      "Arantxa"
+    ]
+  },
+  "links": {
+    "email": "contact@jjdelatorre.co",
+    "linkedin": "https://www.linkedin.com/in/delatorrejj/",
+    "amazon": "https://www.amazon.com/Transformation-Designed-Juan-Jose-Torre-ebook/dp/B0FS8NQNWP/",
+    "ballast": "https://www.ballastbooks.com/ballast-bookstore/transformation-designed",
+    "raven": "https://raven.inc",
+    "spotify": "https://open.spotify.com/show/1Kc4ilyEEYcXhEB72HcXUx",
+    "x": "https://x.com/delatorreJJ",
+    "instagram": "https://www.instagram.com/juanjodelatorre/",
+    "speakerReel": "https://www.youtube.com/watch?v=--2k6ADMEu0"
+  },
+  "premios": [
+    {
+      "nombre": "Silver Award · Nonfiction Book Awards (EE. UU.)",
+      "nombreEn": "Silver Award · Nonfiction Book Awards USA",
+      "anio": "2025",
+      "anioEn": "2025",
+      "texto": "Transformation. Designed. reconocido con el Silver Award de la Nonfiction Authors Association.",
+      "textoEn": "Transformation. Designed. recognized with a Silver Award by the Nonfiction Authors Association."
+    },
+    {
+      "nombre": "Top 18 Global Digital Transformation Leaders · VICE y HPE",
+      "nombreEn": "Top 18 Global Digital Transformation Leaders · VICE & HPE",
+      "anio": "2016",
+      "anioEn": "2016",
+      "texto": "Reconocido como uno de los 18 líderes globales en transformación digital a seguir.",
+      "textoEn": "Recognized as one of 18 global leaders in digital transformation to follow."
+    },
+    {
+      "nombre": "Premio LA RAZÓN (España) · Raven",
+      "nombreEn": "LA RAZÓN Spain Award · Raven",
+      "anio": "2025",
+      "anioEn": "2025",
+      "texto": "Raven se convirtió en la primera empresa chilena en recibir el premio a la Compañía Tecnológica Líder en Desarrollo de Negocios.",
+      "textoEn": "Raven became the first Chilean company to receive the Leading Technology Company in Business Development Award."
+    },
+    {
+      "nombre": "AI World Series Awards · Raven AI",
+      "nombreEn": "AI World Series Awards · Raven AI",
+      "anio": "2024 y 2025",
+      "anioEn": "2024 & 2025",
+      "texto": "Raven fue la única finalista latinoamericana dos años consecutivos con Raven AI.",
+      "textoEn": "Raven was the only Latin American finalist for two consecutive years with Raven AI."
+    },
+    {
+      "nombre": "Global Power Leaders · Londres",
+      "nombreEn": "Global Power Leaders · London",
+      "anio": "2024 y 2025",
+      "anioEn": "2024 & 2025",
+      "texto": "Seleccionado para el Leadership Conclave de Global Power Leaders en la House of Lords de Londres.",
+      "textoEn": "Selected for the Global Power Leaders Leadership Conclave at the House of Lords in London."
+    },
+    {
+      "nombre": "Global Leadership Conclave · Dubái",
+      "nombreEn": "Global Leadership Conclave · Dubai",
+      "anio": "2023",
+      "anioEn": "2023",
+      "texto": "Reconocido como Global Inspiring Leader en el 11.º Global Leadership Conclave.",
+      "textoEn": "Recognized as a Global Inspiring Leader at the 11th Global Leadership Conclave."
+    }
+  ],
+  "eventos": [
+    {
+      "nombre": "Volcano Innovation Summit",
+      "lugar": "Antigua Guatemala",
+      "lugarEn": "Antigua, Guatemala",
+      "anio": "2024 · 2025",
+      "img": "volcano-summit-2025",
+      "url": "https://www.youtube.com/watch?v=epLgPIJbjnQ",
+      "tipo": "youtube"
+    },
+    {
+      "nombre": "Disrupt Fest LATAM",
+      "lugar": "Ciudad de Guatemala",
+      "lugarEn": "Guatemala City",
+      "anio": "2025",
+      "img": "disrupt-fest-2025",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7391210954467790848/",
+      "tipo": "linkedin"
+    },
+    {
+      "nombre": "Hangar360",
+      "lugar": "Valencia, España",
+      "lugarEn": "Valencia, Spain",
+      "anio": "2025",
+      "img": "hangar-valencia-360",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7384694200593829889/",
+      "tipo": "linkedin"
+    },
+    {
+      "nombre": "ETM Day",
+      "lugar": "Santiago de Chile",
+      "lugarEn": "Santiago, Chile",
+      "anio": "2025",
+      "img": "etm-day-2025",
+      "url": "https://www.youtube.com/shorts/l6-WK0YNcio",
+      "tipo": "youtube"
+    },
+    {
+      "nombre": "Genesys CX Executive Summit",
+      "lugar": "Chile",
+      "lugarEn": "Chile",
+      "anio": "2025",
+      "img": "genesys-cx-summit-chile",
+      "url": "https://www.youtube.com/watch?v=od2CIRMqtNg",
+      "tipo": "youtube"
+    },
+    {
+      "nombre": "Genesys Executive Roundtable",
+      "lugar": "Quito, Ecuador",
+      "lugarEn": "Quito, Ecuador",
+      "anio": "2025",
+      "img": "genesys-roundtable-ecuador",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7321214533975355393/",
+      "tipo": "linkedin"
+    },
+    {
+      "nombre": "Construyendo el Futuro Digital · Holcim y Disensa",
+      "nombreEn": "Construyendo el Futuro Digital · Holcim & Disensa",
+      "lugar": "Costa Rica · en línea",
+      "lugarEn": "Costa Rica · online",
+      "anio": "2025",
+      "img": "holcim-dicensa",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7379218175457959936/",
+      "tipo": "linkedin"
+    },
+    {
+      "nombre": "YPO Innova-T Latam",
+      "lugar": "Ecuador",
+      "lugarEn": "Ecuador",
+      "anio": "2024",
+      "img": "innova-t-latam",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7254122870090403840/",
+      "tipo": "linkedin"
+    },
+    {
+      "nombre": "IAB Conecta",
+      "lugar": "México",
+      "lugarEn": "Mexico",
+      "anio": "2024",
+      "img": "iab-conecta-mexico",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7203852915050999809/",
+      "tipo": "linkedin"
+    },
+    {
+      "nombre": "Innova Summit",
+      "lugar": "Chile",
+      "lugarEn": "Chile",
+      "anio": "2023",
+      "img": "innova-summit",
+      "url": "https://www.instagram.com/p/CwqiLxMpA-I/",
+      "tipo": "instagram"
+    }
+  ],
+  "testimonios": [
+    {
+      "cita": "One of the best conferences I attended was by Juan Jose de la Torre where I learned that disruption does not come out of nowhere. There is always a starting point to generate a meaningful change in the market, and when disruption arrives, it doesn’t end there—the curve eventually returns to the starting point again.",
+      "nombre": "Emily Alejandra Munguía Saravia",
+      "cargo": "Voluntaria y asistente",
+      "cargoEn": "Volunteer and attendee",
+      "contexto": "volcano",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7375878718159814656/",
+      "destacado": true
+    },
+    {
+      "cita": "I truly loved Juan Jose de la Torre’s full presentation at YPO. It was highly inspiring and packed with extremely valuable insights. Excellent!",
+      "nombre": "Nicolette Sharp",
+      "cargo": "Founder / CEO at Prime 8 Consulting & CEO Delightful Communications",
+      "lugar": "Estados Unidos · Seattle",
+      "lugarEn": "United States · Seattle",
+      "contexto": "ypo"
+    },
+    {
+      "cita": "I would give JJ’s talk the highest rating. It was extremely valuable to understand the current reality. In a future session, I would love to explore in more depth the evolution of business models through AI.",
+      "nombre": "Felipe Barriga",
+      "lugar": "Chile · Santiago",
+      "lugarEn": "Chile · Santiago",
+      "contexto": "ypo"
+    },
+    {
+      "cita": "I am very likely to apply the concepts JJ presented in my business. I found his explanation of the waves in the digital revolution particularly disruptive.",
+      "nombre": "Mauricio Vásquez",
+      "cargo": "Operations Manager at Correos de Chile",
+      "lugar": "Chile · Santiago",
+      "lugarEn": "Chile · Santiago",
+      "contexto": "ypo"
+    },
+    {
+      "cita": "The ideas JJ shared during his YPO webinar on AI’s impact on consulting business models and value propositions were both relevant and actionable.",
+      "nombre": "Josh Hernandez",
+      "cargo": "Innuvis",
+      "lugar": "Estados Unidos · West Texas Integrated",
+      "lugarEn": "United States · West Texas Integrated",
+      "contexto": "ypo"
+    },
+    {
+      "cita": "Good format with an informal talk and live Q&A. I will apply some of the AI concepts presented in JJ’s talk to my own business.",
+      "nombre": "Tiffany Sauder",
+      "cargo": "CEO & Founder of Element Three",
+      "lugar": "Estados Unidos · Indiana",
+      "lugarEn": "United States · Indiana",
+      "contexto": "ypo"
+    },
+    {
+      "cita": "I enjoyed the AI examples solving problems and would love a deeper look at how AI disruption is reshaping customer experience through design.",
+      "nombre": "Alberto Guzmán",
+      "cargo": "Operations Manager at Megalogística",
+      "lugar": "Chile · Santiago",
+      "lugarEn": "Chile · Santiago",
+      "contexto": "ypo"
+    }
+  ],
+  "testimoniosContexto": {
+    "ypo": {
+      "es": "Webinar para YPO",
+      "en": "YPO webinar"
+    },
+    "volcano": {
+      "es": "Volcano Innovation Summit 2025",
+      "en": "Volcano Innovation Summit 2025"
+    }
+  },
+  "testimonioLector": {
+    "cita": "En estos días, leí un artículo de Juan Jose de la Torre titulado “¡Creemos valor! Pero de verdad” y no puedo dejar de recomendarlo. Resume muy bien lo que muchos estamos empezando a cuestionar. En vez de medir el éxito por rondas de inversión o valuaciones infladas, propone volver a lo esencial.",
+    "nombre": "Alberto Serrano Blaya",
+    "cargo": "Laikafit",
+    "articulo": "¡Creemos valor! Pero de verdad",
+    "fecha": "2025-04-14",
+    "url": "https://www.linkedin.com/feed/update/urn:li:activity:7317433940879851520/"
+  }
+}

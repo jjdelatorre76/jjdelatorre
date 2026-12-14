@@ -1,0 +1,103 @@
+{
+  "_": "Ajustes a mano sobre las entradas importadas de Squarespace, por slug. Los aplica scripts/importar-archivo.mjs DESPUÉS de leer el índice: gana esto. Campos admitidos: titulo, tituloEn, fecha, extracto, extractoEn, destacado, publicado, notaInterna, slug (URL nueva; solo antes del lanzamiento) y reemplazosCuerpo ([[\"texto\", \"nuevo\"], …] sobre el cuerpo de un texto propio de JJ).",
+  "raven-the-story": {
+    "publicado": false,
+    "notaInterna": "Relacionada con Virtus Partners: JJ pidió desvincularse de todo lo relacionado con Virtus (comentarios del equipo, septiembre 2026)."
+  },
+  "raven-the-virtus-consultancy-spin-off-that-is-applying-innovation-to-pensions": {
+    "publicado": false,
+    "notaInterna": "Relacionada con Virtus Partners: JJ pidió desvincularse de todo lo relacionado con Virtus (comentarios del equipo, septiembre 2026)."
+  },
+  "the-next-step-for-companies-toward-digital-disruption": {
+    "publicado": false,
+    "notaInterna": "Relacionada con Virtus Partners: JJ pidió desvincularse de todo lo relacionado con Virtus (comentarios del equipo, septiembre 2026)."
+  },
+  "design-as-an-enabler-of-experiences-juan-jose-de-la-torre": {
+    "titulo": "Diseño como habilitador de experiencias",
+    "tituloEn": "Design as an enabler of experiences",
+    "fecha": "2021-09-30",
+    "extracto": "Les comparto mi columna publicada por Chile Diseño sobre el diseño como habilitador de experiencias. Contrasto el discurso de las empresas que dicen poner al cliente en el centro con lo que muestran los datos de madurez digital, y propongo pasar de vender productos a construir relaciones y conversaciones con las audiencias.",
+    "extractoEn": "My column for Chile Diseño on design as an enabler of experiences. Drawing on digital maturity data, I contrast how many companies claim to put the customer at the center with what the data actually shows, and argue for moving from selling products to building long term relationships with audiences."
+  },
+  "most-companies-make-technological-investments-that-are-not-linked-to-the-evoluti": {
+    "titulo": "‘La mayoría de empresas hacen inversiones tecnológicas que no están ligadas a la evolución del negocio’: JJ De La Torre",
+    "tituloEn": "‘Most companies make technological investments that are not linked to the evolution of the business’: JJ De La Torre",
+    "fecha": "2022-12-14",
+    "destacado": 8
+  },
+  "the-geniuses-of-digital-transformation-2022-in-colombia": {
+    "titulo": "Los Genios de la Transformación Digital 2022 en Colombia",
+    "fecha": "2022-10-07"
+  },
+  "disruption-and-acceleration-know-the-keys-behind-success-on-the-digital-road": {
+    "titulo": "Disrupción y aceleración: conoce las claves detrás del éxito en el camino digital",
+    "tituloEn": "Disruption and acceleration: know the keys behind success on the digital road",
+    "fecha": "2022-05-01"
+  },
+  "column-by-gonzalo-larraguibel-and-juan-jose-de-la-torre-disruption-in-education-": {
+    "titulo": "Columna de Gonzalo Larraguibel y Juan José de la Torre: “Disrupción en educación, un desafío ineludible para las empresas chilenas”",
+    "fecha": "2023-06-27"
+  },
+  "disruption-in-companies-not-evolve-but-revolution": {
+    "titulo": "Disrupción en las empresas: no evolucionar, sino REvolucionar",
+    "fecha": "2023-05-05"
+  },
+  "iot-solutions-for-companies-what-are-the-essential-services": {
+    "titulo": "Soluciones IoT para empresas: ¿Cuáles son los servicios esenciales?",
+    "fecha": "2022-05-31"
+  },
+  "what-is-ikea-and-what-are-its-opportunities-in-peru-and-south-america": {
+    "titulo": "¿Qué es Ikea y cuáles son sus oportunidades en Perú y Sudamérica?",
+    "fecha": "2022-03-01"
+  },
+  "raven-disruption-as-a-value-proposition": {
+    "titulo": "Raven: la disrupción como propuesta de valor"
+  },
+  "venturebuilding-journeys-from-chile-to-global-impact-a-conversation-with-juan-jo": {
+    "fecha": "2023-02-14"
+  },
+  "design-to-build-the-reason-why": {
+    "fecha": "2022-02-25"
+  },
+  "ibms-juan-jose-de-la-torre-on-the-need-for-mena-businesses-to-embrace-digital-tr": {
+    "fecha": "2018-05-08"
+  },
+  "7-things-200-keynotes-taught-me-about-leading-through-change": {
+    "_nota": "Cifra acordada con el equipo de JJ (sep 2026): +100 charlas, igual en todos los canales.",
+    "slug": "7-things-100-keynotes-taught-me-about-leading-through-change",
+    "titulo": "7 Things 100+ Keynotes Taught Me About Leading Through Change",
+    "tituloEn": "7 Things 100+ Keynotes Taught Me About Leading Through Change",
+    "reemplazosCuerpo": [
+      [
+        "I have spoken at more than 200 events across four continents",
+        "I have spoken at more than 100 events across four continents"
+      ],
+      [
+        "with 200+ talks across 4 continents",
+        "with 100+ talks across 4 continents"
+      ]
+    ]
+  },
+  "tpe9jef3w7dtoif4z6opn3sh0mactv": {
+    "_nota": "Cifra acordada con el equipo de JJ (sep 2026): +100 charlas, igual en todos los canales.",
+    "reemplazosCuerpo": [
+      [
+        "He has delivered 200+ keynotes across 4 continents",
+        "He has delivered 100+ keynotes across 4 continents"
+      ]
+    ]
+  },
+  "jj-de-la-torre-launches-transformation-designed-in-chile-to-standing-ovation": {
+    "_nota": "Cifra acordada con el equipo de JJ (sep 2026): +100 charlas, igual en todos los canales.",
+    "reemplazosCuerpo": [
+      [
+        "JJ’s 200+ keynotes",
+        "JJ’s 100+ keynotes"
+      ]
+    ]
+  },
+  "jj-middle-tower-landscape-environment-and-services": {
+    "publicado": false,
+    "notaInterna": "QA 7 oct 2026: ficha de un directorio de empresas (expansion.com) sobre otra compañía de jardinería y medio ambiente; no es de JJ."
+  }
+}

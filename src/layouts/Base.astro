@@ -1,0 +1,713 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import { t, localePath, ruta, base, type Locale } from '@/i18n/designed';
+import jj from '@/data/jj.json';
+import { crearSchema, jsonLd, type Nodo } from '@/lib/schema';
+import Cookies from '@/components/Cookies.astro';
+import { GOOGLE } from '@/lib/google';
+import '@/styles/global.css';
+
+interface Props {
+  locale: Locale;
+  title: string;
+  description: string;
+  /** Ruta sin prefijo de idioma, p. ej. '/' o '/historia' */
+  path: string;
+  noIndex?: boolean;
+  /** Canónica externa: para fichas de enlace sin cuerpo propio (la autoría
+   *  es del medio, así que la versión canónica vive en su web). */
+  canonicalExterna?: string;
+  /** Imagen social propia de la entrada, en vez del OG genérico. */
+  ogImagen?: string;
+  /** Tipo schema.org de la página: WebPage, AboutPage, ProfilePage, CollectionPage, FAQPage… */
+  tipoPagina?: string;
+  /** Propiedades extra del nodo de página (p. ej. mainEntity). */
+  paginaExtra?: Nodo;
+  /** Nodos JSON-LD propios de la página (BlogPosting, ItemList…). */
+  schema?: Nodo[];
+  /** Nombre corto para las migas (si no, el de la navegación o el título). */
+  nombreMiga?: string;
+  /** Artículo: og:type=article con fecha de publicación. */
+  articulo?: { publicado: Date };
+  /** og:type explícito (p. ej. 'book'); por defecto website/article. */
+  ogTipo?: string;
+}
+
+const {
+  locale,
+  title,
+  description,
+  path,
+  noIndex = false,
+  canonicalExterna,
+  ogImagen,
+  tipoPagina = 'WebPage',
+  paginaExtra,
+  schema = [],
+  nombreMiga,
+  articulo,
+  ogTipo,
+} = Astro.props;
+const d = t(locale);
+const site = Astro.site ?? new URL('https://jjdelatorre.co');
+const withSlash = (p: string) => (p === '/' || p.endsWith('/') ? p : `${p}/`);
+const canonical = canonicalExterna
+  ? new URL(canonicalExterna)
+  : new URL(withSlash(localePath(locale, path)), site);
+const altEs = new URL(withSlash(localePath('es', path)), site);
+const altEn = new URL(withSlash(localePath('en', path)), site);
+const ogImage = new URL(ogImagen ?? ruta(locale === 'es' ? '/og-es.png' : '/og-en.png'), site);
+
+/* STAGING (build con base de subcarpeta, p. ej. /pre/jjbrand): nunca indexable.
+   nginx ignora el X-Robots-Tag del .htaccess, así que va en el propio HTML. */
+const staging = base !== '';
+/* medición solo en producción: el staging no debe mezclar visitas de pruebas */
+const medir = !staging;
+
+/* JSON-LD: entidad JJ + web + página (+ migas) + lo propio de cada página */
+const sch = crearSchema(site, locale);
+const titulo = title.replace(/\s+[—|]\s+JJ de la Torre$/, '');
+const seccion = path.split('/').filter(Boolean);
+const etiquetaNav = (p: string) => d.nav.items.find((i) => i.href === p)?.label;
+const migas =
+  seccion.length === 0
+    ? undefined
+    : [
+        { nombre: d.nav.home, url: sch.absLocal('/') },
+        ...(seccion.length > 1
+          ? [{ nombre: etiquetaNav(`/${seccion[0]}`) ?? seccion[0], url: sch.absLocal(`/${seccion[0]}`) }]
+          : []),
+        { nombre: nombreMiga ?? etiquetaNav(path) ?? titulo, url: canonical.href },
+      ];
+const grafo: Nodo[] = [
+  sch.web,
+  sch.persona,
+  sch.raven,
+  ...sch.pagina({
+    url: canonical.href,
+    nombre: title,
+    descripcion: description,
+    tipo: tipoPagina,
+    migas,
+    extra: {
+      ...(tipoPagina === 'ProfilePage' ? { mainEntity: { '@id': sch.ids.persona } } : {}),
+      ...(path === '/libro' ? { mainEntity: { '@id': sch.ids.libro } } : {}),
+      ...(paginaExtra ?? {}),
+    },
+  }),
+  ...(path === '/libro' ? [sch.libro] : []),
+  ...schema,
+];
+
+const other: Locale = locale === 'es' ? 'en' : 'es';
+const otherUrl = localePath(other, path === '/404' ? '/' : path);
+const home = localePath(locale, '/');
+const year = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {(noIndex || staging) && <meta name="robots" content="noindex, nofollow" />}
+    {
+      !noIndex && <link rel="canonical" href={canonical} />
+    }
+    {
+      /* hreflang solo en páginas canónicas de sí mismas: una ficha con
+         canónica externa (vídeo en YouTube) no tiene versiones de idioma */
+      !noIndex && !canonicalExterna && (
+        <>
+          <link rel="alternate" hreflang="es" href={altEs} />
+          <link rel="alternate" hreflang="en" href={altEn} />
+          <link rel="alternate" hreflang="x-default" href={altEs} />
+        </>
+      )
+    }
+    <link rel="preload" href={ruta('/fonts/hanken-var.woff2')} as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href={ruta('/favicon.svg')} type="image/svg+xml" />
+    <link rel="icon" href={ruta('/favicon-32.png')} type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href={ruta('/apple-touch-icon.png')} />
+    <meta name="theme-color" content="#fbfaf8" />
+    <meta name="generator" content={Astro.generator} />
+    {medir && <meta name="google-site-verification" content={GOOGLE.verificacion} />}
+    {
+      medir && (
+        <script is:inline define:vars={{ gtm: GOOGLE.gtm, ga4: GOOGLE.ga4 }}>
+          /* CONSENT MODE v2: todo DENEGADO hasta que el visitante acepte.
+             Con 'denied', Google solo recibe pings sin cookies ni identificadores. */
+          window.dataLayer = window.dataLayer || [];
+          function gtag() { dataLayer.push(arguments); }
+          window.gtag = gtag;
+          gtag('consent', 'default', {
+            analytics_storage: 'denied',
+            ad_storage: 'denied',
+            ad_user_data: 'denied',
+            ad_personalization: 'denied',
+            wait_for_update: 500,
+          });
+          try {
+            if (localStorage.getItem('jj-consent') === 'granted') {
+              gtag('consent', 'update', { analytics_storage: 'granted' });
+            }
+          } catch (e) {}
+          gtag('js', new Date());
+          gtag('config', ga4);
+          /* Tag Manager: el mismo contenedor que tenía la web de Squarespace */
+          (function (w, d, s, l, i) {
+            w[l] = w[l] || [];
+            w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+            var f = d.getElementsByTagName(s)[0], j = d.createElement(s);
+            j.async = true;
+            j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i;
+            f.parentNode.insertBefore(j, f);
+          })(window, document, 'script', 'dataLayer', gtm);
+          var g = document.createElement('script');
+          g.async = true;
+          g.src = 'https://www.googletagmanager.com/gtag/js?id=' + ga4;
+          document.head.appendChild(g);
+        </script>
+      )
+    }
+
+    <meta property="og:type" content={ogTipo ?? (articulo ? 'article' : 'website')} />
+    {articulo && <meta property="article:published_time" content={articulo.publicado.toISOString()} />}
+    {articulo && <meta property="article:author" content="JJ de la Torre" />}
+    <meta property="og:site_name" content="JJ de la Torre" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content={locale === 'es' ? 'es_ES' : 'en_US'} />
+    <meta property="og:locale:alternate" content={locale === 'es' ? 'en_US' : 'es_ES'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@delatorreJJ" />
+    <meta name="twitter:creator" content="@delatorreJJ" />
+    {!noIndex && <script type="application/ld+json" set:html={jsonLd(grafo)} />}
+
+    <script is:inline>
+      document.documentElement.classList.add('js');
+    </script>
+
+    <ClientRouter />
+  </head>
+  <body>
+    <div id="fondo" aria-hidden="true"></div>
+
+    <a href="#contenido" class="skip-link">{d.nav.skip}</a>
+
+    <!-- preloader: solo primera visita de la sesión (el engine decide) -->
+    <div class="preloader" data-preloader aria-hidden="true">
+      <p class="pre-frase">
+        {d.preloader.words.map((w) => <span class="pre-palabra" data-pre-palabra>{w}</span>)}
+      </p>
+    </div>
+
+    <!-- cursor propio -->
+    <span class="cursor-aro" aria-hidden="true"></span>
+    <span class="cursor-punto" aria-hidden="true"></span>
+
+    <header class="nav" data-nav>
+      <div class="wrap nav-fila">
+        <a class="nav-marca" href={home}>
+          JJ de la Torre<span class="nav-punto" aria-hidden="true">.</span>
+        </a>
+        <div class="nav-fin">
+          <button class="nav-menu" type="button" data-menu-abrir aria-expanded="false" aria-label={d.nav.menu}>
+            <span class="nav-menu-txt">{d.nav.menu}</span>
+            <span class="nav-burger" aria-hidden="true"><i></i><i></i><i></i></span>
+          </button>
+          <a class="nav-contacto" href={localePath(locale, d.nav.contactHref)}>{d.nav.contact}</a>
+          <a class="nav-lang" href={otherUrl} hreflang={other} lang={other} aria-label={d.nav.langLabel}>
+            {d.nav.langShort}
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- el menú como pieza: cortina de tinta con índice numerado -->
+    <nav class="menu" data-menu data-abierto="false" aria-label={d.nav.menu}>
+      <div class="wrap menu-cab">
+        <span class="menu-marca" aria-hidden="true">JJ de la Torre<span class="nav-punto">.</span></span>
+        <button class="menu-cerrar" type="button" data-menu-cerrar>{d.nav.close}</button>
+      </div>
+      <ol class="wrap menu-lista" style={`--menu-n: ${d.nav.items.length + 2}`}>
+        <li>
+          <a href={home} class="menu-item-caja">
+            <span class="menu-num" aria-hidden="true">00</span>
+            <span class="menu-item" data-menu-item>{d.nav.home}</span>
+          </a>
+        </li>
+        {
+          d.nav.items.map((item, i) => (
+            <li>
+              <a href={localePath(locale, item.href)} class="menu-item-caja">
+                <span class="menu-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                <span class="menu-item" data-menu-item>{item.label}</span>
+              </a>
+            </li>
+          ))
+        }
+        <li>
+          <a href={localePath(locale, d.nav.contactHref)} class="menu-item-caja">
+            <span class="menu-num" aria-hidden="true">{String(d.nav.items.length + 1).padStart(2, '0')}</span>
+            <span class="menu-item" data-menu-item>{d.nav.contact}</span>
+          </a>
+        </li>
+      </ol>
+      <div class="wrap menu-pie" data-menu-pie>
+        <span>{d.nav.menuFootLine}</span>
+        <a class="enlace" href={`mailto:${jj.links.email}`}>{jj.links.email}</a>
+      </div>
+    </nav>
+
+    <!-- sin JS, el menú overlay no existe: índice plano y digno -->
+    <noscript>
+      <nav class="nav-plano" aria-label={d.nav.menu}>
+        <div class="wrap nav-plano-lista">
+          <a href={home}>{d.nav.home}</a>
+          {d.nav.items.map((item) => <a href={localePath(locale, item.href)}>{item.label}</a>)}
+        </div>
+      </nav>
+      <style>
+        .nav-menu { display: none; }
+        .nav-plano { padding-top: 5.5rem; }
+        .nav-plano-lista { display: flex; flex-wrap: wrap; gap: 0.4rem 1.4rem; padding-block: 0.8rem; border-bottom: 1px solid var(--linea); }
+        .nav-plano-lista a { color: var(--tinta-2); font-size: var(--t-sm); font-weight: 580; text-decoration: none; }
+      </style>
+    </noscript>
+
+    <main id="contenido">
+      <slot />
+    </main>
+
+    {medir && <Cookies locale={locale} />}
+
+    <footer class="pie sec--tinta">
+      <div class="wrap">
+        <a class="pie-grande" href={`mailto:${jj.links.email}`}>
+          {locale === 'es' ? '¿Tomamos un café?' : 'Shall we have a coffee?'}
+          <span class="pie-flecha" aria-hidden="true">→</span>
+        </a>
+        <div class="pie-fila">
+          <p class="pie-linea">{d.footer.linea}</p>
+          <div class="pie-enlaces">
+            <a class="enlace" href={`mailto:${jj.links.email}`}>{jj.links.email}</a>
+            <a class="enlace" href={jj.links.linkedin} target="_blank" rel="noopener">
+              LinkedIn<span class="visually-hidden"> — {d.a11y.newTab}</span>
+            </a>
+            <a class="enlace" href={jj.links.x} target="_blank" rel="noopener">
+              X<span class="visually-hidden"> — {d.a11y.newTab}</span>
+            </a>
+            <a class="enlace" href={jj.links.spotify} target="_blank" rel="noopener">
+              Spotify<span class="visually-hidden"> — {d.a11y.newTab}</span>
+            </a>
+            <a class="enlace" href={jj.links.instagram} target="_blank" rel="noopener">
+              Instagram<span class="visually-hidden"> — {d.a11y.newTab}</span>
+            </a>
+            {medir && <button class="enlace pie-cookies" type="button" data-cookies-abrir>{d.footer.cookies}</button>}
+          </div>
+          <p class="pie-colofon">© jjdelatorre.co {year} · {d.footer.colofon}</p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      import '@/scripts/engine.ts';
+      import '@/scripts/form.ts';
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  /* --- preloader ------------------------------------------ */
+  .preloader {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-preloader);
+    background: var(--tinta-fondo);
+    display: grid;
+    place-items: center;
+  }
+
+  html:not(.js) .preloader {
+    display: none;
+  }
+
+  html.sin-scroll {
+    overflow: hidden;
+  }
+
+  .pre-frase {
+    display: flex;
+    gap: 0.45em;
+    font-size: clamp(1.2rem, 3.4vw, 2.2rem);
+    font-weight: 580;
+    color: var(--blanco);
+    letter-spacing: -0.01em;
+  }
+
+  .pre-palabra {
+    display: inline-block;
+    opacity: 0;
+  }
+
+  .pre-palabra:last-child {
+    color: var(--lapiz);
+  }
+
+  /* --- nav -------------------------------------------------- */
+  /* la nav vive en una píldora: siempre visible, vidrio al despegar */
+  .nav {
+    position: fixed;
+    top: 0.9rem;
+    left: 50%;
+    translate: -50% 0;
+    z-index: var(--z-nav);
+    width: min(90rem - 2 * var(--gutter), calc(100vw - 2 * var(--gutter)));
+  }
+
+  .nav-fila {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-md);
+    height: 3.4rem;
+    padding-inline: 1.4rem;
+    border-radius: 999px;
+    background: transparent;
+    box-shadow: 0 0 0 1px transparent;
+    transition: background var(--dur-3) var(--ease-out), box-shadow var(--dur-3) var(--ease-out);
+  }
+
+  .nav[data-lejos='true'] .nav-fila {
+    background: color-mix(in oklab, var(--blanco) 72%, transparent);
+    -webkit-backdrop-filter: blur(16px) saturate(1.35);
+    backdrop-filter: blur(16px) saturate(1.35);
+    box-shadow:
+      0 0 0 1px oklch(100% 0 0 / 0.5),
+      0 12px 32px -16px oklch(22% 0.016 55 / 0.25);
+  }
+
+  html[data-fondo='tinta'] .nav[data-lejos='true'] .nav-fila {
+    background: color-mix(in oklab, var(--tinta-fondo) 72%, transparent);
+    box-shadow:
+      0 0 0 1px oklch(100% 0 0 / 0.12),
+      0 12px 32px -16px oklch(0% 0 0 / 0.4);
+  }
+
+  .nav-marca {
+    font-weight: 660;
+    font-size: var(--t-sm);
+    letter-spacing: -0.015em;
+    color: var(--tinta);
+    text-decoration: none;
+    white-space: nowrap; /* el nombre jamás parte en dos líneas */
+    transition: color var(--dur-2) linear;
+  }
+
+  @media (max-width: 30rem) {
+    .nav-marca {
+      font-size: var(--t-xs);
+    }
+  }
+
+  .nav-punto {
+    color: var(--lapiz);
+  }
+
+  .nav-fin {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.8rem, 2vw, 1.6rem);
+  }
+
+  .nav-lang,
+  .nav-contacto,
+  .nav-menu {
+    font-size: var(--t-sm);
+    font-weight: 600;
+    color: var(--tinta-2);
+    text-decoration: none;
+    background: none;
+    border: 0;
+    padding: 0.78rem 0.45rem; /* área táctil ≥ 44px dentro de la píldora */
+    cursor: pointer;
+    transition: color var(--dur-2) linear, font-weight var(--dur-2) var(--ease-out);
+  }
+
+  .nav-lang:hover,
+  .nav-contacto:hover,
+  .nav-menu:hover {
+    color: var(--tinta);
+    font-weight: 760;
+  }
+
+  /* hamburguesa: tres líneas en móvil, palabra en escritorio */
+  .nav-burger {
+    display: none;
+    width: 22px;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .nav-burger i {
+    display: block;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+    transition: transform var(--dur-2) var(--ease-out), opacity var(--dur-2) linear;
+  }
+
+  .nav-menu[aria-expanded='true'] .nav-burger i:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  .nav-menu[aria-expanded='true'] .nav-burger i:nth-child(2) {
+    opacity: 0;
+  }
+
+  .nav-menu[aria-expanded='true'] .nav-burger i:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  @media (max-width: 48rem) {
+    /* la píldora, pegada al borde superior (respetando el notch) */
+    .nav {
+      top: max(0.45rem, env(safe-area-inset-top));
+    }
+
+    .nav-menu-txt {
+      display: none;
+    }
+
+    .nav-burger {
+      display: flex;
+    }
+
+    /* en móvil: idioma primero, hamburguesa a la derecha del todo;
+       Contacto vive dentro del menú desplegable */
+    .nav-contacto {
+      display: none;
+    }
+
+    .nav-lang {
+      order: 1;
+    }
+
+    .nav-menu {
+      order: 2;
+    }
+  }
+
+  /* sobre el momento oscuro, la nav se invierte */
+  html[data-fondo='tinta'] .nav-marca,
+  html[data-fondo='tinta'] .nav-lang,
+  html[data-fondo='tinta'] .nav-contacto,
+  html[data-fondo='tinta'] .nav-menu {
+    color: var(--blanco);
+  }
+
+
+
+  /* --- menú ------------------------------------------------- */
+  .menu {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-menu);
+    background: var(--tinta-fondo);
+    color: var(--blanco);
+    display: flex;
+    flex-direction: column;
+    clip-path: inset(0 0 100% 0);
+    visibility: hidden;
+  }
+
+  .menu[data-abierto='true'] {
+    visibility: visible;
+  }
+
+  html:not(.js) .menu {
+    display: none;
+  }
+
+  .menu-cab {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 4.25rem;
+    width: 100%;
+    flex: none;
+  }
+
+  .menu-marca {
+    font-weight: 660;
+    font-size: var(--t-sm);
+  }
+
+  .menu-marca {
+    font-weight: 700;
+    font-size: var(--t-sm);
+    color: var(--blanco);
+  }
+
+  .menu-cerrar {
+    background: none;
+    border: 0;
+    color: var(--blanco);
+    font-size: var(--t-sm);
+    font-weight: 600;
+    cursor: pointer;
+    padding: 0.85rem 0.6rem; /* área táctil ≥ 44px */
+    margin-right: -0.6rem;
+  }
+
+  .menu-lista {
+    list-style: none;
+    margin: 0;
+    padding-block: var(--sp-md);
+    display: grid;
+    align-content: center;
+    /* si aun así no cabe (móviles muy bajos), que empiece arriba y se pueda
+       desplazar: con «center» a secas lo que desborda por arriba es inalcanzable */
+    align-content: safe center;
+    flex: 1;
+    width: 100%;
+    overflow: auto;
+  }
+
+  .menu-item-caja {
+    display: flex;
+    align-items: baseline;
+    gap: 1.1rem;
+    text-decoration: none;
+    color: var(--blanco);
+    padding-block: 0.18em;
+    overflow: clip;
+  }
+
+  .menu-num {
+    font-size: var(--t-xs);
+    font-weight: 560;
+    font-variant-numeric: tabular-nums;
+    color: var(--lapiz);
+  }
+
+  .menu-item {
+    display: inline-block;
+    /* el índice ENTERO cabe siempre: el alto que dejan cabecera y pie
+       (~20rem) se reparte entre las entradas (--menu-n, lo fija el HTML).
+       Con once entradas, a 5.2vh ya no cabía en móviles de 640 de alto. */
+    font-size: clamp(1.3rem, min(5.2vh, calc((100vh - 20rem) / (var(--menu-n, 11) * 1.08))), 3.1rem);
+    font-size: clamp(1.3rem, min(5.2svh, calc((100svh - 20rem) / (var(--menu-n, 11) * 1.08))), 3.1rem);
+    font-weight: 560;
+    line-height: 1.08;
+    letter-spacing: var(--track-display);
+    transition: font-weight var(--dur-3) var(--ease-out), color var(--dur-1) linear;
+  }
+
+  .menu-item-caja:hover .menu-item {
+    font-weight: 780;
+    color: var(--lapiz);
+  }
+
+  .menu-pie {
+    flex: none;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    gap: var(--sp-md);
+    flex-wrap: wrap;
+    padding-block: var(--sp-lg);
+    font-size: var(--t-sm);
+    color: color-mix(in oklab, var(--blanco) 70%, transparent);
+  }
+
+  /* --- footer: el cierre oscuro de cada página ----------------- */
+  .pie {
+    padding-block: clamp(4rem, 8vh, 6.5rem) var(--sp-xl);
+    position: relative;
+    z-index: 2;
+    /* placa oscura autónoma: no depende de la capa #fondo, así el cierre
+       (crema) de encima conserva su tono y su texto sigue legible */
+    background: var(--tinta-fondo);
+  }
+
+  .pie-grande {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.45em;
+    font-size: clamp(2rem, 1.4rem + 3.4vw, 4.25rem);
+    font-weight: 720;
+    letter-spacing: var(--track-display);
+    color: var(--blanco);
+    text-decoration: none;
+    margin-bottom: clamp(2rem, 5vh, 3.5rem);
+    transition: color var(--dur-2) linear;
+  }
+
+  .pie-grande:hover {
+    color: var(--lapiz);
+  }
+
+  .pie-flecha {
+    font-weight: 440;
+    transition: translate var(--dur-3) var(--ease-out-expo);
+  }
+
+  .pie-grande:hover .pie-flecha {
+    translate: 8px 0;
+  }
+
+  .pie-fila {
+    display: grid;
+    gap: var(--sp-sm);
+    border-top: 1px solid var(--linea-ctx);
+    padding-top: var(--sp-lg);
+  }
+
+  @media (min-width: 56rem) {
+    .pie-fila {
+      grid-template-columns: 1.2fr auto 1fr;
+      align-items: baseline;
+    }
+
+    /* «Cookies»: un botón con aspecto de enlace del pie */
+  .pie-cookies {
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .pie-colofon {
+      text-align: right;
+    }
+  }
+
+  .pie-linea {
+    font-size: var(--t-sm);
+    font-weight: 560;
+    color: var(--tinta-2-ctx);
+  }
+
+  .pie-enlaces {
+    display: flex;
+    flex-wrap: wrap; /* cinco redes: la fila envuelve, jamás desborda */
+    gap: var(--sp-2xs) var(--sp-md);
+    font-size: var(--t-sm);
+    color: var(--tinta-2-ctx);
+  }
+
+  .pie-colofon {
+    font-size: var(--t-xs);
+    color: var(--tinta-3-ctx);
+  }
+
+</style>

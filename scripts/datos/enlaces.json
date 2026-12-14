@@ -1,0 +1,693 @@
+{
+  "https://laboratoriodecontenidos.cl/episode/jose-de-la-torre/": {
+    "status": 0,
+    "vivo": false,
+    "bloqueado": false,
+    "error": "TypeError"
+  },
+  "http://www.itp.net/606575-how-far-should-uae-businesses-go-to-embrace-digital-transformation": {
+    "status": 403,
+    "vivo": true,
+    "bloqueado": true
+  },
+  "https://www.entrepreneur.com/article/269757": {
+    "status": 404,
+    "vivo": false,
+    "bloqueado": false
+  },
+  "https://www.entrepreneur.com/article/280395": {
+    "status": 404,
+    "vivo": false,
+    "bloqueado": false
+  },
+  "https://www.entrepreneur.com/article/245628": {
+    "status": 404,
+    "vivo": false,
+    "bloqueado": false
+  },
+  "https://www.entrepreneur.com/article/273690": {
+    "status": 404,
+    "vivo": false,
+    "bloqueado": false
+  },
+  "https://www.df.cl/noticias/opinion/columnistas/de-lo-funcional-al-diseno-creando-experiencias/2016-05-09/202622.html": {
+    "status": 404,
+    "vivo": false,
+    "bloqueado": false
+  },
+  "https://www.df.cl/noticias/opinion/columnistas/fracasar-es-una-opcion-la-opcion-para-emprender-mejor/2016-03-08/213419.html": {
+    "status": 404,
+    "vivo": false,
+    "bloqueado": false
+  },
+  "https://phdessay.com/ibms-juan-jose-de-la-torre-on-the-need-for-mena-businesses-to-embrace-digital-transformation/": {
+    "status": 200,
+    "vivo": true,
+    "bloqueado": false
+  },
+  "https://www.chilediseno.org/destacados/diseo-como-habilitador-de-experiencias": {
+    "status": 200,
+    "vivo": true,
+    "bloqueado": false
+  },
+  "https://www.entrepreneur.com/article/242275": {
+    "status": 404,
+    "vivo": false,
+    "bloqueado": false
+  },
+  "https://www.linkedin.com/feed/update/urn:li:activity:7031207720363929600/": {
+    "status": 200,
+    "vivo": true,
+    "bloqueado": false
+  },
+  "https://www.latercera.com/piensa-digital/noticia/disrupcion-en-las-empresas-no-evolucionar-sino-revolucionar/JAKSQ7QO7JC2PKO6BIU4L7JFWA/": {
+    "status": 200,
+    "vivo": true,
+    "bloqueado": false
+  },
+  "https://kioscoganamas.com.pe/congresos/3er-congreso-online-de-transformacion-digital/?v=3827b7f36786": {
+    "status": 200,
+    "vivo": true,
+    "bloqueado": false
+  },
+  "https://www.youtube.com/watch?v=eRLgT_dUFRI": {
+    "status": 200,
+    "vivo": true,
+    "bloqueado": false
+  },
+  "https://investinmadrid.com/raven-la-disrupcion-como-propuesta-de-valor/": {
+    "status": 200,
+    "vivo": true,
+    "bloqueado": false
+  },
+  "https://www.whitepageint.com/11th-white-page-leadership-conclave-2023-dubai-uae/": {
+    "status": 403,
+    "vivo": true,
+    "bloqueado": true
+  },
+  "https://www.raven.inc/blog-notas/raven-the-story": {
+    "status": 200,
+    "vivo": true,
+    "bloqueado": false
+  },
+  "https://www.peru-retail.com/que-es-ikea-y-cuales-son-sus-oportunidades-en-peru-y-sudamerica/": {
+    "status": 200,
+    "vivo": true,
+    "bloqueado": false
+  },
+  "https://forbes.co/2022/10/07/editors-picks/los-genios-de-la-transformacion-digital-2022-en-colombia": {
+    "status": 200,
+    "vivo": true,
+    "bloqueado": false
+  },
+  "https://www.latercera.com/opinion/noticia/columna-de-gonzalo-larraguibel-y-juan-jose-de-la-torre-disrupcion-en-educacion-un-desafio-ineludible-para-las-empresas-chilenas/UGAOHVZ4GRC5ZNLRC5V7D4ENVE/": {
+    "status": 200,
+    "vivo": true,
+    "bloqueado": false
+  },
+  "https://www.america-retail.com/opinion/disrupcion-y-aceleracion-conoce-las-claves-detras-del-exito-en-el-camino-digital/": {
+    "status": 404,
+    "vivo": false,
+    "bloqueado": false
+  },
+  "https://www.tourinnovacion.cl/transformacion-digital/disrupcion-y-aceleracion-conoce-las-claves-detras-del-exito-en-el-camino-digital/": {
+    "status": 200,
+    "vivo": true,
+    "bloqueado": false
+  },
+  "https://litoralpress.cl/sitio/Prensa_Texto?LPKey=KRBQCJNTLXGU6RKFJ4OK24WLJVJYKUHXCXNL6UYCVRNEXBQ3XQ7A": {
+    "status": 200,
+    "vivo": true,
+    "bloqueado": false
+  },
+  "https://ingenieria.uai.cl/profesor-externo-uai/juan-jose-de-la-torre/": {
+    "status": 0,
+    "vivo": false,
+    "bloqueado": false,
+    "error": "TypeError"
+  },
+  "https://forbes.co/2022/12/14/tecnologia/la-mayoria-de-empresas-hacen-inversiones-tecnologicas-que-no-estan-ligadas-a-la-evolucion-del-negocio-jj-de-la-torre": {
+    "status": 200,
+    "vivo": true,
+    "bloqueado": false
+  },
+  "https://www.latercera.com/piensa-digital/noticia/soluciones-iot-para-empresas-cuales-son-los-servicios-esenciales/SLAG6DT2D5G6VPJRV7VWLSROSY/": {
+    "status": 200,
+    "vivo": true,
+    "bloqueado": false
+  },
+  "https://www.youtube.com/watch?v=dmdzyQcdZe4": {
+    "status": 200,
+    "vivo": true,
+    "bloqueado": false
+  },
+  "https://www.latercera.com/piensa-digital/noticia/el-proximo-paso-de-las-empresas-hacia-la-disrupcion-digital/DFXIVWHU3RHQTD56M2LGRDTPFM/": {
+    "status": 200,
+    "vivo": true,
+    "bloqueado": false
+  },
+  "https://www.youtube.com/watch?v=PUnKca_vedQ": {
+    "status": 200,
+    "vivo": true,
+    "bloqueado": false
+  },
+  "http://impresa.elmercurio.com/Pages/NewsDetail.aspx?dt=2017-08-21&PaginaId=6&SupplementId=0&bodyid=2": {
+    "status": 400,
+    "vivo": false,
+    "bloqueado": false
+  },
+  "https://www.panamericanworld.com/es/articulo/chileno-emprendedor-transforma-startups-medio-oriente": {
+    "status": 404,
+    "vivo": false,
+    "bloqueado": false
+  },
+  "https://www.capital.cl/chilenos-que-se-fueron-lejos-y-llegaron-lejos/": {
+    "status": 0,
+    "vivo": false,
+    "bloqueado": false,
+    "error": "TypeError"
+  },
+  "https://www.capital.cl/juan-jose-de-la-torre-dubai-emiratos-arabes/": {
+    "status": 0,
+    "vivo": false,
+    "bloqueado": false,
+    "error": "TypeError"
+  },
+  "https://www.entrepreneur.com/article/288898": {
+    "status": 404,
+    "vivo": false,
+    "bloqueado": false
+  },
+  "http://ingenieria.uai.cl/noticias/juan-jose-de-la-torre-egresado-de-ingenieria-uai-entre-los-lideres-mundiales-en-transformacion-digital/": {
+    "status": 404,
+    "vivo": false,
+    "bloqueado": false
+  },
+  "http://www.economiaynegocios.cl/noticias/noticias.asp?id=354883#": {
+    "status": 200,
+    "vivo": true,
+    "bloqueado": false
+  },
+  "http://www.innovacion.cl/2017/03/experto-chileno-juan-jose-de-la-torre-analiza-la-transformacion-digital-en-el-centro-de-innovacion-uc/": {
+    "status": 404,
+    "vivo": false,
+    "bloqueado": false
+  },
+  "https://www.youtube.com/watch?v=rFo911Yfx2A": {
+    "status": 200,
+    "vivo": true,
+    "bloqueado": false
+  },
+  "http://www.trendtic.cl/2017/04/ibm-think-chile-2017/": {
+    "status": 200,
+    "vivo": true,
+    "bloqueado": false
+  },
+  "https://www.digitalstudiome.com/article-7278-5-minutes-with-juan-jose-de-la-torre": {
+    "status": 403,
+    "vivo": true,
+    "bloqueado": true
+  },
+  "https://www.youtube.com/watch?v=D0t0Urwriz8": {
+    "status": 200,
+    "vivo": true,
+    "bloqueado": false
+  },
+  "http://www.innovacion.cl/columna/la-vision-esa-energia-vital-que-impulsa-el-emprendimiento/": {
+    "status": 404,
+    "vivo": false,
+    "bloqueado": false
+  },
+  "https://gulfnews.com/technology/why-firms-fail-to-transform-1.1975404": {
+    "status": 200,
+    "vivo": true,
+    "bloqueado": false
+  },
+  "http://www.innovacion.cl/2016/05/app-para-personas-diabeticas-se-queda-con-el-desafio-iot-chile-prende-de-inacap/": {
+    "status": 404,
+    "vivo": false,
+    "bloqueado": false
+  },
+  "http://www.innovacion.cl/columna/regulacion-y-la-destruccion-creativa/": {
+    "status": 404,
+    "vivo": false,
+    "bloqueado": false
+  },
+  "http://www.noticias.usm.cl/2017/01/27/experto-en-transformacion-digital-dicta-seminario-de-postgrado-en-la-usm/": {
+    "status": 503,
+    "vivo": false,
+    "bloqueado": false
+  },
+  "http://impresa.lasegunda.com/2017/04/08/A/fullpage#slider-16": {
+    "status": 200,
+    "vivo": true,
+    "bloqueado": false
+  },
+  "http://www.menaeffie.com": {
+    "status": 0,
+    "vivo": false,
+    "bloqueado": false,
+    "error": "TypeError"
+  },
+  "http://gulfnews.com/business/sectors/technology/why-firms-fail-to-transform-1.1975404": {
+    "status": 200,
+    "vivo": true,
+    "bloqueado": false
+  },
+  "http://www.entrepreneur.com/article/269757": {
+    "status": 404,
+    "vivo": false,
+    "bloqueado": false
+  },
+  "https://raven-inc.medium.com/raven-the-story-40f0b7c33e0f": {
+    "status": 200,
+    "vivo": true,
+    "bloqueado": false
+  },
+  "https://www.youtube.com/watch?v=6muY2F09YB0": {
+    "status": 200,
+    "vivo": true,
+    "bloqueado": false
+  },
+  "https://twitter.com/aluksicc/status/899615631343013888": {
+    "status": 200,
+    "vivo": true,
+    "bloqueado": false
+  },
+  "http://www.capital.cl/poder/2017/12/21/146447/chilenos-que-se-fueron-lejos-y-llegaron-lejos/": {
+    "status": 200,
+    "vivo": true,
+    "bloqueado": false
+  },
+  "https://translate.google.com/translate?sl=tr&tl=en&js=y&prev=_t&hl=en&ie=UTF-8&u=http%3A%2F%2Fwww.bthaber.com%2Ftools%2Fdigital-signage%2Fdijital-donusumdeki-gizli-unsur-tasarim%2F1%2F19864&edit-text=&act=url": {
+    "status": 404,
+    "vivo": false,
+    "bloqueado": false
+  },
+  "http://uainews.altavoz.net/juan-jose-de-la-torre/prontus_mundouaivina/2012-05-17/145021.html": {
+    "status": 0,
+    "vivo": false,
+    "bloqueado": false,
+    "error": "TypeError"
+  },
+  "https://about.me/juanjodelatorre": {
+    "status": 200,
+    "vivo": true,
+    "bloqueado": false
+  },
+  "https://www.entrepreneur.com/article/283829": {
+    "status": 404,
+    "vivo": false,
+    "bloqueado": false
+  },
+  "http://www.ibm.com/products/ae-en/offers/events/commerce-retail-show.html": {
+    "status": 200,
+    "vivo": true,
+    "bloqueado": false
+  },
+  "https://twitter.com/wissamyounane/status/778121321830027264": {
+    "status": 200,
+    "vivo": true,
+    "bloqueado": false
+  },
+  "http://chnine.com/mentors": {
+    "status": 200,
+    "vivo": true,
+    "bloqueado": false
+  },
+  "https://congreso.chile-digital.com/english/seminario-internacional/": {
+    "status": 500,
+    "vivo": false,
+    "bloqueado": false
+  },
+  "https://www.insead.edu/events/insead-alumni-leaders-forum-uae-2016": {
+    "status": 403,
+    "vivo": true,
+    "bloqueado": true
+  },
+  "https://wn.com/juan_jose_de_la_torre": {
+    "status": 0,
+    "vivo": false,
+    "bloqueado": false,
+    "error": "TypeError"
+  },
+  "https://www.youtube.com/watch?v=vNV7UxuU37k": {
+    "status": 200,
+    "vivo": true,
+    "bloqueado": false
+  },
+  "http://www.terrapinn.com/exhibition/retail-show-middle-east/index.stm": {
+    "status": 200,
+    "vivo": true,
+    "bloqueado": false
+  },
+  "http://www.dic.ae/decodedubai/mentors-profile.html": {
+    "status": 404,
+    "vivo": false,
+    "bloqueado": false
+  },
+  "http://www.inacap.cl/web/2015/sites/desafio_iot/index.html": {
+    "status": 404,
+    "vivo": false,
+    "bloqueado": false
+  },
+  "http://www.uzaktancrmegitimi.com/8156/ibm-dijital-donusum-3": {
+    "status": 200,
+    "vivo": true,
+    "bloqueado": false
+  },
+  "http://www.itweb.co.za/event/ibm/C-suite-Study-2016/?page=speaker:jj-del-la-torre": {
+    "status": 404,
+    "vivo": false,
+    "bloqueado": false
+  },
+  "http://www.sherunsthe.world/": {
+    "status": 0,
+    "vivo": false,
+    "bloqueado": false,
+    "error": "TypeError"
+  },
+  "goo.gl/oydNKQ": {
+    "status": 0,
+    "vivo": false,
+    "bloqueado": false,
+    "error": "TypeError"
+  },
+  "http://dubai.smartcityapphack.com/mentors/": {
+    "status": 0,
+    "vivo": false,
+    "bloqueado": false,
+    "error": "TypeError"
+  },
+  "http://www.dic.ae/decodedubai/": {
+    "status": 404,
+    "vivo": false,
+    "bloqueado": false
+  },
+  "http://www.bizcommunity.com/Article/196/16/142320.html": {
+    "status": 200,
+    "vivo": true,
+    "bloqueado": false
+  },
+  "http://vizualize.me/Sr4tJrUCza#.V8cu1TVcgYG": {
+    "status": 200,
+    "vivo": true,
+    "bloqueado": false
+  },
+  "http://www.alhambraventure.com/2015/09/emprender-y-ser-emprendedor-es-un-estilo-de-vida/": {
+    "status": 404,
+    "vivo": false,
+    "bloqueado": false
+  },
+  "http://www.flat6labs.com/member/juan-jose-de-la-torre/": {
+    "status": 404,
+    "vivo": false,
+    "bloqueado": false
+  },
+  "http://congreso.chile-digital.com/seminario-internacional/": {
+    "status": 200,
+    "vivo": true,
+    "bloqueado": false
+  },
+  "http://www.nicheinterview.com/2015/innovation-and-digital-disruption-with-j-j-de-la-torre/": {
+    "status": 0,
+    "vivo": false,
+    "bloqueado": false,
+    "error": "TypeError"
+  },
+  "http://news.arabnet.me/key-benefits-entrepreneurs-arabnet-digital-summit/": {
+    "status": 0,
+    "vivo": false,
+    "bloqueado": false,
+    "error": "TypeError"
+  },
+  "http://news.arabnet.me/monetization-strategies-for-digital-products-designcode-workshop/": {
+    "status": 0,
+    "vivo": false,
+    "bloqueado": false,
+    "error": "TypeError"
+  },
+  "http://news.arabnet.me/10-digital-startup-accelerators-to-look-out-for-in-2015/": {
+    "status": 0,
+    "vivo": false,
+    "bloqueado": false,
+    "error": "TypeError"
+  },
+  "http://www.thebreak.co": {
+    "status": 200,
+    "vivo": true,
+    "bloqueado": false
+  },
+  "http://www.entrepreneurmiddleeast.com/an-opportunity-for-growth-defining-failure-in-the-context-of-entrepreneurship/": {
+    "status": 404,
+    "vivo": false,
+    "bloqueado": false
+  },
+  "http://www.pulso.cl/noticia/empresa-mercado/emprendimiento/2013/10/84-30830-9-dubai-esta-empenado-en-atraer-ideas-digitales-de-todo-el-planeta.shtml": {
+    "status": 200,
+    "vivo": true,
+    "bloqueado": false
+  },
+  "http://www.philanthropyage.org/2015/01/25/csr-good-business/": {
+    "status": 404,
+    "vivo": false,
+    "bloqueado": false
+  },
+  "http://ameinfo.com/finance-and-economy/sme/incubators/afkar-invests-future-selecting-three-regional-start-ups-second-intake/": {
+    "status": 0,
+    "vivo": false,
+    "bloqueado": false,
+    "error": "TypeError"
+  },
+  "http://pixelbug.ae/press/pixelbug-wins-first-ever-uae-edition-of-global-investment-challenge-with-its-groundbreaking-ar-app/": {
+    "status": 0,
+    "vivo": false,
+    "bloqueado": false,
+    "error": "TypeError"
+  },
+  "http://ameinfo.com/finance-and-economy/sme/incubators/afkar-in5-host-uae-national-competition-get-ring-global-entrepreneur-challenge/": {
+    "status": 0,
+    "vivo": false,
+    "bloqueado": false,
+    "error": "TypeError"
+  },
+  "http://intigral.net/projects/dawri-plus": {
+    "status": 200,
+    "vivo": true,
+    "bloqueado": false
+  },
+  "http://www.theintelligentsme.com/2014/09/afkar-me-and-in5-to-host-uae-national-competition-of-get-in-the-ring-global-entrepreneur-challenge/": {
+    "status": 200,
+    "vivo": true,
+    "bloqueado": false
+  },
+  "http://www.uai.cl/facultades-y-carreras/facultad-de-ingenieria-y-ciencias/ingeniero-destacado-uai": {
+    "status": 404,
+    "vivo": false,
+    "bloqueado": false
+  },
+  "http://www.uai.cl/noticias/facultad-de-ingenieria-y-ciencias-uai-celebra-25-anos-con-sus-egresados": {
+    "status": 404,
+    "vivo": false,
+    "bloqueado": false
+  },
+  "http://www.smeadvisor.com/2014/10/new-entrepreneurship-competition/": {
+    "status": 0,
+    "vivo": false,
+    "bloqueado": false,
+    "error": "TypeError"
+  },
+  "http://ameinfo.com/media-and-marketing/media/archive-media/intigral-strengthens-digital-offering-appointment-two-new-gms/": {
+    "status": 0,
+    "vivo": false,
+    "bloqueado": false,
+    "error": "TypeError"
+  },
+  "http://ameinfo.com/finance-and-economy/sme/incubators/digital-incubator-afkar-shows-strength-menas-entrepreneurial-spirit-200-increase-applications/": {
+    "status": 0,
+    "vivo": false,
+    "bloqueado": false,
+    "error": "TypeError"
+  },
+  "http://www.theintelligentsme.com/2014/09/afkar-me-and-in5-to-host-uae-national-competition-of-get-in-the-ring-global-entrepreneur-challenge/juan-jose-de-la-torre-vice-president-digital-intigral/": {
+    "status": 200,
+    "vivo": true,
+    "bloqueado": false
+  },
+  "http://communicateonline.me/digital/afkar-me-sees-200-percent-increase-in-applications/": {
+    "status": 200,
+    "vivo": true,
+    "bloqueado": false
+  },
+  "https://congreso.chile-digital.com/desarrollo/speakers/juan-jose-la-torre-dubai/?lang=en": {
+    "status": 500,
+    "vivo": false,
+    "bloqueado": false
+  },
+  "http://www.thenational.ae/business/economy/dubai-start-ups-a-look-at-the-emirates-business-climate": {
+    "status": 404,
+    "vivo": false,
+    "bloqueado": false
+  },
+  "http://www.thenational.ae/business/technology/financing-still-hard-to-find-for-mena-tech-start-ups-despite-new-influx-of-funds": {
+    "status": 404,
+    "vivo": false,
+    "bloqueado": false
+  },
+  "http://www.thenational.ae/business/banking/uae-bounced-cheque-law-hurts-businesses-economists-say": {
+    "status": 404,
+    "vivo": false,
+    "bloqueado": false
+  },
+  "http://m.arabianbusiness.com/afkar-me-invites-second-round-of-applicants-552667.html": {
+    "status": 0,
+    "vivo": false,
+    "bloqueado": false,
+    "error": "TypeError"
+  },
+  "http://ameinfo.com/finance-and-economy/sme/incubators/afkar-opens-second-intake-following-success-first-round-applicants/": {
+    "status": 0,
+    "vivo": false,
+    "bloqueado": false,
+    "error": "TypeError"
+  },
+  "http://ameinfo.com/finance-and-economy/sme/incubators/intigral-appoints-vice-president-digital/": {
+    "status": 0,
+    "vivo": false,
+    "bloqueado": false,
+    "error": "TypeError"
+  },
+  "https://osamanatto.wordpress.com/tag/juan-jose-de-la-torre/": {
+    "status": 200,
+    "vivo": true,
+    "bloqueado": false
+  },
+  "http://www.saudigazette.com.sa/index.cfm/myfiles/Images/2011/08/20/index.cfm?method=home.regcon&contentid=20140604207288": {
+    "status": 404,
+    "vivo": false,
+    "bloqueado": false
+  },
+  "http://www.arabianindustry.com/broadcast/news/2014/may/19/intigral-appoints-vp-of-digital-4704076/": {
+    "status": 403,
+    "vivo": true,
+    "bloqueado": true
+  },
+  "http://vizualize.me/Sr4tJrUCza#": {
+    "status": 200,
+    "vivo": true,
+    "bloqueado": false
+  },
+  "http://www.broadcastprome.com/news/juan-jose-appointed-vice-president-of-digital-at-intigral/#.V8cU-DVcgYF": {
+    "status": 200,
+    "vivo": true,
+    "bloqueado": false
+  },
+  "http://ameinfo.com/finance-and-economy/sme/incubators/uae-start-ups-beat-international-competition-winning-20000-entering-afkar-mes-first-intake-2/": {
+    "status": 0,
+    "vivo": false,
+    "bloqueado": false,
+    "error": "TypeError"
+  },
+  "http://domain.me/afkar-me/": {
+    "status": 307,
+    "vivo": true,
+    "bloqueado": false
+  },
+  "https://www.facebook.com/photo.php?v=10153213915890422&l=2420014428853568335": {
+    "status": 404,
+    "vivo": false,
+    "bloqueado": false
+  },
+  "http://mefminute.com/2013/11/04/digital-content-adoption-can-analytics-bridge-the-gap/": {
+    "status": 200,
+    "vivo": true,
+    "bloqueado": false
+  },
+  "http://blogs.wsj.com/middleeast/2014/01/26/digital-companies-eye-mideast-startup-cheer/": {
+    "status": 401,
+    "vivo": true,
+    "bloqueado": true
+  },
+  "http://www.broadcastprome.com/opinion/menas-new-digital-frontier/#.VWyD4MV8KqY": {
+    "status": 404,
+    "vivo": false,
+    "bloqueado": false
+  },
+  "http://www.digitalproductionme.com/article-7278-5-minutes-with-juan-jose-de-la-torre/": {
+    "status": 200,
+    "vivo": true,
+    "bloqueado": false
+  },
+  "http://khaleejtimes.com/kt-article-display-1.asp?xfile=/data/uaebusiness/2013/September/uaebusiness_September60.xml&section=uaebusiness": {
+    "status": 200,
+    "vivo": true,
+    "bloqueado": false
+  },
+  "www.thenational.ae/business/media/dubai-company-to-fund-three-smart-start-ups": {
+    "status": 0,
+    "vivo": false,
+    "bloqueado": false,
+    "error": "TypeError"
+  },
+  "http://jazarah.net/intigral-set-to-shake-up-the-digital-sector-with-menas-first-comprehensive-digital-idea-incubator-afkar-me/": {
+    "status": 200,
+    "vivo": true,
+    "bloqueado": false
+  },
+  "https://audioboom.com/boos/1581700-afkar-me-04-09-2013": {
+    "status": 410,
+    "vivo": false,
+    "bloqueado": false
+  },
+  "http://mefminute.com/2013/06/25/5-minutes-with-intigral/": {
+    "status": 200,
+    "vivo": true,
+    "bloqueado": false
+  },
+  "http://mefminute.com/2013/07/19/whats-behind-the-growth-of-mobile-digital-content-in-the-middle-east/": {
+    "status": 200,
+    "vivo": true,
+    "bloqueado": false
+  },
+  "http://www.enterprisechannelsmea.com/Moduleid/12104/ModuleType/Enterprise-News/Detail/Intigral-Launches-AFKAR.me%23.UjVQPD-KFfA#.VWj8ScV8KqZ": {
+    "status": 404,
+    "vivo": false,
+    "bloqueado": false
+  },
+  "http://www.wamda.com/2013/09/intigral-launches-new-incubator-afkar": {
+    "status": 200,
+    "vivo": true,
+    "bloqueado": false
+  },
+  "http://www.thenational.ae/business/telecoms/intigral-primed-to-enlarge-its-mena-digital-footprint": {
+    "status": 404,
+    "vivo": false,
+    "bloqueado": false
+  },
+  "http://telecoms.com/interview/etisalat-operators-in-the-mena-region-have-really-stepped-up/": {
+    "status": 403,
+    "vivo": true,
+    "bloqueado": true
+  },
+  "http://wn.com/juan_jose_de_la_torre": {
+    "status": 0,
+    "vivo": false,
+    "bloqueado": false,
+    "error": "TypeError"
+  },
+  "http://telecoms.com/interview/vp-strategy-corporate-development-intigral-%E2%80%9Clte-will-enable-operators-to-sell-content-based-services%E2%80%9D/": {
+    "status": 403,
+    "vivo": true,
+    "bloqueado": true
+  },
+  "http://www.expansion.com/directorio-empresas/j-j-de-la-torre-medio-ambiente-jardineria-y-servicios-sl_2382866_M89_28.html": {
+    "status": 200,
+    "vivo": true,
+    "bloqueado": false
+  },
+  "http://www.samenacouncil.org/samena_trends/interactive/august2012/": {
+    "status": 200,
+    "vivo": true,
+    "bloqueado": false
+  }
+}

@@ -1,0 +1,268 @@
+{
+  "_": "Apariciones en prensa posteriores al archivo de Squarespace (historial de prensa 2025-2026 y Board del equipo de JJ). Las lee scripts/importar-archivo.mjs y las escribe en src/content/archivo/ como cualquier otra entrada. Titular = el del medio, sin traducir. 'imagen' = fichero en scripts/datos/prensa-img/ (sin extensión). 'destacado' = orden en Prensa destacada, fijado por el equipo de JJ.",
+  "entradas": [
+    {
+      "slug": "el-espanol-latam-poca-vision-publica-ecosistemas-innovacion",
+      "titulo": "Juan José de la Torre (Raven): “En Latam aún hay poca visión pública para crear ecosistemas de innovación a largo plazo”",
+      "fecha": "2025-10-16",
+      "medio": "El Español",
+      "fuenteExterna": "https://www.elespanol.com/invertia/disruptores/america-tech/chile/20251016/juan-jose-torre-raven-latam-poca-vision-publica-crear-ecosistemas-innovacion-largo-plazo/1003743968981_0.html",
+      "tipoFuente": "articulo",
+      "imagen": "el-espanol",
+      "destacado": 1,
+      "extracto": "Entrevista en El Español, en la sección Disruptores, sobre el papel de la IA y la digitalización en la competitividad de Chile y España, y la falta de visión pública de largo plazo en los ecosistemas de innovación latinoamericanos.",
+      "extractoEn": "An El Español interview on the role of AI and digitalisation in the competitiveness of Chile and Spain, and on the lack of long-term public vision in Latin America's innovation ecosystems."
+    },
+    {
+      "slug": "presslatam-nuevo-libro-premio-plata-nonfiction-book-awards",
+      "titulo": "Nuevo libro de JJ de la Torre, CEO de Raven, se lanza en Chile y gana premio Plata en los Nonfiction Book Awards USA",
+      "fecha": "2025-10-03",
+      "medio": "Press Latam",
+      "fuenteExterna": "https://presslatam.cl/2025/10/nuevo-libro-de-jj-de-la-torre-ceo-de-raven-se-lanza-en-chile-y-gana-premio-plata-en-los-nonfiction-book-awards-usa/",
+      "tipoFuente": "articulo",
+      "imagen": "presslatam",
+      "destacado": 2,
+      "extracto": "Cobertura del lanzamiento en Chile de Transformation. Designed., el libro de JJ de la Torre, y de su Silver Award en los Nonfiction Book Awards de Estados Unidos.",
+      "extractoEn": "Coverage of the Chilean launch of Transformation. Designed., JJ de la Torre's book, and of its Silver Award at the US Nonfiction Book Awards."
+    },
+    {
+      "slug": "vida-y-exito-trayectoria-disruptiva-juan-jose-de-la-torre",
+      "titulo": "La trayectoria disruptiva de Juan José de la Torre",
+      "fecha": "2025-09-05",
+      "medio": "Revista Vida y Éxito",
+      "fuenteExterna": "https://www.vidayexito.net/destacadas/la-trayectoria-disruptiva-de-juan-jose-de-la-torre/",
+      "tipoFuente": "articulo",
+      "imagen": "vida-y-exito",
+      "destacado": 3,
+      "extracto": "Perfil como «Personaje de la semana» que recorre la trayectoria de JJ de la Torre, de sus años como directivo internacional a la fundación de Raven.",
+      "extractoEn": "A 'Person of the Week' profile tracing JJ de la Torre's career, from his years as an international executive to founding Raven."
+    },
+    {
+      "slug": "cbs-a-moment-with-jj-de-la-torre",
+      "titulo": "A Moment With: JJ De La Torre",
+      "fecha": "2024-07-18",
+      "medio": "CBS News",
+      "fuenteExterna": "https://www.cbsnews.com/video/a-moment-with-jj-de-la-torre/",
+      "tipoFuente": "video",
+      "imagen": "cbs",
+      "destacado": 4,
+      "extracto": "Entrevista en vídeo para CBS sobre cómo convertir una startup chilena en un referente global de innovación, y sobre el poder de la disrupción y el cambio adaptativo.",
+      "extractoEn": "A video interview for CBS on turning a Chilean startup into a global innovation player, and on the power of disruption and adaptive change."
+    },
+    {
+      "slug": "la-razon-premio-multinacional-raven-disrupcion-para-liderar-industrias",
+      "titulo": "Raven: disrupción para liderar industrias",
+      "fecha": "2025-03-06",
+      "medio": "La Razón",
+      "fuenteExterna": "https://cdn.prod.website-files.com/5f5b8106d2b0e04fb73b2da0/68366f319a56cc9384f32d02_Raven%20Premio%20Multinacional%20LA%20RAZO%CC%81N%202025.pdf",
+      "tipoFuente": "articulo",
+      "imagen": "larazon-premio",
+      "destacado": 5,
+      "extracto": "Especial Premios Multinacional de La Razón: Raven recibe el premio a la Compañía Tecnológica Líder en el Desarrollo de Negocios para Empresas, la primera empresa chilena en lograrlo.",
+      "extractoEn": "La Razón's Multinational Awards special: Raven receives the award for Leading Technology Company in Business Development, the first Chilean company to win it."
+    },
+    {
+      "slug": "la-razon-raven-adquiere-diga",
+      "titulo": "Raven adquiere DIGA y acelera su expansión en España y Europa",
+      "fecha": "2026-02-25",
+      "medio": "La Razón",
+      "fuenteExterna": "https://www.linkedin.com/posts/delatorrejj_raven-diga-larazaejn-activity-7433177679073435648-2TY1",
+      "tipoFuente": "linkedin",
+      "imagen": "larazon-diga",
+      "destacado": 6,
+      "extracto": "La Razón publica la adquisición de DIGA por parte de Raven: dos décadas de experiencia en diseño y tecnología que aceleran su expansión en España y Europa.",
+      "extractoEn": "La Razón covers Raven's acquisition of DIGA: two decades of design and technology experience that accelerate its expansion in Spain and Europe."
+    },
+    {
+      "slug": "la-tercera-unico-latinoamericano-200-lideres-inspiradores-2023",
+      "titulo": "Empresario chileno es el único latinoamericano entre los 200 líderes inspiradores globales de 2023",
+      "fecha": "2023-12-04",
+      "medio": "La Tercera",
+      "fuenteExterna": "https://www.latercera.com/pulso/noticia/empresario-chileno-es-el-unico-latinoamericano-entre-los-200-lideres-inspiradores-globales-de-2023/SSHNXDHMQ5C5NP6HCHCDQGU2WE/",
+      "tipoFuente": "articulo",
+      "imagen": "la-tercera-200",
+      "destacado": 7,
+      "extracto": "La Tercera informa del reconocimiento a JJ de la Torre en el 11.º Cónclave de Liderazgo de White Page International, en Dubái: el único latinoamericano entre los 200 líderes inspiradores de 2023.",
+      "extractoEn": "La Tercera reports on JJ de la Torre's recognition at White Page International's 11th Leadership Conclave in Dubai, the only Latin American among 2023's 200 inspiring leaders."
+    },
+    {
+      "slug": "entorno-vc-transformacion-con-impacto",
+      "titulo": "Transformación con impacto: Juan José de la Torre inspira a líderes y startups",
+      "fecha": "2025-10-13",
+      "medio": "Entorno VC",
+      "fuenteExterna": "https://entorno.vc/transformacion-con-impacto-juan-jose-de-la-torre-inspira-a-lideres-y-startups/",
+      "tipoFuente": "articulo",
+      "imagen": "entorno-vc",
+      "destacado": 9,
+      "extracto": "Crónica de la intervención de JJ de la Torre ante líderes y startups centroamericanos: la transformación digital como desafío estratégico, no solo tecnológico.",
+      "extractoEn": "A report on JJ de la Torre's session with Central American leaders and startups: digital transformation as a strategic challenge, not just a technological one."
+    },
+    {
+      "slug": "startups-latam-estas-listo-para-disrumpir",
+      "titulo": "¿Estás listo para disrumpir? Porque Raven no es para todos",
+      "fecha": "2025-12-05",
+      "medio": "Startups Latam",
+      "fuenteExterna": "https://startupslatam.com/estas-listo-para-disrumpir-porque-raven-no-es-para-todos/",
+      "tipoFuente": "articulo",
+      "imagen": "startups-latam",
+      "destacado": 10,
+      "extracto": "Reportaje sobre el enfoque de Raven para llevar la disrupción a los modelos de negocio de las empresas latinoamericanas.",
+      "extractoEn": "A feature on Raven's approach to bringing disruption into the business models of Latin American companies."
+    },
+
+    {
+      "slug": "business-vitality-205-the-disruptors-playbook",
+      "titulo": "205 - The Disruptor's Playbook with Juan Jose de la Torre",
+      "fecha": "2026-05-01",
+      "medio": "Business Vitality",
+      "fuenteExterna": "https://open.spotify.com/episode/0oglZKBc0fsg8fjubT3jjR",
+      "tipoFuente": "podcast",
+      "imagen": "spotify-disruptors-playbook",
+      "extracto": "Episodio 205 del podcast Business Vitality: el manual del disruptor, con JJ de la Torre.",
+      "extractoEn": "Episode 205 of the Business Vitality podcast: the disruptor's playbook, with JJ de la Torre."
+    },
+    {
+      "slug": "digitalization-vs-transformation-the-billions-mistake",
+      "titulo": "Digitalization vs Transformation: The $Billions Mistake Companies Make",
+      "fecha": "2026-01-27",
+      "medio": "The Business Behind Your Business",
+      "fuenteExterna": "https://www.youtube.com/watch?v=EmPwsOE28Yo",
+      "tipoFuente": "video",
+      "imagen": "yt-EmPwsOE28Yo",
+      "extracto": "Por qué confundir digitalización con transformación es un error de miles de millones, en The Business Behind Your Business.",
+      "extractoEn": "Why confusing digitalization with transformation is a billion-dollar mistake, on The Business Behind Your Business."
+    },
+    {
+      "slug": "design-disruption-and-the-next-wave",
+      "titulo": "Design, Disruption, And The Next Wave",
+      "fecha": "2026-01-13",
+      "medio": "Evan Kirstel",
+      "fuenteExterna": "https://www.youtube.com/watch?v=kwK9chHGndY",
+      "tipoFuente": "video",
+      "imagen": "yt-kwK9chHGndY",
+      "extracto": "Conversación con Evan Kirstel sobre diseño, disrupción y la próxima ola de transformación.",
+      "extractoEn": "A conversation with Evan Kirstel on design, disruption and the next wave of transformation."
+    },
+    {
+      "slug": "liderazgo-en-la-era-digital-libertopolis",
+      "titulo": "Liderazgo en la era digital",
+      "fecha": "2025-11-12",
+      "medio": "Libertópolis",
+      "fuenteExterna": "https://www.youtube.com/watch?v=FvdS9mbIpiw",
+      "tipoFuente": "video",
+      "imagen": "yt-FvdS9mbIpiw",
+      "extracto": "Conversación en Libertópolis sobre liderazgo en la era digital.",
+      "extractoEn": "A conversation on Libertópolis about leadership in the digital era."
+    },
+    {
+      "slug": "la-ia-es-un-gran-elemento-disruptivo-p108",
+      "titulo": "“La IA es un gran elemento disruptivo y aún estamos rascando la superficie” - P 108 - JJ De La Torre",
+      "fecha": "2025-11-07",
+      "medio": "Tania Yovanović",
+      "fuenteExterna": "https://www.youtube.com/watch?v=Bx42lFmnL2k",
+      "tipoFuente": "video",
+      "imagen": "yt-Bx42lFmnL2k",
+      "extracto": "Episodio 108 del podcast de Tania Yovanović: la IA como elemento disruptivo, y por qué las empresas apenas están rascando la superficie.",
+      "extractoEn": "Episode 108 of Tania Yovanović's podcast: AI as a disruptive force, and why companies are only scratching the surface."
+    },
+    {
+      "slug": "duplos-libro-jj-de-la-torre-gana-premio-en-usa",
+      "titulo": "Libro de JJ de la Torre gana Premio en USA",
+      "fecha": "2025-10-09",
+      "medio": "Duplos",
+      "fuenteExterna": "https://duplos.cl/negocios/libro-jj-de-la-torre-premio/227833/2025/10/09/",
+      "tipoFuente": "articulo",
+      "imagen": "duplos-libro",
+      "extracto": "Duplos informa del lanzamiento de Transformation. Designed. y de su premio en los Nonfiction Book Awards de Estados Unidos.",
+      "extractoEn": "Duplos reports on the launch of Transformation. Designed. and its award at the US Nonfiction Book Awards."
+    },
+    {
+      "slug": "portal-innova-lanzamiento-transformation-designed",
+      "titulo": "Juan José de la Torre CEO de Raven lanzó su nuevo libro Transformation. Designed.",
+      "fecha": "2025-09-29",
+      "medio": "Portal Innova",
+      "fuenteExterna": "https://portalinnova.cl/juan-jose-de-la-torre-ceo-de-raven-lanzo-su-nuevo-libro-transformation-designed/",
+      "tipoFuente": "articulo",
+      "imagen": "portalinnova-juan-jose-de-la-torre-ceo-de-raven-lanzo",
+      "extracto": "Crónica de la presentación en Chile de Transformation. Designed. en la Universidad Adolfo Ibáñez, ante clientes, partners, amigos y medios.",
+      "extractoEn": "A report on the Chilean launch of Transformation. Designed. at Universidad Adolfo Ibáñez, in front of clients, partners, friends and press."
+    },
+    {
+      "slug": "hoy-por-hoy-radio-agricultura",
+      "titulo": "Hoy por Hoy – Demafont | Raven – Radio Agricultura",
+      "fecha": "2025-08-26",
+      "medio": "Radio Agricultura",
+      "fuenteExterna": "https://www.youtube.com/watch?v=VKU6kHRwtMM",
+      "tipoFuente": "video",
+      "imagen": "yt-VKU6kHRwtMM",
+      "extracto": "Entrevista en el programa «Hoy por Hoy» de Radio Agricultura.",
+      "extractoEn": "An interview on Radio Agricultura's 'Hoy por Hoy' programme."
+    },
+    {
+      "slug": "portal-innova-empresa-chilena-primera-premio-multinacional",
+      "titulo": "Empresa chilena es la primera en ganar prestigioso premio multinacional español",
+      "fecha": "2025-03-03",
+      "medio": "Portal Innova",
+      "fuenteExterna": "https://portalinnova.cl/empresa-chilena-es-la-primera-en-ganar-prestigioso-premio-multinacional-espanol/",
+      "tipoFuente": "articulo",
+      "imagen": "portalinnova-empresa-chilena-es-la-primera-en-ganar-p",
+      "extracto": "Raven se convierte en la primera empresa chilena en ganar un Premio Multinacional LA RAZÓN, entregado en Madrid.",
+      "extractoEn": "Raven becomes the first Chilean company to win a LA RAZÓN Multinational Award, presented in Madrid."
+    },
+    {
+      "slug": "la-razon-honra-crecimiento-expansion-multinacionales",
+      "titulo": "LA RAZÓN honra la capacidad de crecimiento y expansión de las empresas multinacionales",
+      "fecha": "2025-02-27",
+      "medio": "La Razón",
+      "fuenteExterna": "https://www.larazon.es/economia/razon-honra-capacidad-crecimiento-expansion-empresas-multinacionales_2025022767bfa3d01ba314000104b899.html",
+      "tipoFuente": "articulo",
+      "imagen": "larazon-razon-honra-capacidad-crecimiento-expans",
+      "extracto": "Crónica de los III Premios Multinacional de La Razón, en los que Raven recibió el premio a la Compañía Tecnológica Líder en el Desarrollo de Negocios para Empresas.",
+      "extractoEn": "La Razón's report on its 3rd Multinational Awards, where Raven received the award for Leading Technology Company in Business Development."
+    },
+    {
+      "slug": "diario-estrategia-neobancos-latam",
+      "titulo": "Hasta un 50% más ha aumentado los usuarios que prefieren neo bancos por sobre los tradicionales en Latam",
+      "fecha": "2025-01-16",
+      "medio": "Diario Estrategia",
+      "fuenteExterna": "https://www.diarioestrategia.cl/texto-diario/mostrar/5139820/hasta-50-aumentado-usuarios-prefieren-neo-bancos-sobre-tradicionales-latam",
+      "tipoFuente": "articulo",
+      "imagen": "diarioestrategia-hasta-50-aumentado-usuarios-prefieren-ne",
+      "extracto": "Diario Estrategia analiza el crecimiento de los neobancos frente a la banca tradicional en América Latina, con la mirada de JJ de la Torre.",
+      "extractoEn": "Diario Estrategia looks at the growth of neobanks versus traditional banks in Latin America, with insight from JJ de la Torre."
+    },
+    {
+      "slug": "portal-innova-chile-segunda-economia-mas-innovadora",
+      "titulo": "Chile se consolida como la segunda economía más innovadora de América Latina, sólo por detrás de Brasil",
+      "fecha": "2025-01-15",
+      "medio": "Portal Innova",
+      "fuenteExterna": "https://portalinnova.cl/chile-se-consolida-como-la-segunda-economia-mas-innovadora-de-america-latina-solo-por-detras-de-brasil/",
+      "tipoFuente": "articulo",
+      "imagen": "portalinnova-chile-se-consolida-como-la-segunda-econo",
+      "extracto": "Portal Innova repasa el avance de Chile en el Global Innovation Index 2024, segunda economía más innovadora de la región, con comentarios de JJ de la Torre.",
+      "extractoEn": "Portal Innova covers Chile's rise in the 2024 Global Innovation Index, now the region's second most innovative economy, with comments from JJ de la Torre."
+    },
+    {
+      "slug": "diario-estrategia-200-global-inspirational-leaders-2023",
+      "titulo": "Chileno destaca entre los 200 Global Inspirational Leaders Award 2023",
+      "fecha": "2023-12-05",
+      "medio": "Diario Estrategia",
+      "fuenteExterna": "https://www.diarioestrategia.cl/texto-diario/mostrar/4640147/chileno-destaca-entre-200-global-inspirational-leaders-award-2023",
+      "tipoFuente": "articulo",
+      "imagen": "diarioestrategia-200-lideres-2023",
+      "extracto": "Diario Estrategia recoge el reconocimiento a JJ de la Torre entre los 200 Global Inspirational Leaders de 2023, en Dubái.",
+      "extractoEn": "Diario Estrategia on JJ de la Torre's recognition among 2023's 200 Global Inspirational Leaders, in Dubai."
+    },
+    {
+      "slug": "telemadrid-madrid-lidera-captacion-empresas-tecnologia",
+      "titulo": "Madrid lidera la captación de empresas de tecnología",
+      "fecha": "2023-09-24",
+      "medio": "Telemadrid",
+      "fuenteExterna": "https://www.telemadrid.es/programas/telenoticias-fin-de-semana/Madrid-lidera-la-captacion-de-empresas-de-tecnologia-2-2599859994--20230924024021.html",
+      "tipoFuente": "video",
+      "imagen": "telemadrid-2023",
+      "extracto": "Pieza de Telenoticias sobre Madrid como polo de atracción de empresas tecnológicas, que ya reúne una cuarta parte de las compañías de alta y media tecnología de España.",
+      "extractoEn": "A Telenoticias report on Madrid as a magnet for technology companies, now home to a quarter of Spain's high and medium-tech firms."
+    }
+  ]
+}

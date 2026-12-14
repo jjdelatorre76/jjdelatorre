@@ -1,0 +1,169 @@
+---
+/**
+ * PRESS KIT — un solo sitio del que periodistas y organizadores se llevan todo,
+ * en vez de pedir los assets por correo cada vez.
+ *
+ * Los huecos marcados esperan material definitivo (fotos en alta, logo de JJ,
+ * sello del premio, dossier). Lo que ya existe se sirve de verdad.
+ */
+import { t, ruta, localePath, type Locale } from '@/i18n/designed';
+import jj from '@/data/jj.json';
+import HuecoPendiente from '@/components/HuecoPendiente.astro';
+import RavenMark from '@/components/RavenMark.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const d = t(locale);
+const p = d.prensa;
+const mailto = `mailto:${jj.links.email}?subject=${encodeURIComponent(p.contactoAsunto)}`;
+---
+
+<header class="cab seccion" data-bg="blanco">
+  <div class="wrap">
+    <h1 class="cab-h1" data-split>{p.h1}</h1>
+    <p class="lead cab-intro reveal">{p.intro}</p>
+  </div>
+</header>
+
+<section class="kit" data-bg="crema">
+  <div class="wrap kit-rejilla" data-reveal-grupo>
+
+    <!-- Bio: esto sí existe -->
+    <article class="kit-bloque reveal">
+      <p class="kicker">{p.bioKicker}</p>
+      <p class="kit-texto">{p.bioTexto}</p>
+      <a class="kit-descarga" href={ruta(d.historia.bioFile)} download>
+        <span class="kit-descarga-tipo" aria-hidden="true">PDF</span>
+        <span class="kit-descarga-txt">{p.bioCta}</span>
+        <span class="kit-descarga-flecha" aria-hidden="true">↓</span>
+      </a>
+    </article>
+
+    <!-- Fotos: pendiente de originales -->
+    <article class="kit-bloque reveal">
+      <p class="kicker">{p.fotosKicker}</p>
+      <p class="kit-texto">{p.fotosTexto}</p>
+      <HuecoPendiente locale={locale} que={p.fotosPendiente} ratio="3 / 2" />
+    </article>
+
+    <!-- Logos: el de Raven existe; el de JJ no -->
+    <article class="kit-bloque reveal">
+      <p class="kicker">{p.logosKicker}</p>
+      <p class="kit-texto">{p.logosTexto}</p>
+      <div class="logo-caja">
+        <RavenMark alto="1.6rem" />
+        <span class="logo-pie">{p.logoRaven}</span>
+      </div>
+      <HuecoPendiente locale={locale} que={p.logoJJPendiente} ratio="3 / 1" />
+    </article>
+
+    <!-- Materiales: portada real + dossier pendiente -->
+    <article class="kit-bloque reveal">
+      <p class="kicker">{p.materialesKicker}</p>
+      <p class="kit-texto">{p.materialesTexto}</p>
+      <figure class="kit-portada">
+        <img src={ruta('/img/book-cover-800.webp')} alt={d.libro.coverAlt} width="1002" height="1500" loading="lazy" decoding="async" />
+      </figure>
+      <HuecoPendiente locale={locale} que={p.dossierPendiente} ratio="3 / 2" />
+    </article>
+
+  </div>
+</section>
+
+<section class="kit-todo sec--tinta" data-bg="tinta">
+  <div class="wrap-prosa" data-reveal-grupo>
+    <p class="kicker reveal">{p.todoKicker}</p>
+    <div class="reveal todo-hueco">
+      <HuecoPendiente locale={locale} que={p.todoPendiente} ratio="6 / 1" />
+    </div>
+    <a class="accion reveal" href={mailto}>{p.contactoCta} <span class="flecha" aria-hidden="true">→</span></a>
+  </div>
+</section>
+
+<style>
+  .cab { padding-top: clamp(7.5rem, 14vh, 11rem); }
+  .cab-h1 { font-size: var(--t-3xl); font-weight: 740; max-width: 14ch; }
+  .cab-intro { margin-top: var(--sp-lg); }
+
+  .kit { padding-block: var(--sp-2xl) var(--sp-3xl); }
+  .kit-todo { padding-block: var(--sp-2xl); }
+
+  .kit-descarga {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7em;
+    padding: 0.75em 1.1em;
+    border-radius: var(--radio-foto);
+    background: var(--blanco);
+    box-shadow: 0 0 0 1px var(--linea);
+    text-decoration: none;
+    color: inherit;
+    width: fit-content;
+    transition: translate var(--dur-2) var(--ease-out), box-shadow var(--dur-2) var(--ease-out);
+  }
+
+  .kit-descarga:hover {
+    translate: 0 -2px;
+    box-shadow: 0 0 0 1px color-mix(in oklab, var(--tinta) 24%, transparent), 0 14px 30px -18px oklch(23% 0.018 55 / 0.4);
+  }
+
+  .kit-descarga-tipo {
+    font-size: var(--t-xs);
+    font-weight: 720;
+    letter-spacing: 0.06em;
+    color: var(--lapiz);
+  }
+
+  .kit-descarga-txt { font-size: var(--t-sm); font-weight: 620; }
+
+  .kit-rejilla {
+    display: grid;
+    gap: var(--sp-xl);
+    grid-template-columns: 1fr;
+    /* sin esto, la fila se estira al bloque más alto y el corto deja un vacío */
+    align-items: start;
+  }
+
+  @media (min-width: 52rem) {
+    .kit-rejilla { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  .kit-bloque {
+    display: grid;
+    gap: var(--sp-sm);
+    align-content: start;
+  }
+
+  .kit-texto {
+    font-size: var(--t-sm);
+    color: var(--tinta-2);
+    max-width: 42ch;
+  }
+
+  .logo-caja {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-md);
+    padding: var(--sp-md);
+    border-radius: var(--radio-foto);
+    background: var(--blanco);
+    box-shadow: 0 0 0 1px var(--linea);
+  }
+
+  .logo-pie { font-size: var(--t-xs); color: var(--tinta-3); }
+
+  .kit-portada {
+    margin: 0;
+    max-width: 11rem;
+    border-radius: var(--radio-foto);
+    overflow: clip;
+    box-shadow: 0 18px 40px -22px oklch(23% 0.018 55 / 0.4);
+  }
+
+  .kit-portada img { width: 100%; height: auto; }
+
+  .todo-hueco { margin: var(--sp-md) 0 var(--sp-lg); }
+</style>

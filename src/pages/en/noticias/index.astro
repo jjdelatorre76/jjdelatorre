@@ -1,0 +1,13 @@
+---
+import Base from '@/layouts/Base.astro';
+import NoticiasView from '@/components/NoticiasView.astro';
+import { t } from '@/i18n/designed';
+import { schemaNoticias } from '@/lib/schema-paginas';
+
+const d = t('en');
+const ld = await schemaNoticias(Astro.site!, 'en');
+---
+
+<Base locale="en" title={d.meta.noticiasTitle} description={d.meta.noticiasDescription} path="/noticias" tipoPagina="CollectionPage" paginaExtra={ld.pagina} schema={ld.nodos}>
+  <NoticiasView locale="en" />
+</Base>

@@ -1,0 +1,208 @@
+{
+  "_": "Único archivo a editar cada año. Las cifras del contador del hero y las fichas de obra salen de aquí.",
+  "updated": "2026",
+  "counters": [
+    {
+      "id": "products",
+      "value": "35",
+      "suffix": "+",
+      "label": {
+        "es": "productos lanzados al mercado",
+        "en": "products shipped to market"
+      },
+      "note": {
+        "es": "en 5 años",
+        "en": "in 5 years"
+      }
+    },
+    {
+      "id": "neobanks",
+      "value": "3",
+      "suffix": "",
+      "label": {
+        "es": "neobancos vivos",
+        "en": "neobanks live"
+      },
+      "note": {
+        "es": "en México",
+        "en": "in Mexico"
+      }
+    },
+    {
+      "id": "fintechs",
+      "value": "2",
+      "suffix": "",
+      "label": {
+        "es": "fintechs lanzadas",
+        "en": "fintechs launched"
+      },
+      "note": {
+        "es": "México y EE.UU.",
+        "en": "Mexico & the U.S."
+      }
+    },
+    {
+      "id": "keynotes",
+      "value": "200",
+      "suffix": "+",
+      "label": {
+        "es": "keynotes",
+        "en": "keynotes"
+      },
+      "note": {
+        "es": "en 4 continentes",
+        "en": "across 4 continents"
+      }
+    }
+  ],
+  "feesLine": {
+    "es": "fees ligados a resultados. no a horas.",
+    "en": "fees tied to outcomes. not hours."
+  },
+  "cases": [
+    {
+      "num": "001",
+      "period": "2021—2025",
+      "market": {
+        "es": "México",
+        "en": "Mexico"
+      },
+      "sector": {
+        "es": "banca digital",
+        "en": "digital banking"
+      },
+      "stamp": {
+        "es": "vivo ×3",
+        "en": "live ×3"
+      },
+      "title": {
+        "es": "la serie de los tres neobancos",
+        "en": "the three-neobank series"
+      },
+      "built": {
+        "es": "Tres neobancos completos — marca, producto, licencia y operación — para tres segmentos distintos del mercado mexicano.",
+        "en": "Three full neobanks — brand, product, license and operations — for three distinct segments of the Mexican market."
+      },
+      "time": {
+        "es": "El mismo método, tres veces: de kick-off a primer cliente real en ciclos de meses, no de años.",
+        "en": "The same method, three times: kick-off to first real customer in cycles of months, not years."
+      },
+      "after": {
+        "es": "Los tres siguen vivos y operando hoy. Mismo método, tres resultados distintos — y aprendizaje compuesto en cada iteración.",
+        "en": "All three are alive and operating today. Same method, three different outcomes — and compounding learning with every iteration."
+      },
+      "fee": {
+        "es": "Parte del fee solo se cobraba si el banco abría y operaba. Sin cliente real, sin cobro.",
+        "en": "Part of the fee was only collected if the bank opened and operated. No real customer, no payment."
+      }
+    },
+    {
+      "num": "002",
+      "period": "2023—",
+      "market": {
+        "es": "EE.UU.",
+        "en": "U.S."
+      },
+      "sector": {
+        "es": "fintech",
+        "en": "fintech"
+      },
+      "stamp": {
+        "es": "shipped",
+        "en": "shipped"
+      },
+      "title": {
+        "es": "entrar en EE.UU. construyendo",
+        "en": "entering the U.S. by building"
+      },
+      "built": {
+        "es": "Una fintech lanzada en el mercado más competitivo del mundo — construyendo desde dentro, no aterrizando con un informe.",
+        "en": "A fintech launched in the most competitive market on earth — building from the inside, not landing with a report."
+      },
+      "time": {
+        "es": "De cero a producto operando con clientes reales dentro del primer año.",
+        "en": "From zero to a product operating with real customers within the first year."
+      },
+      "after": {
+        "es": "Operativa y creciendo. La entrada al mercado se ganó con producto, no con PowerPoint.",
+        "en": "Operating and growing. Market entry was earned with product, not PowerPoint."
+      },
+      "fee": {
+        "es": "Estructura ligada a outcome: el fee acompañaba la tracción, no las horas.",
+        "en": "Outcome-tied structure: the fee tracked traction, not hours."
+      }
+    },
+    {
+      "num": "003",
+      "period": "2021—2026",
+      "market": {
+        "es": "4 industrias",
+        "en": "4 industries"
+      },
+      "sector": {
+        "es": "retail · financiero · aerolíneas · industria",
+        "en": "retail · finance · airlines · industry"
+      },
+      "stamp": {
+        "es": "repetible",
+        "en": "repeatable"
+      },
+      "title": {
+        "es": "35+ productos en 5 años",
+        "en": "35+ products in 5 years"
+      },
+      "built": {
+        "es": "El caso agregado: más de treinta y cinco productos digitales lanzados en retail, financiero, aerolíneas e industria.",
+        "en": "The aggregate case: more than thirty-five digital products shipped across retail, finance, airlines and industry."
+      },
+      "time": {
+        "es": "Cinco años. Una media de un lanzamiento cada siete semanas.",
+        "en": "Five years. An average of one launch every seven weeks."
+      },
+      "after": {
+        "es": "La prueba de que el método es repetible: sectores distintos, el mismo sistema de construcción.",
+        "en": "Proof the method is repeatable: different sectors, the same building system."
+      },
+      "fee": {
+        "es": "Cada contrato con fee ligado a resultados. Ninguno por horas.",
+        "en": "Every contract with an outcome-tied fee. None by the hour."
+      }
+    },
+    {
+      "num": "004",
+      "period": "2025—",
+      "market": {
+        "es": "Madrid",
+        "en": "Madrid"
+      },
+      "sector": {
+        "es": "m&a · europa–latam",
+        "en": "m&a · europe–latam"
+      },
+      "stamp": {
+        "es": "en obra",
+        "en": "in progress"
+      },
+      "title": {
+        "es": "Diga— y la expansión europea",
+        "en": "Diga— and the European expansion"
+      },
+      "built": {
+        "es": "Una compañía también se construye: la primera adquisición de una serie, con Madrid como puente Europa–Latam.",
+        "en": "A company gets built too: the first acquisition of a series, with Madrid as the Europe–Latam bridge."
+      },
+      "time": {
+        "es": "De la tesis de expansión a la primera adquisición cerrada. La velocidad también aplica al M&A.",
+        "en": "From expansion thesis to first closed acquisition. Speed applies to M&A too."
+      },
+      "after": {
+        "es": "Raven opera ya a ambos lados del Atlántico. La serie continúa.",
+        "en": "Raven now operates on both sides of the Atlantic. The series continues."
+      },
+      "fee": {
+        "es": "Aquí el riesgo es todo nuestro: capital propio. La forma más alta de fee ligado a resultado.",
+        "en": "Here the risk is all ours: our own capital. The highest form of outcome-tied fee."
+      }
+    }
+  ]
+}

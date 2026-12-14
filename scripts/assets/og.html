@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<style>
+  @font-face {
+    font-family: 'Hanken Grotesk';
+    src: url('../../public/fonts/hanken-var.woff2') format('woff2-variations');
+    font-weight: 100 900;
+  }
+
+  * { margin: 0; box-sizing: border-box; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    position: relative;
+    background: #fbfaf8;
+    color: #3b352d;
+    font-family: 'Hanken Grotesk', sans-serif;
+    padding: 56px 64px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 21px;
+    font-weight: 600;
+  }
+  .punto { color: #d24a23; }
+  .meta { color: #8d8273; font-weight: 560; font-size: 19px; }
+
+  .frase {
+    margin-top: auto;
+    margin-bottom: auto;
+    font-size: 98px;
+    font-weight: 750;
+    line-height: 0.99;
+    letter-spacing: -0.035em;
+    display: grid;
+  }
+  .frase .acento { color: #d24a23; }
+
+  .pie {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-top: 2px solid #3b352d;
+    padding-top: 22px;
+    font-size: 20px;
+    font-weight: 560;
+    color: #6b6155;
+  }
+</style>
+</head>
+<body>
+  <div class="top">
+    <span>JJ de la Torre<span class="punto">.</span></span>
+    <span class="meta">jjdelatorre.co</span>
+  </div>
+
+  <h1 class="frase">
+    <span data-l></span>
+  </h1>
+
+  <div class="pie">
+    <span data-pie>Madrid — con el mundo en el pasaporte</span>
+    <span data-esencia>El cambio se diseña.</span>
+  </div>
+
+  <script>
+    const lang = new URLSearchParams(location.search).get('lang') ?? 'es';
+    const lineas = lang === 'en'
+      ? ['Nothing', 'that matters', 'happens by', '<span class="acento">accident.</span>']
+      : ['Nada', 'de lo que', 'importa ocurre', 'por <span class="acento">accidente.</span>'];
+    document.querySelector('.frase').innerHTML = lineas.map(l => `<span>${l}</span>`).join('');
+    if (lang === 'en') {
+      document.documentElement.lang = 'en';
+      document.querySelector('[data-pie]').textContent = 'Madrid — with the world in my passport';
+      document.querySelector('[data-esencia]').textContent = 'Change is designed.';
+    }
+  </script>
+</body>
+</html>

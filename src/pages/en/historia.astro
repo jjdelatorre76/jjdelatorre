@@ -1,0 +1,11 @@
+---
+import Base from '@/layouts/Base.astro';
+import HistoriaView from '@/components/HistoriaView.astro';
+import { t } from '@/i18n/designed';
+
+const d = t('en');
+---
+
+<Base locale="en" title={d.meta.historiaTitle} description={d.meta.historiaDescription} path="/historia" tipoPagina="AboutPage">
+  <HistoriaView locale="en" />
+</Base>

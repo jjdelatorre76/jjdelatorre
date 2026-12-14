@@ -1,0 +1,59 @@
+---
+/**
+ * Artículo con cuerpo propio de JJ (los posts de su blog). Es el único caso en
+ * que se publica texto: no hay fuente externa y Squarespace no lo marcó como
+ * ficha de enlace, así que el texto es suyo.
+ */
+import { t, ruta, localePath, type Locale } from '@/i18n/designed';
+
+interface Props {
+  entrada: any;
+  locale: Locale;
+  Cuerpo: any;
+}
+
+const { entrada, locale, Cuerpo } = Astro.props;
+const d = t(locale);
+const a = entrada.data;
+const es = locale === 'es';
+const titulo = es ? a.titulo : a.tituloEn;
+
+const fechaLegible = new Intl.DateTimeFormat(es ? 'es-ES' : 'en-GB', {
+  year: 'numeric', month: 'long', day: 'numeric',
+}).format(a.fecha);
+---
+
+<article class="art seccion" data-bg="blanco">
+  <div class="wrap-prosa">
+    <a class="volver reveal" href={localePath(locale, '/ideas')}>
+      <span aria-hidden="true">←</span> {d.ideas.h1}
+    </a>
+
+    <p class="art-meta reveal"><span class="art-fecha">{fechaLegible}</span></p>
+    <h1 class="art-titulo" data-split>{titulo}</h1>
+
+    {a.imagenDestacada && (
+      <figure class="art-foto reveal">
+        <img src={ruta(`/img/archivo/${a.imagenDestacada}`)} alt="" width="900" height="600" loading="eager" decoding="async" />
+      </figure>
+    )}
+
+    <div class="art-cuerpo reveal"><Cuerpo /></div>
+  </div>
+</article>
+
+<style>
+  .art { padding-top: clamp(7.5rem, 14vh, 11rem); }
+  .volver { display: inline-block; margin-bottom: var(--sp-lg); font-size: var(--t-sm); font-weight: 600; color: var(--tinta-2); text-decoration: none; }
+  .volver:hover { color: var(--lapiz); }
+  .art-meta { font-size: var(--t-xs); color: var(--tinta-3); margin-bottom: var(--sp-sm); }
+  .art-titulo { font-size: var(--t-2xl); font-weight: 720; line-height: 1.08; letter-spacing: var(--track-display); text-wrap: balance; }
+  .art-foto { margin: var(--sp-xl) 0 0; border-radius: var(--radio-foto); overflow: clip; }
+  .art-foto img { width: 100%; height: auto; }
+  .art-cuerpo { margin-top: var(--sp-xl); font-size: var(--t-base); line-height: 1.7; color: var(--tinta-2); }
+  .art-cuerpo :global(h2), .art-cuerpo :global(h3) { margin: var(--sp-xl) 0 var(--sp-sm); color: var(--tinta); font-size: var(--t-lg); }
+  .art-cuerpo :global(p) { margin-bottom: var(--sp-md); }
+  .art-cuerpo :global(ul) { margin: 0 0 var(--sp-md) 1.1rem; }
+  .art-cuerpo :global(li) { margin-bottom: 0.4rem; }
+  .art-cuerpo :global(a) { color: var(--lapiz-hondo, var(--lapiz)); }
+</style>

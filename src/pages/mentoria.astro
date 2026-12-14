@@ -1,0 +1,11 @@
+---
+import Base from '@/layouts/Base.astro';
+import MentoriaView from '@/components/MentoriaView.astro';
+import { t } from '@/i18n/designed';
+
+const d = t('es');
+---
+
+<Base locale="es" title={d.meta.mentoriaTitle} description={d.meta.mentoriaDescription} path="/mentoria">
+  <MentoriaView locale="es" />
+</Base>

@@ -1,0 +1,233 @@
+---
+/**
+ * Página de una entrada de vídeo. Es el único caso con página propia: el embed
+ * sí es contenido legítimo (lo sirve YouTube), a diferencia del texto del medio.
+ *
+ * Carga diferida de verdad: hasta que no se pulsa no se pide NADA a YouTube —
+ * ni el iframe ni la miniatura, porque el póster es nuestra imagen destacada.
+ */
+import { t, ruta, localePath, type Locale } from '@/i18n/designed';
+
+interface Props {
+  entrada: any;
+  locale: Locale;
+}
+
+const { entrada, locale } = Astro.props;
+const d = t(locale);
+const a = entrada.data;
+const es = locale === 'es';
+
+const titulo = es ? a.titulo : a.tituloEn;
+const extracto = (es ? a.extracto : a.extractoEn) || a.extracto;
+
+/* id del vídeo desde cualquiera de las formas de URL de YouTube */
+function idYoutube(url: string): string | null {
+  try {
+    const u = new URL(url);
+    if (u.hostname.includes('youtu.be')) return u.pathname.slice(1) || null;
+    return u.searchParams.get('v') ?? u.pathname.split('/').pop() ?? null;
+  } catch {
+    return null;
+  }
+}
+const vid = a.fuenteExterna ? idYoutube(a.fuenteExterna) : null;
+
+const fechaLegible = new Intl.DateTimeFormat(es ? 'es-ES' : 'en-GB', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+}).format(a.fecha);
+---
+
+<article class="entrada seccion" data-bg="blanco">
+  <div class="wrap-prosa">
+    <a class="volver reveal" href={localePath(locale, '/noticias')}>
+      <span aria-hidden="true">←</span> {d.archivo.volver}
+    </a>
+
+    <p class="ent-meta reveal">
+      {a.medio && <span class="ent-medio">{a.medio}</span>}
+      <span class="ent-fecha">{fechaLegible}</span>
+    </p>
+
+    <h1 class="ent-titulo" data-split>{titulo}</h1>
+
+    {extracto && <p class="lead ent-extracto reveal">{extracto}</p>}
+
+    {
+      vid && (
+        <div class="video reveal" data-video={vid} data-titulo={titulo}>
+          <button class="video-boton" type="button" data-video-play>
+            {a.imagenDestacada && (
+              <img
+                class="video-poster"
+                src={ruta(`/img/archivo/${a.imagenDestacada}`)}
+                alt=""
+                loading="lazy"
+                decoding="async"
+                width="900"
+                height="600"
+              />
+            )}
+            <span class="video-play" aria-hidden="true">▶</span>
+            <span class="visually-hidden">{d.archivo.cargarVideo}</span>
+          </button>
+        </div>
+      )
+    }
+
+    <p class="ent-aviso reveal">{d.archivo.videoAviso}</p>
+
+    {
+      a.fuenteExterna && (
+        <p class="ent-fuente reveal">
+          <a class="accion" href={a.fuenteExterna} target="_blank" rel="noopener">
+            {d.archivo.verEn} {a.medio}
+            <span class="flecha" aria-hidden="true">↗</span>
+            <span class="visually-hidden"> — {d.a11y.newTab}</span>
+          </a>
+        </p>
+      )
+    }
+  </div>
+</article>
+
+<style>
+  .entrada {
+    padding-top: clamp(7.5rem, 14vh, 11rem);
+  }
+
+  .volver {
+    display: inline-block;
+    margin-bottom: var(--sp-lg);
+    font-size: var(--t-sm);
+    font-weight: 600;
+    color: var(--tinta-2);
+    text-decoration: none;
+  }
+
+  .volver:hover {
+    color: var(--lapiz);
+  }
+
+  .ent-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5em;
+    font-size: var(--t-xs);
+    color: var(--tinta-3);
+    margin-bottom: var(--sp-sm);
+  }
+
+  .ent-medio {
+    font-weight: 650;
+    color: var(--lapiz-hondo, var(--lapiz));
+  }
+
+  .ent-fecha::before {
+    content: '·';
+    margin-right: 0.5em;
+  }
+
+  .ent-titulo {
+    font-size: var(--t-2xl);
+    font-weight: 720;
+    line-height: 1.08;
+    letter-spacing: var(--track-display);
+    text-wrap: balance;
+  }
+
+  .ent-extracto {
+    margin-top: var(--sp-md);
+  }
+
+  .video {
+    margin-top: var(--sp-xl);
+    position: relative;
+    aspect-ratio: 16 / 9;
+    border-radius: var(--radio-foto);
+    overflow: clip;
+    background: var(--tinta-fondo);
+  }
+
+  .video-boton {
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    position: relative;
+  }
+
+  .video-poster {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.62;
+    transition: opacity var(--dur-2) var(--ease-out), scale var(--dur-3) var(--ease-out);
+  }
+
+  .video-boton:hover .video-poster {
+    opacity: 0.78;
+    scale: 1.02;
+  }
+
+  .video-play {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-size: clamp(2.4rem, 6vw, 3.6rem);
+    color: var(--blanco);
+    text-shadow: 0 6px 30px oklch(22% 0.016 55 / 0.6);
+    transition: scale var(--dur-2) var(--ease-out);
+  }
+
+  .video-boton:hover .video-play {
+    scale: 1.08;
+  }
+
+  .video :global(iframe) {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+  }
+
+  .ent-aviso {
+    margin-top: var(--sp-sm);
+    font-size: var(--t-xs);
+    color: var(--tinta-3);
+  }
+
+  .ent-fuente {
+    margin-top: var(--sp-xl);
+  }
+</style>
+
+<script>
+  /* Sustituye el póster por el iframe solo al pulsar. */
+  const iniciar = () => {
+    document.querySelectorAll<HTMLElement>('[data-video]').forEach((caja) => {
+      const boton = caja.querySelector<HTMLButtonElement>('[data-video-play]');
+      if (!boton || caja.dataset.listo === '1') return;
+      caja.dataset.listo = '1';
+      boton.addEventListener('click', () => {
+        const id = caja.dataset.video;
+        if (!id) return;
+        const iframe = document.createElement('iframe');
+        iframe.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
+        iframe.title = caja.dataset.titulo ?? 'YouTube';
+        iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+        iframe.allowFullscreen = true;
+        caja.replaceChildren(iframe);
+      });
+    });
+  };
+
+  iniciar();
+  document.addEventListener('astro:page-load', iniciar);
+</script>

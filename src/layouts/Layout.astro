@@ -1,0 +1,97 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import { t, localePath, type Locale } from '@/i18n/content';
+import Masthead from '@/components/Masthead.astro';
+import Footer from '@/components/Footer.astro';
+import CookieBanner from '@/components/CookieBanner.astro';
+import '@/styles/global.css';
+
+interface Props {
+  locale: Locale;
+  title: string;
+  description: string;
+  /** Ruta sin prefijo de idioma, p. ej. '/' o '/sobre' */
+  path: string;
+  noIndex?: boolean;
+  /** Mundo inicial del lienzo (la portada arranca en navy) */
+  initialBg?: 'navy' | 'bone';
+}
+
+const { locale, title, description, path, noIndex = false, initialBg = 'navy' } = Astro.props;
+const dict = t(locale);
+const site = Astro.site ?? new URL('https://jjdelatorre.co');
+const withSlash = (p: string) => (p === '/' || p.endsWith('/') ? p : `${p}/`);
+const canonical = new URL(withSlash(localePath(locale, path)), site);
+const altEs = new URL(withSlash(localePath('es', path === '/about' ? '/sobre' : path)), site);
+const altEn = new URL(withSlash(localePath('en', path === '/sobre' ? '/about' : path)), site);
+const ogImage = new URL(locale === 'es' ? '/og-es.png' : '/og-en.png', site);
+const isHome = path === '/';
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noIndex && <meta name="robots" content="noindex" />}
+    {
+      !noIndex && (
+        <>
+          <link rel="canonical" href={canonical} />
+          <link rel="alternate" hreflang="es" href={altEs} />
+          <link rel="alternate" hreflang="en" href={altEn} />
+          <link rel="alternate" hreflang="x-default" href={altEs} />
+        </>
+      )
+    }
+    <link rel="preload" href="/fonts/schibsted-var.woff2" as="font" type="font/woff2" crossorigin />
+    {isHome && <link rel="preload" as="image" type="image/webp" imagesrcset="/img/jj-office-1280.webp 1280w, /img/jj-office-1920.webp 1920w" imagesizes="100vw" />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content={initialBg === 'navy' ? '#15141f' : '#fbfbfc'} />
+    <meta name="generator" content={Astro.generator} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="JJ de la Torre" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content={locale === 'es' ? 'es_ES' : 'en_US'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <script is:inline>
+      /* Antes del primer paint: los revelados solo se ocultan con JS presente. */
+      document.documentElement.classList.add('js');
+    </script>
+
+    <ClientRouter />
+  </head>
+  <body data-initial-bg={initialBg}>
+    <div id="bg-morph" aria-hidden="true" style={initialBg === 'bone' ? 'background: var(--bone)' : undefined}></div>
+
+    <a href="#contenido" class="skip-link">{dict.masthead.skip}</a>
+
+    <Masthead locale={locale} path={path} />
+
+    <main id="contenido">
+      <slot />
+    </main>
+
+    <Footer locale={locale} />
+    <CookieBanner locale={locale} />
+
+    <script>
+      import '@/scripts/global.ts';
+      import '@/scripts/scrolly.ts';
+    </script>
+  </body>
+</html>

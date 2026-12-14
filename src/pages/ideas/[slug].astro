@@ -1,0 +1,33 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '@/layouts/Base.astro';
+import ArchivoArticuloView from '@/components/ArchivoArticuloView.astro';
+import { ruta } from '@/i18n/designed';
+import { schemaArticulo, descripcionArticulo } from '@/lib/schema-paginas';
+
+export async function getStaticPaths() {
+  const entradas = await getCollection('archivo');
+  return entradas
+    .filter((e) => e.data.publicado && e.data.tieneCuerpo)
+    .map((entrada) => ({ params: { slug: entrada.data.slug }, props: { entrada } }));
+}
+
+const { entrada } = Astro.props;
+const a = entrada.data;
+const { Content } = await render(entrada);
+const titulo = 'es' === 'es' ? a.titulo : a.tituloEn;
+const extracto = descripcionArticulo('es', entrada);
+---
+
+<Base
+  locale="es"
+  title={`${titulo} — JJ de la Torre`}
+  description={extracto}
+  path={`/ideas/${a.slug}`}
+  ogImagen={a.imagenDestacada ? ruta(`/img/archivo/${a.imagenDestacada}`) : undefined}
+  nombreMiga={titulo}
+  articulo={{ publicado: a.fecha }}
+  schema={[schemaArticulo(Astro.site!, 'es', entrada)]}
+>
+  <ArchivoArticuloView entrada={entrada} locale="es" Cuerpo={Content} />
+</Base>

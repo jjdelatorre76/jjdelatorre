@@ -1,0 +1,322 @@
+---
+import { t, ruta, type Locale } from '@/i18n/designed';
+import jj from '@/data/jj.json';
+import { loc } from '@/lib/datos';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const d = t(locale);
+const h = d.historia;
+const pad = (n: number) => String(n + 1).padStart(2, '0');
+const es = locale === 'es';
+/* los seis que curó el equipo de JJ, en su orden; el primero manda */
+const [premioJefe, ...premiosResto] = jj.premios;
+---
+
+<header class="cab seccion" data-bg="blanco">
+  <div class="wrap">
+    <h1 class="cab-h1" data-split>
+      {h.h1} <span class="cab-sufijo">{h.h1Sufijo}</span>
+    </h1>
+    <p class="lead cab-intro reveal">{h.intro}</p>
+  </div>
+</header>
+
+<!-- ============ LOS CRUCES — una vida recorrida, no un currículum ============ -->
+<ol class="cruces" role="list">
+  {
+    jj.historia.map((c0, i) => { const c = loc(c0, locale); return (
+      <li class="cruce" data-capitulo data-bg={i % 2 ? "crema" : "blanco"}>
+        <span class="cruce-lugar" data-lugar aria-hidden="true">{c.lugar}</span>
+        <div class="wrap cruce-grid" data-reveal-grupo>
+          <figure class:list={['cruce-foto', { 'cruce-foto--alt': i % 2 === 1 }]} data-capitulo-foto>
+            {/* LCP: solo la primera foto se pide de entrada y con prioridad; el
+                resto, perezosa y en 900 px salvo pantallas grandes */}
+            <img
+              src={ruta(`/img/${c.img}-1400.webp`)}
+              srcset={`${ruta(`/img/${c.img}-900.webp`)} 900w, ${ruta(`/img/${c.img}-1400.webp`)} 1400w`}
+              sizes="(min-width: 56rem) 44vw, (min-width: 30rem) 30rem, 92vw"
+              alt={d.a11y.fotos[c.img as keyof typeof d.a11y.fotos] ?? d.a11y.fotoArchivo}
+              loading={i === 0 ? 'eager' : 'lazy'}
+              fetchpriority={i === 0 ? 'high' : undefined}
+              decoding="async"
+              width="1400"
+              height="1050"
+            />
+          </figure>
+          <div class="cruce-texto">
+            <p class="kicker reveal">{h.capituloLabel} {pad(i)}</p>
+            <h2 class="cruce-titulo" data-split>{c.lugar} — {c.titulo}.</h2>
+            <p class="cruce-cuerpo reveal">{c.cuerpo}</p>
+          </div>
+        </div>
+      </li>
+    ); })
+  }
+</ol>
+
+<!-- ============ RECONOCIMIENTOS — en sobrio, como pide la voz ============ -->
+<!-- id="premios": el menú enlaza aquí directamente (no se encontraba al final de Historia) -->
+<section class="premios seccion sec--tinta" id="premios" data-bg="tinta" aria-labelledby="premios-titulo">
+  <div class="wrap-prosa" data-reveal-grupo>
+    <p class="kicker reveal">{h.reconocimientosKicker}</p>
+    <h2 class="premios-titulo" id="premios-titulo" data-split>{h.premiosTitulo}</h2>
+
+    <!-- JERARQUÍA, no acumulación: el documento de marca prohíbe la sopa de
+         rankings. Solo los seis que eligió el equipo; el libro manda. -->
+    <ol class="premios-lista" role="list">
+      <li class="premio premio--jefe reveal">
+        <span class="premio-anio">{es ? premioJefe.anio : premioJefe.anioEn}</span>
+        <p class="premio-nombre">{es ? premioJefe.nombre : premioJefe.nombreEn}</p>
+        <p class="premio-texto">{es ? premioJefe.texto : premioJefe.textoEn}</p>
+      </li>
+      {
+        premiosResto.map((p) => (
+          <li class="premio reveal">
+            <span class="premio-anio">{es ? p.anio : p.anioEn}</span>
+            <p class="premio-nombre">{es ? p.nombre : p.nombreEn}</p>
+            <p class="premio-texto">{es ? p.texto : p.textoEn}</p>
+          </li>
+        ))
+      }
+    </ol>
+
+    <p class="premios-texto reveal">{h.reconocimientos}</p>
+    <a class="accion reveal" href={ruta(h.bioFile)} download>{h.bioCta} <span class="flecha" aria-hidden="true">↓</span></a>
+  </div>
+</section>
+
+<style>
+  .premios {
+    scroll-margin-top: 0; /* el menú aterriza con la sección entera a la vista */
+  }
+
+  .premios-titulo {
+    font-size: var(--t-3xl);
+    font-weight: 740;
+    line-height: 1;
+  }
+
+  /* --- reconocimientos: año en lápiz, nombre, una línea de por qué --- */
+  .premios-lista {
+    list-style: none;
+    margin: var(--sp-md) 0 var(--sp-lg);
+    padding: 0;
+    width: 100%;
+    display: grid;
+    gap: 0;
+  }
+
+  .premio {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.2rem;
+    padding-block: var(--sp-md);
+    border-top: 1px solid var(--linea-ctx);
+  }
+
+  @media (min-width: 40rem) {
+    .premio {
+      grid-template-columns: 5.5rem 1fr;
+      column-gap: var(--sp-md);
+      align-items: baseline;
+    }
+
+    .premio-anio {
+      grid-row: 1 / span 2;
+    }
+  }
+
+  .premio-anio {
+    font-size: var(--t-sm);
+    font-weight: 650;
+    /* lápiz aclarado: el rojo base queda a 3,7:1 sobre tinta (mínimo 4,5) */
+    color: oklch(72% 0.16 35);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .premio-nombre {
+    font-size: var(--t-lg);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: var(--track-display);
+    text-wrap: balance;
+  }
+
+  .premio-texto {
+    font-size: var(--t-sm);
+    color: var(--tinta-2-ctx);
+    max-width: 58ch;
+  }
+
+  /* el libro manda: más grande, sin filete encima */
+  .premio--jefe {
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  .premio--jefe .premio-nombre {
+    font-size: var(--t-xl);
+    font-weight: 740;
+  }
+
+  .premio--jefe .premio-texto {
+    font-size: var(--t-base);
+  }
+
+  .cab {
+    padding-top: clamp(8rem, 16vh, 12rem);
+    padding-bottom: var(--sp-2xl);
+  }
+
+  /* cabecera editorial: el titular y la intro conversan en diagonal */
+  @media (min-width: 64rem) {
+    .cab .wrap {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: var(--sp-2xl);
+      align-items: end;
+    }
+
+    .cab-intro {
+      margin-top: 0;
+      padding-bottom: 0.4rem;
+    }
+  }
+
+  .cab-h1 {
+    font-size: var(--t-3xl);
+    font-weight: 740;
+    max-width: 14ch;
+  }
+
+  .cab-sufijo {
+    display: block;
+    font-size: 0.42em;
+    font-weight: 420;
+    font-stretch: 100%;
+    color: var(--tinta-2);
+    letter-spacing: -0.01em;
+    margin-top: 0.3em;
+  }
+
+  .cab-intro {
+    margin-top: var(--sp-lg);
+  }
+
+  /* --- los cruces -------------------------------------------- */
+  .cruces {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .cruce {
+    position: relative;
+    min-height: 100svh;
+    display: grid;
+    align-items: center;
+    overflow: clip;
+    padding-block: var(--sp-3xl);
+    border-top: 1px solid var(--linea);
+  }
+
+  /* el topónimo descomunal, detrás de todo */
+  .cruce-lugar {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    translate: 0 -50%;
+    z-index: 0;
+    white-space: nowrap;
+    font-size: clamp(6rem, 21vw, 21rem);
+    font-weight: 800;
+    letter-spacing: var(--track-masivo);
+    line-height: 1;
+    color: oklch(93.2% 0.014 82);
+    -webkit-text-stroke: 1px oklch(86% 0.016 78);
+    user-select: none;
+    will-change: transform;
+  }
+
+  .cruce-grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 0.9fr 1fr;
+    gap: clamp(2rem, 6vw, 6rem);
+    align-items: center;
+    width: 100%;
+  }
+
+  .cruce-foto {
+    margin: 0;
+    will-change: clip-path, transform;
+  }
+
+  .cruce-foto img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: var(--radio-foto);
+    box-shadow: 0 30px 70px -30px oklch(23% 0.018 55 / 0.5);
+  }
+
+  .cruce-foto--alt {
+    order: 2;
+  }
+
+  .cruce-titulo {
+    margin-top: var(--sp-sm);
+    font-size: var(--t-2xl);
+    font-weight: 700;
+    max-width: 16ch;
+  }
+
+  .cruce-cuerpo {
+    margin-top: var(--sp-md);
+    font-size: var(--t-lg);
+    font-weight: 380;
+    line-height: 1.55;
+    color: var(--tinta-2);
+    max-width: 52ch;
+  }
+
+  @media (max-width: 56rem) {
+    .cruce-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .cruce-foto,
+    .cruce-foto--alt {
+      order: -1;
+      max-width: 30rem;
+    }
+
+    .cruce-lugar {
+      top: 12%;
+      translate: 0 0;
+    }
+  }
+
+  /* --- premios ------------------------------------------------ */
+  .premios {
+    border-top: 0;
+  }
+
+  .premios .wrap-prosa {
+    display: grid;
+    gap: var(--sp-md);
+    justify-items: start;
+  }
+
+  .premios-texto {
+    font-size: var(--t-base);
+    line-height: 1.7;
+    color: var(--tinta-2-ctx);
+  }
+</style>

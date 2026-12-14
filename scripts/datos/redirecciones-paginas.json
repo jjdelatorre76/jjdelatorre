@@ -1,0 +1,69 @@
+{
+  "_": "Páginas sueltas de la web de Squarespace (sacadas de su sitemap.xml, 629 URLs, sep 2026) → página equivalente de la web nueva. Las lee scripts/importar-archivo.mjs y las escribe como 301 en public/.htaccess y deploy/redirecciones-nginx.conf. El título de la página vieja va en el comentario de cada grupo.",
+  "exactas": {
+    "/about-me": "/soy-jj/",
+    "/about_me": "/soy-jj/",
+    "/sobre_mi": "/soy-jj/",
+    "/sobre-mi": "/soy-jj/",
+    "/sobre-juan-jose-de-la-torre": "/soy-jj/",
+    "/life": "/soy-jj/",
+    "/new-page": "/soy-jj/",
+    "/intro-1": "/soy-jj/",
+
+    "/home": "/",
+    "/home1": "/",
+    "/hero": "/",
+    "/featured-1": "/",
+    "/featured-2": "/",
+    "/cover": "/",
+    "/cover1_in-1": "/",
+    "/new-page-2": "/",
+    "/jjdelatorre-1": "/",
+
+    "/trayectoria-profesional": "/historia/",
+    "/career": "/historia/",
+    "/new-page-1": "/historia/",
+    "/experience-1": "/historia/",
+    "/expertise-1": "/historia/",
+    "/copy-or-experience": "/historia/",
+    "/ibm": "/historia/",
+    "/cover_work": "/historia/",
+    "/cover_work2": "/historia/",
+    "/cover_work2-1": "/historia/",
+    "/cover_work2-2": "/historia/",
+    "/cover_work1_es": "/historia/",
+    "/new-page-76": "/historia/#premios",
+
+    "/contacto": "/escenarios/#evento",
+    "/contact-jj": "/escenarios/#evento",
+    "/contact_form_es": "/escenarios/#evento",
+    "/engage-2": "/escenarios/#evento",
+    "/cover_engage3": "/escenarios/#evento",
+    "/speaking": "/escenarios/",
+    "/new-page-5": "/escenarios/",
+    "/gallery-eventos": "/escenarios/",
+
+    "/libro-xform-disenado": "/libro/",
+    "/author": "/libro/",
+
+    "/mentoring-1": "/mentoria/",
+
+    "/subscribe": "/ideas/#newsletter",
+    "/new-page-3": "/ideas/",
+    "/cover_ideas2_es": "/ideas/",
+    "/ideas-transformacion-digital": "/ideas/",
+
+    "/en/contact": "/en/escenarios/#evento",
+    "/en/professional-career": "/en/historia/",
+    "/en/about-jj-de-la-torre": "/en/soy-jj/",
+    "/en/digital-transformation-insights": "/en/ideas/",
+    "/en/xform-designed-book": "/en/libro/"
+  },
+  "patrones": [
+    { "de": "^/news-1(/.*)?$", "a": "/noticias/", "nota": "índice, categorías y etiquetas de la colección de prensa antigua" },
+    { "de": "^/news_es-2(/.*)?$", "a": "/noticias/", "nota": "prensa en español" },
+    { "de": "^/news_empty(/.*)?$", "a": "/noticias/", "nota": "colección vacía" },
+    { "de": "^/news_es-1(/.*)?$", "a": "/ideas/", "nota": "ideas en español" },
+    { "de": "^/blog(/.*)?$", "a": "/ideas/", "nota": "índice, categorías y etiquetas del blog" }
+  ]
+}

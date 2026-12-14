@@ -1,0 +1,334 @@
+---
+import { getCollection } from 'astro:content';
+import { t, type Locale } from '@/i18n/designed';
+import jj from '@/data/jj.json';
+import { loc } from '@/lib/datos';
+import ArchivoTarjeta from '@/components/ArchivoTarjeta.astro';
+import ArchivoLista from '@/components/ArchivoLista.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const d = t(locale);
+const i = d.ideas;
+const spotify = jj.links.spotify ?? 'https://open.spotify.com/search/JJ%20de%20la%20Torre';
+
+const todasIdeas = (await getCollection('archivo'))
+  .filter((e) => e.data.coleccion === 'Ideas' && e.data.publicado)
+  .sort((a, b) => b.data.fecha.getTime() - a.data.fecha.getTime());
+
+const articulos = todasIdeas.filter((e) => e.data.enlaceVivo || e.data.tieneCuerpo);
+const historicas = todasIdeas.filter((e) => !e.data.enlaceVivo && !e.data.tieneCuerpo);
+
+/* un lector que recomienda un artículo de JJ: cita literal, en español */
+const lector = jj.testimonioLector;
+const fechaLector = new Intl.DateTimeFormat(locale === 'es' ? 'es-ES' : 'en-GB', { month: 'long', year: 'numeric' }).format(
+  new Date(lector.fecha)
+);
+---
+
+<header class="cab seccion" data-bg="blanco">
+  <div class="wrap">
+    <h1 class="cab-h1" data-split>{i.h1}</h1>
+    <p class="lead cab-intro reveal">{i.intro}</p>
+  </div>
+</header>
+
+<!-- ============ TRES LÍNEAS EDITORIALES ============ -->
+<section class="lineas" data-bg="crema">
+  <div class="wrap" data-reveal-grupo>
+    <p class="kicker reveal">{i.lineasKicker}</p>
+    <div class="lineas-grid">
+      {
+        jj.lineasEditoriales.map((l0) => { const l = loc(l0, locale); return (
+          <div class="linea-ed reveal">
+            <h2 class="linea-nombre">{l.nombre}</h2>
+            <p class="linea-des">{l.des}</p>
+          </div>
+        ); })
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ============ LO PUBLICADO — artículos y columnas de JJ ============ -->
+<section class="indice-zona seccion" data-bg="blanco">
+  <div class="wrap">
+    <p class="kicker reveal">{i.archivoKicker}</p>
+    <div class="rejilla-ideas" data-reveal-grupo>
+      {articulos.map((e) => <ArchivoTarjeta entrada={e} locale={locale} />)}
+    </div>
+  </div>
+</section>
+
+<!-- ============ LO QUE DICEN LOS LECTORES ============ -->
+<section class="lector seccion" data-bg="crema">
+  <div class="wrap">
+    <p class="kicker reveal">{i.lectorKicker}</p>
+    <figure class="lector-cita reveal">
+      <blockquote lang="es">
+        <p>{lector.cita}</p>
+      </blockquote>
+      <figcaption>
+        <span class="lector-nombre">{lector.nombre}</span>
+        <span class="lector-meta">{lector.cargo} · {fechaLector}</span>
+        <span class="lector-meta">{i.lectorSobre} <cite lang="es">«{lector.articulo}»</cite></span>
+        <a class="enlace lector-ver" href={lector.url} target="_blank" rel="noopener">
+          {i.lectorVer} <span aria-hidden="true">↗</span><span class="visually-hidden"> — {d.a11y.newTab}</span>
+        </a>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<ArchivoLista entradas={historicas} locale={locale} />
+
+<!-- ============ PODCAST + NEWSLETTER ============ -->
+<section class="doble seccion sec--tinta" data-bg="tinta">
+  <div class="wrap doble-grid">
+    <div class="podcast" data-reveal-grupo>
+      <p class="kicker reveal">{i.podcastKicker}</p>
+      <p class="podcast-texto reveal">{i.podcast}</p>
+      <a class="accion reveal" href={spotify} target="_blank" rel="noopener">
+        {i.podcastCta} <span class="flecha" aria-hidden="true">↗</span><span class="visually-hidden"> — {d.a11y.newTab}</span>
+      </a>
+    </div>
+
+    <div class="news" id="newsletter" data-reveal-grupo>
+      <h2 class="news-titulo reveal">{i.newsTitle}</h2>
+      <p class="news-cuerpo reveal">{i.newsBody}</p>
+      <form
+        class="news-form reveal"
+        data-newsletter
+        novalidate
+        data-ok={i.newsOk}
+        data-error={i.newsError}
+        data-error-send={d.escenarios.errorSend}
+        data-subject={i.newsSubject}
+      >
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="honey" aria-hidden="true" />
+        <div class="campo" data-campo>
+          <label for="news-email">{i.newsLegend}</label>
+          <div class="news-fila">
+            <input id="news-email" type="email" name="email" placeholder={i.newsPlaceholder} autocomplete="email" required />
+            <button class="accion-caja" type="submit">{i.newsCta}</button>
+          </div>
+        </div>
+        <p class="news-msg" data-msg aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cab {
+    padding-top: clamp(8rem, 16vh, 12rem);
+    padding-bottom: var(--sp-2xl);
+  }
+
+  /* cabecera editorial: el titular y la intro conversan en diagonal */
+  @media (min-width: 64rem) {
+    .cab .wrap {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: var(--sp-2xl);
+      align-items: end;
+    }
+
+    .cab-intro {
+      margin-top: 0;
+      padding-bottom: 0.4rem;
+    }
+  }
+
+  .cab-h1 {
+    font-size: var(--t-3xl);
+    font-weight: 740;
+    max-width: 13ch;
+  }
+
+  .cab-intro {
+    margin-top: var(--sp-lg);
+  }
+
+  .lineas-grid {
+    margin-top: var(--sp-lg);
+    display: grid;
+    gap: var(--sp-lg);
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  }
+
+  .linea-nombre {
+    font-size: var(--t-xl);
+    font-weight: 700;
+  }
+
+  .linea-des {
+    margin-top: var(--sp-xs);
+    font-size: var(--t-sm);
+    color: var(--tinta-2);
+    max-width: 34ch;
+  }
+
+  .indice-zona .kicker {
+    margin-bottom: var(--sp-md);
+  }
+
+  .rejilla-ideas {
+    display: grid;
+    gap: var(--sp-lg);
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 40rem) {
+    .rejilla-ideas {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 68rem) {
+    .rejilla-ideas {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  /* --- lector: una sola cita, grande, con filete de lápiz -------- */
+  .lector {
+    padding-block: var(--sp-2xl);
+  }
+
+  .lector-cita {
+    margin: var(--sp-md) 0 0;
+    max-width: 52rem;
+    padding-left: clamp(1rem, 3vw, 2rem);
+    border-left: 3px solid var(--lapiz);
+  }
+
+  .lector-cita blockquote {
+    margin: 0;
+    font-size: var(--t-lg);
+    font-weight: 420;
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+
+  /* cita en español con comillas dentro: las de fuera, angulares */
+  .lector-cita blockquote p::before {
+    content: '«';
+  }
+
+  .lector-cita blockquote p::after {
+    content: '»';
+  }
+
+  .lector-cita figcaption {
+    margin-top: var(--sp-md);
+    display: grid;
+    gap: 0.15rem;
+    justify-items: start;
+    font-size: var(--t-sm);
+    color: var(--tinta-3);
+  }
+
+  .lector-nombre {
+    font-weight: 680;
+    color: var(--tinta);
+  }
+
+  .lector-cita cite {
+    font-style: normal;
+    font-weight: 600;
+    color: var(--tinta-2);
+  }
+
+  .lector-ver {
+    margin-top: var(--sp-xs);
+    font-size: var(--t-xs);
+  }
+
+  /* --- podcast + newsletter ----------------------------------- */
+  .doble {
+    border-top: 0;
+  }
+
+  .doble-grid {
+    display: grid;
+    gap: var(--sp-2xl);
+  }
+
+  @media (min-width: 56rem) {
+    .doble-grid {
+      grid-template-columns: 1fr 1.2fr;
+      gap: clamp(2rem, 6vw, 6rem);
+    }
+  }
+
+  .podcast,
+  .news {
+    display: grid;
+    gap: var(--sp-sm);
+    justify-items: start;
+    align-content: start;
+  }
+
+  .podcast-texto {
+    font-size: var(--t-lg);
+    font-weight: 420;
+    max-width: 30ch;
+  }
+
+  .news-msg[data-state='ok'] {
+    color: var(--blanco);
+  }
+
+  .news-titulo {
+    font-size: var(--t-xl);
+    font-weight: 700;
+  }
+
+  .news-cuerpo {
+    color: var(--tinta-2-ctx);
+    font-size: var(--t-sm);
+  }
+
+  .news-form {
+    width: 100%;
+    max-width: 34rem;
+    /* la misma hoja que el formulario de evento, en su versión sobre tinta */
+    padding: var(--sp-md) var(--sp-lg) var(--sp-lg);
+    border-radius: var(--radio-tarjeta);
+    background: color-mix(in oklab, var(--blanco) 6%, transparent);
+    box-shadow: 0 0 0 1px var(--linea-ctx);
+  }
+
+  .news-fila {
+    display: flex;
+    gap: var(--sp-sm);
+    align-items: end;
+    flex-wrap: wrap;
+  }
+
+  .news-fila input {
+    flex: 1;
+    min-width: 13rem;
+  }
+
+  .honey {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+  }
+
+  .news-msg {
+    margin-top: var(--sp-xs);
+    font-size: var(--t-sm);
+    min-height: 1.3em;
+  }
+
+  .news-msg[data-state='error'] {
+    color: var(--lapiz-hondo);
+  }
+</style>

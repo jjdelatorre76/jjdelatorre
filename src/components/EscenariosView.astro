@@ -1,0 +1,778 @@
+---
+import { getCollection } from 'astro:content';
+import { t, ruta, localePath, type Locale } from '@/i18n/designed';
+import jj from '@/data/jj.json';
+import { loc } from '@/lib/datos';
+import VideoEmbed from '@/components/VideoEmbed.astro';
+import ArchivoTarjeta from '@/components/ArchivoTarjeta.astro';
+import Testimonio from '@/components/Testimonio.astro';
+import { ordenDestacado } from '@/lib/archivo';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const d = t(locale);
+const e = d.escenarios;
+/* la foto que respira tras cada talk */
+const talkImgs = ['escenario', 'dubai', 'madrid', 'paris'];
+const venues = jj.escenariosDonde.split(' · ');
+const lp = (p: string) => localePath(locale, p);
+
+/* prensa destacada: la selección y el orden los fija el equipo de JJ (campo
+   `destacado`); aquí se busca autoridad, no volumen */
+const prensa = ordenDestacado(
+  (await getCollection('archivo')).filter((e) => e.data.publicado && e.data.enlaceVivo)
+);
+
+const es = locale === 'es';
+/* testimonios: uno abre en grande; los seis de YPO, en rejilla de 3 × 2 */
+const tDestacado = jj.testimonios.find((tm) => (tm as { destacado?: boolean }).destacado);
+const tResto = jj.testimonios.filter((tm) => tm !== tDestacado);
+---
+
+<header class="cab seccion" data-bg="blanco">
+  <div class="wrap">
+    <h1 class="cab-h1" data-split>{e.h1}</h1>
+    <p class="lead cab-intro reveal">{e.intro}</p>
+
+    <!-- el formulario ya existía al fondo; aquí se anuncia para quien organiza -->
+    <div class="booking reveal">
+      <p class="booking-linea">{e.bookingLinea}</p>
+      <a class="accion-caja" href="#evento">{e.bookingCta} <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</header>
+
+<!-- ============ EL REEL — verlo en escena, no leerlo ============ -->
+<section class="reel seccion" data-bg="crema">
+  <div class="wrap">
+    <p class="kicker reveal">{e.reelKicker}</p>
+    <h2 class="reel-titulo" data-split>{e.reelTitulo}</h2>
+    <div class="reel-caja reveal">
+      <!-- póster: JJ en escena, fotograma del propio reel (6,8 s) -->
+      <VideoEmbed
+        url={jj.links.speakerReel}
+        titulo={e.reelTitulo}
+        poster="/img/reel-poster-1400.webp"
+        posterAnchos={{ 800: '/img/reel-poster-800.webp', 1400: '/img/reel-poster-1400.webp' }}
+        etiquetaPlay={e.reelTitulo}
+      />
+    </div>
+    <p class="reel-nota reveal">{e.reelNota}</p>
+  </div>
+</section>
+
+<!-- ============ SIGNATURE TALKS — el teatro respira tras el título ============ -->
+<section class="talks-zona seccion" data-bg="blanco">
+  <div class="wrap talks-grid">
+    <div class="talks-col">
+      <p class="kicker reveal">{e.talksKicker}</p>
+      <ol class="indice" data-talks data-reveal-grupo>
+        {
+          jj.talks.map((tk0, i) => { const tk = loc(tk0, locale); return (
+            <li class="reveal" data-talk={String(i)}>
+              <div class="fila fila--talk">
+                <span class="fila-num">{tk.num}</span>
+                <div>
+                  <h2 class="fila-titulo">{tk.titulo}</h2>
+                  <p class="talk-cuerpo">{tk.cuerpo}</p>
+                  <p class="fila-meta talk-specs">{tk.specs}</p>
+                </div>
+              </div>
+            </li>
+          ); })
+        }
+      </ol>
+    </div>
+
+    <div class="talks-foto" data-talk-foto aria-hidden="true">
+      {
+        talkImgs.map((img, i) => (
+          <img src={ruta(`/img/${img}-900.webp`)} alt="" data-img={String(i)} loading="lazy" decoding="async" />
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ============ DÓNDE HE ESTADO — el ritmo del marquee ============ -->
+<section class="donde sec--tinta" aria-label={e.dondeKicker}>
+  <div class="wrap">
+    <p class="kicker reveal">{e.dondeKicker}</p>
+  </div>
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-pista">
+      {[...venues, ...venues].map((v) => <span class="donde-item">{v}</span>)}
+    </div>
+  </div>
+  <p class="wrap donde-sufijo reveal">{e.dondeSufijo}</p>
+</section>
+
+<!-- ============ CUÉNTAME TU EVENTO ============ -->
+<!-- ============ PRENSA DESTACADA — validación de terceros ============ -->
+<section class="prensa-dest seccion" data-bg="blanco">
+  <div class="wrap">
+    <p class="kicker reveal">{e.prensaKicker}</p>
+    <h2 class="pd-titulo" data-split>{e.prensaTitulo}</h2>
+    <div class="pd-rejilla" data-reveal-grupo>
+      {prensa.map((n, i) => <ArchivoTarjeta entrada={n} locale={locale} variante={i === 0 ? 'lead' : 'normal'} />)}
+    </div>
+    <a class="accion reveal pd-cta" href={lp('/noticias')}>{e.prensaCta} <span class="flecha" aria-hidden="true">→</span></a>
+  </div>
+</section>
+
+<!-- ============ QUIEN YA ME TUVO EN SU ESCENARIO — eventos + testimonios ============ -->
+<section class="testimonios seccion" data-bg="crema">
+  <div class="wrap">
+    <p class="kicker reveal">{e.eventosKicker}</p>
+    <h2 class="pd-titulo" data-split>{e.testimoniosTitulo}</h2>
+
+    <!-- el reel no dice dónde se grabó cada plano: aquí sí, con nombre y foto -->
+    <ul class="eventos" role="list" data-reveal-grupo>
+      {
+        jj.eventos.map((ev) => (
+          <li class="evento-ficha reveal">
+            <a class="ev-enlace" href={ev.url} target="_blank" rel="noopener">
+              <figure class="ev-foto">
+                <img src={ruta(`/img/escenarios/${ev.img}.webp`)} alt={`${d.a11y.fotoEvento} ${es ? ev.nombre : (ev.nombreEn ?? ev.nombre)}`} loading="lazy" decoding="async" width="660" height="440" />
+              </figure>
+              <div class="ev-texto">
+                <p class="ev-anio">{ev.anio}</p>
+                <p class="ev-nombre">{es ? ev.nombre : (ev.nombreEn ?? ev.nombre)}</p>
+                <p class="ev-meta">{es ? ev.lugar : ev.lugarEn}</p>
+                <p class="ev-ver">
+                  {e.eventoVer[ev.tipo as keyof typeof e.eventoVer]} <span aria-hidden="true">↗</span>
+                  <span class="visually-hidden"> — {d.a11y.newTab}</span>
+                </p>
+              </div>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <!-- lo que dicen: literal, en el idioma en que llegó; sin estrellas -->
+    <p class="kicker reveal test-kicker">{e.testimoniosKicker}</p>
+    {e.testimoniosNota && <p class="test-nota reveal">{e.testimoniosNota}</p>}
+    {tDestacado && (
+      <div class="test-destacado">
+        <Testimonio tm={tDestacado} locale={locale} destacado />
+      </div>
+    )}
+    <div class="test-rejilla" data-reveal-grupo>
+      {tResto.map((tm) => <Testimonio tm={tm} locale={locale} />)}
+    </div>
+  </div>
+</section>
+
+<!-- ============ PREGUNTAS FRECUENTES — lo que preguntan los organizadores ============
+     Datos ya publicados en la web, en formato pregunta-respuesta: es lo que los
+     motores de IA extraen y citan. Marcado como FAQPage en escenarios.astro. -->
+<section class="faq seccion" data-bg="blanco" aria-labelledby="faq-titulo">
+  <div class="wrap faq-grid">
+    <div class="faq-intro">
+      <p class="kicker reveal">{e.faqKicker}</p>
+      <h2 class="pd-titulo" id="faq-titulo" data-split>{e.faqTitulo}</h2>
+    </div>
+    <div class="faq-lista" data-reveal-grupo>
+      {
+        e.faq.map((p, i) => (
+          <details class="faq-item reveal" open={i === 0}>
+            <summary>
+              <h3 class="faq-q">{p.q}</h3>
+              <span class="faq-signo" aria-hidden="true" />
+            </summary>
+            <p class="faq-a">{p.a}</p>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<section class="evento seccion" id="evento" data-bg="blanco">
+  <div class="wrap evento-grid">
+    <!-- a la izquierda, el porqué; a la derecha, la hoja -->
+    <div class="evento-intro" data-reveal-grupo>
+      <p class="kicker reveal">{e.bookingCta}</p>
+      <h2 class="evento-titulo" data-split>{e.formTitle}</h2>
+      <p class="evento-linea reveal">{e.bookingLinea}</p>
+      <p class="evento-alt reveal">
+        <a class="enlace" href={`mailto:${jj.links.email}?subject=${encodeURIComponent(e.formTitle)}`}>{jj.links.email}</a>
+      </p>
+    </div>
+
+    <div class="evento-hoja reveal">
+      <form
+        class="evento-form"
+        data-evento
+        novalidate
+        data-sending={e.sending}
+        data-subject={locale === 'es' ? 'jjdelatorre.co — evento (ES)' : 'jjdelatorre.co — event (EN)'}
+        data-error-send={e.errorSend}
+      >
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="honey" aria-hidden="true" />
+
+        <div class="evento-campos">
+          <div class="campo" data-campo>
+            <label for="ev-nombre">{e.fieldName}</label>
+            <input id="ev-nombre" name="nombre" type="text" autocomplete="name" required />
+            <span class="campo-err" aria-hidden="true">{e.errorRequired}</span>
+          </div>
+
+          <div class="campo" data-campo>
+            <label for="ev-email">{e.fieldEmail}</label>
+            <input id="ev-email" name="email" type="email" autocomplete="email" inputmode="email" required />
+            <span class="campo-err" aria-hidden="true">{e.errorRequired}</span>
+          </div>
+
+          <div class="campo" data-campo>
+            <label for="ev-org">{e.fieldOrg}</label>
+            <input id="ev-org" name="organizacion" type="text" autocomplete="organization" />
+            <span class="campo-err" aria-hidden="true"></span>
+          </div>
+
+          <div class="campo" data-campo>
+            <label for="ev-fecha">{e.fieldFecha}</label>
+            <input id="ev-fecha" name="fecha-ciudad" type="text" />
+            <span class="campo-err" aria-hidden="true"></span>
+          </div>
+
+          <div class="campo campo--ancho" data-campo>
+            <label for="ev-msg">{e.fieldMsg}</label>
+            <textarea id="ev-msg" name="mensaje" rows="4" required></textarea>
+            <span class="campo-err" aria-hidden="true">{e.errorRequired}</span>
+          </div>
+        </div>
+
+        <div class="evento-pie">
+          <button class="accion-caja" type="submit">{e.submit}</button>
+          <p class="evento-msg" data-form-msg aria-live="polite"></p>
+        </div>
+      </form>
+
+      <p class="evento-done" data-form-done hidden tabindex="-1">{e.confirmation}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .booking {
+    margin-top: var(--sp-xl);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sp-md);
+  }
+
+  .booking-linea {
+    font-size: var(--t-sm);
+    color: var(--tinta-2);
+    max-width: 40ch;
+  }
+
+  .reel-titulo,
+  .pd-titulo {
+    font-size: var(--t-2xl);
+    font-weight: 720;
+    line-height: 1.08;
+    letter-spacing: var(--track-display);
+    margin: var(--sp-sm) 0 var(--sp-lg);
+    max-width: 20ch;
+  }
+
+  .reel-caja {
+    max-width: 62rem;
+  }
+
+  .reel-nota {
+    margin-top: var(--sp-sm);
+    font-size: var(--t-xs);
+    color: var(--tinta-3);
+  }
+
+  .pd-rejilla {
+    display: grid;
+    gap: var(--sp-lg);
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 40rem) {
+    .pd-rejilla { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (min-width: 68rem) {
+    .pd-rejilla { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  /* --- escenarios recientes ------------------------------------
+     Diez fichas: 2 columnas en móvil (5 filas), fichas apaisadas en tableta
+     (foto a la izquierda, para no alargar la página) y 5 columnas en
+     escritorio (2 filas). Ninguna fila queda coja. */
+  .eventos {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--sp-md);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ev-enlace {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    height: 100%;
+    color: inherit;
+    text-decoration: none;
+    border-radius: var(--radio-tarjeta);
+    overflow: clip;
+    background: color-mix(in oklab, var(--blanco) 62%, transparent);
+    box-shadow: 0 0 0 1px var(--linea);
+    transition:
+      translate var(--dur-2) var(--ease-out),
+      box-shadow var(--dur-2) var(--ease-out);
+  }
+
+  .ev-enlace:hover {
+    translate: 0 -3px;
+    box-shadow:
+      0 0 0 1px color-mix(in oklab, var(--tinta) 22%, transparent),
+      0 22px 44px -26px oklch(23% 0.018 55 / 0.4);
+  }
+
+  .ev-foto {
+    margin: 0;
+    aspect-ratio: 3 / 2;
+    overflow: clip;
+    background: var(--papel-hondo);
+  }
+
+  .ev-foto img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: scale var(--dur-3) var(--ease-out);
+  }
+
+  .ev-enlace:hover .ev-foto img {
+    scale: 1.04;
+  }
+
+  .ev-texto {
+    display: grid;
+    align-content: start;
+    gap: 0.3rem;
+    padding: 0.8rem 0.9rem 0.9rem;
+  }
+
+  .ev-anio {
+    font-size: var(--t-xs);
+    font-weight: 600;
+    color: var(--lapiz-hondo, var(--lapiz));
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ev-nombre {
+    font-size: var(--t-sm);
+    font-weight: 680;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+
+  .ev-meta {
+    font-size: var(--t-xs);
+    color: var(--tinta-3);
+  }
+
+  .ev-ver {
+    margin-top: 0.2rem;
+    font-size: var(--t-xs);
+    font-weight: 620;
+    color: var(--lapiz-hondo, var(--lapiz));
+  }
+
+  @media (min-width: 40rem) and (max-width: 67.99rem) {
+    .ev-enlace {
+      grid-template-rows: none;
+      grid-template-columns: 42% 1fr;
+    }
+
+    .ev-foto {
+      aspect-ratio: auto;
+      min-height: 100%;
+    }
+
+    .ev-texto {
+      align-content: center;
+    }
+  }
+
+  @media (min-width: 68rem) {
+    .eventos {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+  }
+
+  /* --- testimonios: uno grande y los seis de YPO en rejilla (3 × 2,
+     2 × 3 o 1 × 6: ninguna fila coja) ---------------------------- */
+  .test-kicker {
+    margin-top: var(--sp-2xl);
+  }
+
+  .test-nota {
+    margin-top: var(--sp-xs);
+    font-size: var(--t-xs);
+    color: var(--tinta-3);
+  }
+
+  .test-destacado {
+    margin-top: var(--sp-lg);
+  }
+
+  .test-rejilla {
+    margin-top: var(--sp-xl);
+    display: grid;
+    gap: var(--sp-lg);
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 40rem) {
+    .test-rejilla { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (min-width: 68rem) {
+    .test-rejilla { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  .pd-cta {
+    margin-top: var(--sp-xl);
+  }
+
+  .cab {
+    padding-top: clamp(8rem, 16vh, 12rem);
+    padding-bottom: var(--sp-2xl);
+  }
+
+  /* cabecera editorial: el titular y la intro conversan en diagonal */
+  @media (min-width: 64rem) {
+    .cab .wrap {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: var(--sp-2xl);
+      align-items: end;
+    }
+
+    .cab-intro {
+      margin-top: 0;
+      padding-bottom: 0.4rem;
+    }
+  }
+
+  .cab-h1 {
+    font-size: var(--t-3xl);
+    font-weight: 760;
+    max-width: 12ch;
+  }
+
+  .cab-intro {
+    margin-top: var(--sp-lg);
+  }
+
+  /* --- talks --------------------------------------------------- */
+  .talks-grid {
+    display: grid;
+    gap: var(--sp-xl);
+  }
+
+  @media (min-width: 64rem) {
+    .talks-grid {
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: clamp(2rem, 5vw, 5rem);
+      align-items: start;
+    }
+  }
+
+  .talks-col .kicker {
+    margin-bottom: var(--sp-md);
+  }
+
+  .fila--talk {
+    grid-template-columns: 3.2rem 1fr;
+  }
+
+  .talk-cuerpo {
+    margin-top: 0.5rem;
+    font-size: var(--t-sm);
+    font-weight: 380;
+    color: var(--tinta-2);
+    max-width: 58ch;
+  }
+
+  .talk-specs {
+    margin-top: 0.6rem;
+  }
+
+  .talks-foto {
+    position: sticky;
+    top: 14vh;
+    margin: 0;
+    aspect-ratio: 4 / 5;
+    border-radius: var(--radio-foto);
+    overflow: clip;
+    background: var(--papel-hondo);
+    box-shadow: 0 28px 70px -28px oklch(23% 0.018 55 / 0.45);
+    display: none;
+  }
+
+  @media (min-width: 64rem) and (pointer: fine) {
+    .talks-foto {
+      display: block;
+    }
+  }
+
+  .talks-foto img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+  }
+
+  .talks-foto img:first-child {
+    opacity: 1;
+  }
+
+  /* --- dónde ---------------------------------------------------- */
+  .donde {
+    padding-block: var(--sp-2xl);
+    /* placa propia: el texto blanco no puede depender de la capa #fondo, que
+       ya ha cambiado a claro cuando la banda todavía está en pantalla */
+    background: var(--tinta-fondo);
+  }
+
+  .donde .kicker {
+    margin-bottom: var(--sp-md);
+  }
+
+  .donde-item {
+    font-size: clamp(2rem, 5.5vw, 4.5rem);
+    font-weight: 740;
+    letter-spacing: var(--track-display);
+    white-space: nowrap;
+  }
+
+  .donde-item:nth-child(odd) {
+    color: var(--tinta-3-ctx);
+    font-weight: 280;
+  }
+
+  .donde-sufijo {
+    margin-top: var(--sp-md);
+    font-size: var(--t-sm);
+    color: var(--tinta-3-ctx);
+  }
+
+  /* --- preguntas frecuentes -------------------------------------- */
+  .faq-grid {
+    display: grid;
+    gap: var(--sp-lg);
+  }
+
+  @media (min-width: 56rem) {
+    .faq-grid {
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: clamp(2.5rem, 6vw, 6rem);
+      align-items: start;
+    }
+  }
+
+  .faq-lista {
+    border-top: 1px solid var(--linea);
+  }
+
+  .faq-item {
+    border-bottom: 1px solid var(--linea);
+  }
+
+  .faq-item summary {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--sp-md);
+    padding-block: var(--sp-md);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-item summary:focus-visible {
+    outline: 2px solid var(--lapiz);
+    outline-offset: 4px;
+  }
+
+  .faq-q {
+    font-size: var(--t-lg);
+    font-weight: 620;
+    line-height: 1.25;
+    letter-spacing: var(--track-display);
+    transition: color var(--dur-1) linear;
+  }
+
+  .faq-item summary:hover .faq-q {
+    color: var(--lapiz-hondo, var(--lapiz));
+  }
+
+  /* un «+» dibujado que gira a «−» al abrir */
+  .faq-signo {
+    position: relative;
+    flex: none;
+    width: 0.9rem;
+    height: 0.9rem;
+    translate: 0 0.1rem;
+  }
+
+  .faq-signo::before,
+  .faq-signo::after {
+    content: '';
+    position: absolute;
+    inset: 50% 0 auto;
+    height: 2px;
+    margin-top: -1px;
+    background: var(--lapiz);
+    transition: rotate var(--dur-2) var(--ease-out);
+  }
+
+  .faq-signo::after {
+    rotate: 90deg;
+  }
+
+  .faq-item[open] .faq-signo::after {
+    rotate: 0deg;
+  }
+
+  .faq-a {
+    padding-bottom: var(--sp-md);
+    max-width: 60ch;
+    font-size: var(--t-base);
+    line-height: 1.6;
+    color: var(--tinta-2);
+  }
+
+  /* --- evento ---------------------------------------------------- */
+  .evento {
+    border-top: 0;
+  }
+
+
+
+
+
+
+
+  .honey {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+  }
+
+  .evento-grid {
+    display: grid;
+    gap: var(--sp-xl);
+    align-items: start;
+  }
+
+  @media (min-width: 56rem) {
+    .evento-grid {
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: clamp(2.5rem, 6vw, 6rem);
+    }
+  }
+
+  .evento-intro {
+    display: grid;
+    gap: var(--sp-sm);
+    justify-items: start;
+  }
+
+  .evento-titulo {
+    font-size: var(--t-2xl);
+    font-weight: 720;
+    line-height: 1.05;
+    max-width: 14ch;
+  }
+
+  .evento-linea {
+    font-size: var(--t-base);
+    color: var(--tinta-2);
+    max-width: 34ch;
+  }
+
+  .evento-alt {
+    font-size: var(--t-sm);
+    color: var(--tinta-3);
+  }
+
+  /* la hoja: papel con línea fina, no tarjeta con sombra */
+  .evento-hoja {
+    padding: clamp(1.4rem, 3vw, 2.4rem);
+    border-radius: var(--radio-tarjeta);
+    background: color-mix(in oklab, var(--crema) 72%, var(--blanco));
+    box-shadow: 0 0 0 1px var(--linea);
+  }
+
+  .evento-campos {
+    display: grid;
+    gap: var(--sp-md) var(--sp-lg);
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 40rem) {
+    .evento-campos {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .campo--ancho {
+      grid-column: 1 / -1;
+    }
+  }
+
+  /* dentro de la hoja, cuerpo de texto normal: densidad de formulario */
+  .evento-hoja .campo :is(input, textarea) {
+    font-size: var(--t-base);
+    padding: 0.5em 0.1em;
+  }
+
+  .evento-pie {
+    margin-top: var(--sp-lg);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sp-md);
+  }
+
+  .evento-msg {
+    font-size: var(--t-sm);
+    min-height: 1.3em;
+  }
+
+  .evento-msg[data-state='error'] {
+    color: var(--lapiz-hondo);
+  }
+
+  .evento-done {
+    font-size: var(--t-xl);
+    font-weight: 560;
+    max-width: 30ch;
+  }
+
+  .evento-done:focus-visible {
+    outline: none;
+  }
+</style>

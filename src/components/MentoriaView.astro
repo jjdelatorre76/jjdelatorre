@@ -1,0 +1,154 @@
+---
+import { t, localePath, type Locale } from '@/i18n/designed';
+import jj from '@/data/jj.json';
+import RavenMark from '@/components/RavenMark.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const d = t(locale);
+const m = d.mentoria;
+---
+
+<header class="cab seccion" data-bg="blanco">
+  <div class="wrap">
+    <h1 class="cab-h1" data-split>{m.h1}</h1>
+    <p class="lead cab-intro reveal">{m.intro}</p>
+  </div>
+</header>
+
+<!-- ============ TRES FORMAS — como persona, no como firma ============ -->
+<section class="formas seccion" data-bg="crema">
+  <div class="wrap">
+    <p class="kicker reveal">{m.formasKicker} <em class="formas-nota">{m.formasNota}</em></p>
+    <div class="formas-grid" data-reveal-grupo>
+      {
+        m.formas.map((f) => (
+          <article class="forma reveal">
+            <span class="forma-num" aria-hidden="true">{f.num}</span>
+            <h2 class="forma-titulo">{f.titulo}</h2>
+            <p class="forma-cuerpo">{f.cuerpo}</p>
+          </article>
+        ))
+      }
+    </div>
+    <a class="accion formas-cta reveal" href={`mailto:${jj.links.email}`}>{m.contactoCta} <span class="flecha" aria-hidden="true">→</span></a>
+  </div>
+</section>
+
+<!-- ============ AVISO HONESTO — la puerta única a Raven ============ -->
+<section class="aviso seccion sec--tinta" data-bg="tinta">
+  <div class="wrap-prosa" data-reveal-grupo>
+    <p class="kicker reveal">{m.avisoKicker}</p>
+    <p class="aviso-texto reveal">{m.aviso}</p>
+    <a class="accion reveal" href={localePath(locale, '/raven')}>
+      <RavenMark alto="0.92em" /> · {m.avisoCta} <span class="flecha" aria-hidden="true">→</span>
+    </a>
+  </div>
+</section>
+
+<style>
+  .cab {
+    padding-top: clamp(8rem, 16vh, 12rem);
+    padding-bottom: var(--sp-2xl);
+  }
+
+  /* cabecera editorial: el titular y la intro conversan en diagonal */
+  @media (min-width: 64rem) {
+    .cab .wrap {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: var(--sp-2xl);
+      align-items: end;
+    }
+
+    .cab-intro {
+      margin-top: 0;
+      padding-bottom: 0.4rem;
+    }
+  }
+
+  .cab-h1 {
+    font-size: var(--t-3xl);
+    font-weight: 740;
+    max-width: 15ch;
+    line-height: 1.0;
+  }
+
+  .cab-intro {
+    margin-top: var(--sp-lg);
+  }
+
+  .formas-nota {
+    font-style: normal;
+    font-weight: 420;
+    color: var(--tinta-3);
+  }
+
+  .formas-grid {
+    margin-top: var(--sp-xl);
+    display: grid;
+    gap: var(--sp-xl) var(--sp-lg);
+    grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+    border-top: 1.5px solid var(--tinta);
+    padding-top: var(--sp-xl);
+  }
+
+  .forma {
+    display: grid;
+    gap: var(--sp-sm);
+    align-content: start;
+    padding: var(--sp-md);
+    margin: calc(-1 * var(--sp-md));
+    border-radius: var(--radio-tarjeta);
+    transition: background var(--dur-3) var(--ease-out), translate var(--dur-3) var(--ease-out);
+  }
+
+  .forma:hover {
+    background: var(--blanco);
+    translate: 0 -4px;
+  }
+
+  .forma-num {
+    font-size: clamp(2.6rem, 5vw, 4rem);
+    font-weight: 240;
+    line-height: 1;
+    color: var(--lapiz);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .forma-titulo {
+    font-size: var(--t-xl);
+    font-weight: 700;
+    max-width: 14ch;
+  }
+
+  .forma-cuerpo {
+    font-size: var(--t-base);
+    font-weight: 380;
+    color: var(--tinta-2);
+    max-width: 36ch;
+  }
+
+  .formas-cta {
+    margin-top: var(--sp-xl);
+  }
+
+  .aviso {
+    border-top: 0;
+  }
+
+  .aviso .wrap-prosa {
+    display: grid;
+    gap: var(--sp-md);
+    justify-items: start;
+  }
+
+  .aviso-texto {
+    font-size: var(--t-xl);
+    font-weight: 480;
+    line-height: 1.38;
+  }
+</style>

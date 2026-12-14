@@ -1,0 +1,217 @@
+---
+/**
+ * NOTICIAS — el archivo de prensa: entrevistas, columnas y apariciones.
+ *
+ * Tres tramos, por decisión del equipo de JJ (sep 2026):
+ *  1. PRENSA DESTACADA — las que el equipo eligió, en su orden (`destacado`).
+ *  2. DESDE 2020 — el resto con enlace vivo, con filtro por medio.
+ *  3. HEMEROTECA — lo anterior a 2020 y lo que ya no tiene enlace, en lista
+ *     compacta al final: la época IBM no debe competir con el JJ de hoy.
+ *
+ * Filtro por MEDIO en vez de por categoría: las categorías de Squarespace están
+ * vacías en la mayoría de entradas y hay casi cien etiquetas distintas. El medio
+ * sí lo tienen todas y es lo que el visitante reconoce.
+ */
+import { getCollection } from 'astro:content';
+import { t, type Locale } from '@/i18n/designed';
+import { CORTE_RECIENTE, ordenDestacado } from '@/lib/archivo';
+import ArchivoTarjeta from '@/components/ArchivoTarjeta.astro';
+import ArchivoLista from '@/components/ArchivoLista.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const d = t(locale);
+const n = d.noticias;
+
+const todas = (await getCollection('archivo'))
+  .filter((e) => e.data.coleccion === 'Noticias' && e.data.publicado)
+  .sort((a, b) => b.data.fecha.getTime() - a.data.fecha.getTime());
+
+const destacadas = ordenDestacado(todas);
+const util = (e: (typeof todas)[number]) => e.data.enlaceVivo || e.data.tieneCuerpo;
+const recientes = todas.filter((e) => !e.data.destacado && util(e) && e.data.fecha >= CORTE_RECIENTE);
+const hemeroteca = todas.filter((e) => !e.data.destacado && !(util(e) && e.data.fecha >= CORTE_RECIENTE));
+
+/* medios presentes en «desde 2020», ordenados por nº de entradas */
+const conteo = new Map<string, number>();
+for (const e of recientes) {
+  const m = e.data.medio;
+  if (m) conteo.set(m, (conteo.get(m) ?? 0) + 1);
+}
+const medios = [...conteo.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+---
+
+<header class="cab seccion" data-bg="blanco">
+  <div class="wrap">
+    <h1 class="cab-h1" data-split>{n.h1}</h1>
+    <p class="lead cab-intro reveal">{n.intro}</p>
+  </div>
+</header>
+
+<!-- ============ PRENSA DESTACADA — la selección del equipo, en su orden ============ -->
+<section class="destacadas-zona" data-bg="crema">
+  <div class="wrap">
+    <h2 class="kicker zona-kicker reveal">{n.destacadasKicker}</h2>
+    <div class="rejilla" data-reveal-grupo>
+      {destacadas.map((e, i) => <ArchivoTarjeta entrada={e} locale={locale} variante={i === 0 ? 'lead' : 'normal'} />)}
+    </div>
+  </div>
+</section>
+
+<!-- ============ DESDE 2020 — el resto, con filtro por medio ============ -->
+<section class="archivo-zona" data-bg="blanco" data-filtro-zona>
+  <div class="wrap">
+    <h2 class="kicker zona-kicker reveal">{n.recientesKicker}</h2>
+
+    <!-- sin JS los botones no hacen nada, pero todas las fichas están visibles -->
+    <div class="filtros" role="group" aria-label={n.filtroLabel}>
+      <button class="chip is-activo" type="button" data-filtro="">{n.filtroTodos}</button>
+      {medios.map(([m, c]) => (
+        <button class="chip" type="button" data-filtro={m}>{m} <span class="chip-n">{c}</span></button>
+      ))}
+    </div>
+
+    <div class="rejilla" data-reveal-grupo>
+      {recientes.map((e) => <ArchivoTarjeta entrada={e} locale={locale} />)}
+    </div>
+
+    <p class="vacio" data-vacio hidden>{n.vacio}</p>
+  </div>
+</section>
+
+<!-- ============ HEMEROTECA — antes de 2020 y sin enlace, al final ============ -->
+<ArchivoLista
+  entradas={hemeroteca}
+  locale={locale}
+  kicker={n.hemerotecaKicker}
+  nota={n.hemerotecaNota}
+  conEnlaces
+/>
+
+<style>
+  .cab {
+    padding-top: clamp(7.5rem, 14vh, 11rem);
+  }
+
+  .cab-h1 {
+    font-size: var(--t-3xl);
+    font-weight: 740;
+    max-width: 16ch;
+  }
+
+  .cab-intro {
+    margin-top: var(--sp-lg);
+  }
+
+  .destacadas-zona {
+    padding-block: var(--sp-2xl);
+  }
+
+  .archivo-zona {
+    padding-block: var(--sp-2xl) var(--sp-3xl);
+  }
+
+  /* los tramos se nombran con el kicker, pero son encabezados de verdad */
+  .zona-kicker {
+    margin-bottom: var(--sp-lg);
+  }
+
+  .filtros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: var(--sp-xl);
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    padding: 0.45em 0.95em;
+    border: 1.5px solid color-mix(in oklab, var(--tinta) 18%, transparent);
+    border-radius: 999px;
+    background: none;
+    font-size: var(--t-xs);
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+      background var(--dur-1) linear,
+      color var(--dur-1) linear,
+      border-color var(--dur-1) linear;
+  }
+
+  .chip:hover {
+    border-color: var(--tinta);
+  }
+
+  .chip.is-activo {
+    background: var(--tinta);
+    border-color: var(--tinta);
+    color: var(--blanco);
+  }
+
+  .chip-n {
+    font-weight: 480;
+    opacity: 0.6;
+  }
+
+  .rejilla {
+    display: grid;
+    gap: var(--sp-lg);
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 40rem) {
+    .rejilla {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 68rem) {
+    .rejilla {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .vacio {
+    margin-top: var(--sp-xl);
+    color: var(--tinta-2);
+  }
+
+  .vacio[hidden] {
+    display: none;
+  }
+</style>
+
+<script>
+  /* Filtro por medio. Sin dependencias: alterna hidden sobre las fichas. */
+  const iniciar = () => {
+    const zona = document.querySelector<HTMLElement>('[data-filtro-zona]');
+    if (!zona) return;
+    const chips = [...zona.querySelectorAll<HTMLButtonElement>('.chip')];
+    const fichas = [...zona.querySelectorAll<HTMLElement>('.tarjeta-arch')];
+    const vacio = zona.querySelector<HTMLElement>('[data-vacio]');
+    if (!chips.length) return;
+
+    chips.forEach((chip) =>
+      chip.addEventListener('click', () => {
+        const medio = chip.dataset.filtro ?? '';
+        chips.forEach((c) => c.classList.toggle('is-activo', c === chip));
+        let visibles = 0;
+        fichas.forEach((f) => {
+          const suyo = f.querySelector<HTMLElement>('.ta-medio')?.textContent?.trim() ?? '';
+          const ok = !medio || suyo === medio;
+          f.hidden = !ok;
+          if (ok) visibles++;
+        });
+        if (vacio) vacio.hidden = visibles > 0;
+      })
+    );
+  };
+
+  iniciar();
+  document.addEventListener('astro:page-load', iniciar);
+</script>

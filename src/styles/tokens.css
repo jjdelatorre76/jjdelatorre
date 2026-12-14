@@ -1,0 +1,94 @@
+/* ============================================================
+   TOKENS — el trazo del lápiz rojo, sobre blanco
+   Fondo blanco que muta de tono con el scroll (blanco → crema
+   → arena → tinta y vuelta). Una sola familia: Hanken Grotesk.
+   Un solo acento: el lápiz.
+   ============================================================ */
+
+:root {
+  color-scheme: light;
+
+  /* --- Los tonos del lienzo (el scroll los recorre) --- */
+  --blanco: oklch(99.2% 0.0025 95);   /* base: blanco con un grado de calidez */
+  --crema:  oklch(97.3% 0.011 90);
+  --arena:  oklch(95.4% 0.019 80);
+  --tinta-fondo: oklch(22% 0.016 55); /* el momento oscuro */
+
+  /* --- Tinta y papel --- */
+  --papel:       var(--blanco);
+  --papel-alto:  oklch(100% 0 0 / 0.6);   /* vidrio sobre foto */
+  --papel-hondo: oklch(95% 0.012 85);
+  --tinta:       oklch(22.5% 0.016 55);
+  --tinta-2:     oklch(42% 0.018 55);
+  --tinta-3:     oklch(52% 0.02 50);
+  --linea:       oklch(90% 0.008 80);
+
+  /* --- El lápiz (único acento, con avaricia) --- */
+  --lapiz:       oklch(58% 0.205 33);
+  --lapiz-hondo: oklch(48.5% 0.19 33);
+  --lapiz-suave: oklch(94% 0.03 38);
+
+  /* --- Interacción --- */
+  --focus-ring:   var(--lapiz);
+  --selection-bg: var(--lapiz);
+  --selection-fg: var(--blanco);
+
+  /* --- La voz --- */
+  --font: 'Hanken Grotesk', 'Hanken-fallback', 'Helvetica Neue', Arial, sans-serif;
+
+  --t-xs:   0.8125rem;
+  --t-sm:   0.9375rem;
+  --t-base: 1.0625rem;
+  --t-lg:   clamp(1.1875rem, 1.1rem + 0.45vw, 1.4375rem);
+  --t-xl:   clamp(1.5rem, 1.3rem + 1vw, 2.125rem);
+  --t-2xl:  clamp(2.125rem, 1.55rem + 2.8vw, 3.75rem);
+  --t-3xl:  clamp(2.75rem, 1.7rem + 5.2vw, 6.5rem);
+  /* limitado también por svh: 5 líneas + eyebrow + CTAs caben SIEMPRE */
+  --t-masivo: clamp(2.5rem, min(8vw, 11.5svh), 8.2rem);
+  --t-palabra: clamp(3.4rem, 12vw, 12.5rem);    /* la esencia */
+
+  --track-display: -0.025em;
+  --track-masivo: -0.038em;
+
+  /* --- Espacio --- */
+  --sp-2xs: 0.5rem;
+  --sp-xs:  0.75rem;
+  --sp-sm:  1rem;
+  --sp-md:  1.5rem;
+  --sp-lg:  2rem;
+  --sp-xl:  3rem;
+  --sp-2xl: 4rem;
+  --sp-3xl: 6rem;
+  --sp-seccion: clamp(6rem, 5rem + 8vh, 10rem);
+  --gutter: clamp(1.25rem, 4.5vw, 4.5rem);
+
+  /* --- Trazo y radio --- */
+  --radio: 8px;
+  --radio-foto: 14px;
+  --radio-tarjeta: 22px;
+
+  /* --- Movimiento --- */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-inout: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-1: 150ms;
+  --dur-2: 300ms;
+  --dur-3: 500ms;
+  --dur-4: 800ms;
+
+  /* --- Capas --- */
+  --z-fondo: -1;
+  --z-nav: 40;
+  --z-detalle: 45;
+  --z-menu: 50;
+  --z-preloader: 60;
+  --z-cursor: 70;
+}
+
+/* el momento oscuro: contexto de texto invertido */
+.sec--tinta {
+  color: var(--blanco);
+  --tinta-2-ctx: oklch(78% 0.012 80);
+  --tinta-3-ctx: oklch(68% 0.015 75);
+  --linea-ctx: oklch(34% 0.018 55);
+}

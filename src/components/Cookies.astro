@@ -1,0 +1,147 @@
+---
+/**
+ * Aviso de cookies de medición (Google Analytics vía Consent Mode v2).
+ * Rechazar pesa lo mismo que aceptar (RGPD/LSSI). La elección se guarda en
+ * localStorage ('jj-consent' = granted | denied) y se puede cambiar desde el
+ * enlace «Cookies» del pie. El script de cabecera (Base.astro) ya arrancó
+ * con todo DENEGADO; aquí solo se actualiza.
+ */
+import { t, type Locale } from '@/i18n/designed';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const c = t(locale).cookies;
+---
+
+<aside class="cookies" data-cookies data-cerrar={c.cerrar} role="region" aria-label={c.titulo} hidden>
+  <p class="cookies-titulo">{c.titulo}</p>
+  <p class="cookies-texto">{c.texto}</p>
+  <div class="cookies-acciones">
+    <button class="cookies-btn" type="button" data-cookies-no>{c.rechazar}</button>
+    <button class="cookies-btn" type="button" data-cookies-si>{c.aceptar}</button>
+  </div>
+  <p class="visually-hidden" role="status" aria-live="polite" data-cookies-estado></p>
+</aside>
+
+<style>
+  .cookies {
+    position: fixed;
+    z-index: var(--z-detalle);
+    left: max(1rem, env(safe-area-inset-left));
+    right: max(1rem, env(safe-area-inset-right));
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    max-width: 26rem;
+    padding: var(--sp-md);
+    border-radius: var(--radio-tarjeta);
+    background: var(--crema);
+    color: var(--tinta);
+    box-shadow:
+      0 0 0 1px var(--linea),
+      0 24px 60px -24px oklch(23% 0.018 55 / 0.45);
+    display: grid;
+    gap: 0.6rem;
+  }
+
+  .cookies[hidden] {
+    display: none;
+  }
+
+  .cookies-titulo {
+    font-size: var(--t-sm);
+    font-weight: 700;
+  }
+
+  .cookies-texto {
+    font-size: var(--t-sm);
+    line-height: 1.5;
+    color: var(--tinta-2);
+  }
+
+  .cookies-acciones {
+    display: flex;
+    gap: 0.6rem;
+    margin-top: 0.3rem;
+  }
+
+  /* mismas medidas y peso visual: rechazar no se esconde */
+  .cookies-btn {
+    flex: 1;
+    min-height: 2.75rem;
+    padding: 0.5em 1em;
+    border-radius: 999px;
+    border: 1.5px solid var(--tinta);
+    background: none;
+    color: var(--tinta);
+    font: inherit;
+    font-size: var(--t-sm);
+    font-weight: 620;
+    cursor: pointer;
+    transition: background var(--dur-1) linear, color var(--dur-1) linear;
+  }
+
+  .cookies-btn:hover {
+    background: var(--tinta);
+    color: var(--blanco);
+  }
+
+  .cookies-btn:focus-visible {
+    outline: 2px solid var(--lapiz);
+    outline-offset: 3px;
+  }
+</style>
+
+<script>
+  /* Misma clave y mismos campos que el script de cabecera. */
+  const CLAVE = 'jj-consent';
+  type G = (...a: unknown[]) => void;
+  const leer = () => {
+    try {
+      return localStorage.getItem(CLAVE);
+    } catch {
+      return null;
+    }
+  };
+
+  const aplicar = (v: 'granted' | 'denied') => {
+    try {
+      localStorage.setItem(CLAVE, v);
+    } catch {}
+    const gtag = (window as unknown as { gtag?: G }).gtag;
+    gtag?.('consent', 'update', {
+      analytics_storage: v,
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+    });
+  };
+
+  const iniciar = () => {
+    const caja = document.querySelector<HTMLElement>('[data-cookies]');
+    if (!caja || caja.dataset.listo) return;
+    caja.dataset.listo = '1';
+    const estado = caja.querySelector<HTMLElement>('[data-cookies-estado]')!;
+    const cerrar = (v: 'granted' | 'denied') => {
+      aplicar(v);
+      estado.textContent = caja.dataset.cerrar ?? '';
+      caja.hidden = true;
+    };
+    caja.querySelector('[data-cookies-si]')?.addEventListener('click', () => cerrar('granted'));
+    caja.querySelector('[data-cookies-no]')?.addEventListener('click', () => cerrar('denied'));
+    if (!leer()) caja.hidden = false;
+  };
+
+  /* el enlace del pie vuelve a abrir el aviso */
+  document.addEventListener('click', (e) => {
+    if (!(e.target as HTMLElement).closest('[data-cookies-abrir]')) return;
+    const caja = document.querySelector<HTMLElement>('[data-cookies]');
+    if (!caja) return;
+    caja.hidden = false;
+    caja.querySelector<HTMLElement>('[data-cookies-si]')?.focus();
+  });
+
+  iniciar();
+  document.addEventListener('astro:page-load', iniciar);
+</script>

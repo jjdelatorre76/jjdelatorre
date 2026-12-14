@@ -1,0 +1,60 @@
+---
+import { t, type Locale } from '@/i18n/designed';
+import jj from '@/data/jj.json';
+import RavenMark from '@/components/RavenMark.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const d = t(locale);
+const r = d.raven;
+---
+
+<!-- En una web maximalista, la quietud de esta página es el gesto.
+     Sin coreografía, sin fotos, sin paneles: papel, tinta y una puerta. -->
+<article class="raven" data-bg="blanco">
+  <div class="wrap-prosa raven-inner">
+    <div class="raven-logo reveal"><RavenMark alto="clamp(2.2rem, 5vw, 3.4rem)" /></div>
+    <h1 class="raven-h1" data-split>{r.h1}</h1>
+    <p class="raven-p">{r.p1}</p>
+    <p class="raven-p">{r.p2}</p>
+    <a class="accion" href={jj.links.raven} target="_blank" rel="noopener">
+      {r.cta} <span class="flecha" aria-hidden="true">↗</span><span class="visually-hidden"> — {d.a11y.newTab}</span>
+    </a>
+  </div>
+</article>
+
+<style>
+  .raven {
+    min-height: 100svh;
+    display: grid;
+    align-items: center;
+    padding-block: clamp(8rem, 16vh, 12rem) var(--sp-seccion);
+  }
+
+  .raven-inner {
+    display: grid;
+    gap: var(--sp-lg);
+    justify-items: start;
+  }
+
+  .raven-logo {
+    color: var(--tinta);
+    margin-bottom: var(--sp-xs);
+  }
+
+  .raven-h1 {
+    font-size: var(--t-2xl);
+    font-weight: 700;
+    margin-bottom: var(--sp-sm);
+  }
+
+  .raven-p {
+    font-size: var(--t-lg);
+    font-weight: 400;
+    line-height: 1.6;
+    color: var(--tinta-2);
+  }
+</style>

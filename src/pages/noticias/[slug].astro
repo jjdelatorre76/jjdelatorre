@@ -1,0 +1,33 @@
+---
+/* Solo los vídeos DE YOUTUBE tienen página propia (los de CBS o Telemadrid
+   enlazan a su web): el embed es contenido legítimo.
+   La canónica apunta a YouTube — la ficha no aporta cuerpo propio. */
+import { getCollection } from 'astro:content';
+import Base from '@/layouts/Base.astro';
+import { tienePaginaVideo } from '@/lib/archivo';
+import ArchivoVideoView from '@/components/ArchivoVideoView.astro';
+import { ruta } from '@/i18n/designed';
+
+export async function getStaticPaths() {
+  const entradas = await getCollection('archivo');
+  return entradas
+    .filter((e) => tienePaginaVideo(e.data))
+    .map((entrada) => ({ params: { slug: entrada.data.slug }, props: { entrada } }));
+}
+
+const { entrada } = Astro.props;
+const a = entrada.data;
+const titulo = 'es' === 'es' ? a.titulo : a.tituloEn;
+const extracto = ('es' === 'es' ? a.extracto : a.extractoEn) || a.extracto;
+---
+
+<Base
+  locale="es"
+  title={`${titulo} — JJ de la Torre`}
+  description={extracto}
+  path={`/noticias/${a.slug}`}
+  canonicalExterna={a.fuenteExterna}
+  ogImagen={a.imagenDestacada ? ruta(`/img/archivo/${a.imagenDestacada}`) : undefined}
+>
+  <ArchivoVideoView entrada={entrada} locale="es" />
+</Base>

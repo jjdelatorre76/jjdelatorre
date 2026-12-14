@@ -1,0 +1,117 @@
+---
+/**
+ * Un testimonio: cita LITERAL, en el idioma en que llegó (lang en el
+ * blockquote), sin estrellas ni notas. Se traduce solo el contexto (dónde y
+ * cuándo) y la ubicación; el cargo, cuando es un título en inglés, se deja.
+ *
+ * `destacado`: la cita grande que abre el bloque.
+ */
+import { t, type Locale } from '@/i18n/designed';
+import jj from '@/data/jj.json';
+
+interface Props {
+  tm: (typeof jj.testimonios)[number];
+  locale: Locale;
+  destacado?: boolean;
+}
+
+const { tm, locale, destacado = false } = Astro.props;
+const d = t(locale);
+const es = locale === 'es';
+const ctx = (jj.testimoniosContexto as Record<string, { es: string; en: string }>)[tm.contexto][locale];
+const cargo = es ? tm.cargo : ((tm as { cargoEn?: string }).cargoEn ?? tm.cargo);
+/* el cargo va en inglés salvo que tenga versión propia en cada idioma */
+const cargoLang = (tm as { cargoEn?: string }).cargoEn ? undefined : 'en';
+const lugar = es ? (tm as { lugar?: string }).lugar : (tm as { lugarEn?: string }).lugarEn;
+const url = (tm as { url?: string }).url;
+---
+
+<figure class:list={['testimonio reveal', { 'testimonio--destacado': destacado }]}>
+  <blockquote lang="en">
+    <p>{tm.cita}</p>
+  </blockquote>
+  <figcaption>
+    <span class="tm-nombre">{tm.nombre}</span>
+    {cargo && <span class="tm-cargo" lang={cargoLang}>{cargo}</span>}
+    {lugar && <span class="tm-lugar">{lugar}</span>}
+    <span class="tm-contexto">
+      {
+        url ? (
+          <a class="enlace" href={url} target="_blank" rel="noopener">
+            {ctx} <span aria-hidden="true">↗</span>
+            <span class="visually-hidden"> — {d.a11y.newTab}</span>
+          </a>
+        ) : (
+          ctx
+        )
+      }
+    </span>
+  </figcaption>
+</figure>
+
+<style>
+  .testimonio {
+    margin: 0;
+    padding: var(--sp-md) var(--sp-md) var(--sp-md) calc(var(--sp-md) + 0.2rem);
+    border-left: 3px solid var(--lapiz);
+    background: color-mix(in oklab, var(--blanco) 55%, transparent);
+    border-radius: 0 var(--radio-tarjeta) var(--radio-tarjeta) 0;
+    display: grid;
+    grid-template-rows: 1fr auto;
+  }
+
+  blockquote {
+    margin: 0;
+    font-size: var(--t-base);
+    font-weight: 440;
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+
+  blockquote p::before {
+    content: '“';
+  }
+
+  blockquote p::after {
+    content: '”';
+  }
+
+  figcaption {
+    margin-top: var(--sp-sm);
+    display: grid;
+    gap: 0.1rem;
+    font-size: var(--t-xs);
+    color: var(--tinta-3);
+  }
+
+  .tm-nombre {
+    font-size: var(--t-sm);
+    font-weight: 680;
+    color: var(--tinta);
+  }
+
+  .tm-contexto {
+    margin-top: 0.3rem;
+    font-weight: 600;
+    color: var(--tinta-2);
+  }
+
+  /* la que abre: más grande, sin caja, el filete de lápiz manda */
+  .testimonio--destacado {
+    max-width: 56rem;
+    padding: 0 0 0 clamp(1rem, 3vw, 2rem);
+    background: none;
+    border-radius: 0;
+  }
+
+  .testimonio--destacado blockquote {
+    font-size: var(--t-xl);
+    font-weight: 460;
+    line-height: 1.35;
+    letter-spacing: var(--track-display);
+  }
+
+  .testimonio--destacado figcaption {
+    margin-top: var(--sp-md);
+  }
+</style>

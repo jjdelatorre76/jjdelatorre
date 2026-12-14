@@ -1,0 +1,781 @@
+---
+import { getCollection } from 'astro:content';
+import { t, localePath, ruta, type Locale } from '@/i18n/designed';
+import jj from '@/data/jj.json';
+import { loc } from '@/lib/datos';
+import RavenMark from '@/components/RavenMark.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const d = t(locale);
+const h = d.home;
+const lp = (p: string) => localePath(locale, p);
+
+/* los tres artículos más recientes del archivo, para el bloque de Ideas */
+const ideasRecientes = (await getCollection('archivo'))
+  /* cuenta lo que tiene destino: texto propio (página interna) o enlace vivo */
+  .filter((e) => e.data.coleccion === 'Ideas' && e.data.publicado && (e.data.tieneCuerpo || e.data.enlaceVivo))
+  .sort((a, b) => b.data.fecha.getTime() - a.data.fecha.getTime())
+  .slice(0, 3);
+---
+
+<!-- ============ HERO — JJ a sangre, bajo un velo que abre paso al texto ============ -->
+<section class="hero sec--tinta" data-bg="tinta">
+  <!-- el fondo: una sola imagen a sangre; el velo asienta el texto y deja ver a JJ -->
+  <div class="hero-fondo" aria-hidden="true">
+    <img
+      class="hero-foto"
+      src={ruta('/img/hero-fondo-1500.webp')}
+      srcset={`${ruta('/img/hero-fondo-900.webp')} 900w, ${ruta('/img/hero-fondo-1500.webp')} 1480w`}
+      sizes="100vw"
+      alt={d.a11y.fotos.jj}
+      width="1480"
+      height="1333"
+      loading="eager"
+      fetchpriority="high"
+      decoding="async"
+    />
+    <div class="hero-velo"></div>
+  </div>
+
+  <div class="wrap hero-inner">
+    <p class="hero-eyebrow reveal">{h.eyebrow}</p>
+
+    <h1 class="hero-h1" data-split data-split-hero aria-label={h.h1Plain}>
+      {/* el espacio al final de cada línea no se ve (son bloques) pero hace que el
+          texto del H1 sea «Nada de lo que…» y no «Nadade lo que…» para buscadores e IA */}
+      {h.h1Lines.map((linea, i) => <span class:list={['hero-linea', { 'hero-linea--acento': i === h.h1Lines.length - 1 }]}>{i < h.h1Lines.length - 1 ? `${linea} ` : linea}</span>)}
+    </h1>
+
+    <div class="hero-pie">
+      <div class="hero-ctas reveal">
+        <a class="accion-caja" href={lp('/historia')}>{h.ctaPrimary} <span aria-hidden="true">→</span></a>
+        <a class="accion accion-raven" href={lp('/raven')}>
+          <RavenMark alto="0.88em" /> · {h.ctaSecondary} <span class="flecha" aria-hidden="true">→</span>
+        </a>
+      </div>
+      <p class="hero-credencial reveal">{h.credencial}</p>
+    </div>
+  </div>
+
+</section>
+
+<!-- ============ EL PÁRRAFO QUE DESEMBOCA ============ -->
+<section class="sub seccion" data-bg="crema">
+  <div class="wrap-prosa">
+    <p class="sub-texto" data-words>{h.sub}</p>
+  </div>
+</section>
+
+<!-- ============ LA ESENCIA — el momento oscuro ============ -->
+<section class="esencia sec--tinta" data-bg="tinta" data-esencia aria-label={h.esencia.join(' ')}>
+  <div class="esencia-centro">
+    {h.esencia.map((p, i) => (
+      <span class:list={['esencia-palabra', { 'esencia-palabra--final': i === h.esencia.length - 1 }]} data-esencia-palabra>{p}</span>
+    ))}
+  </div>
+  <p class="esencia-apoyo" data-esencia-apoyo>{h.esenciaApoyo}</p>
+</section>
+
+<!-- ============ LA PRUEBA — tarjetas desplegadas que viajan con el scroll ============ -->
+<section class="prueba" data-bg="crema" data-prueba>
+  <div class="prueba-fila-cab">
+    <div class="wrap prueba-cab">
+      <p class="kicker reveal">{h.asientosKicker}</p>
+      <div class="prueba-cab-fila">
+        <h2 class="prueba-titulo" data-split>{h.asientosTitulo}</h2>
+        <span class="prueba-paso" aria-hidden="true"><b data-prueba-paso>01</b> — 04</span>
+      </div>
+      <span class="prueba-progreso" aria-hidden="true"></span>
+      <a class="accion prueba-cta" href={lp('/historia')}>{h.historiaCta} <span class="flecha" aria-hidden="true">→</span></a>
+    </div>
+  </div>
+
+  <div class="prueba-vista">
+    <ul class="prueba-pista" data-pista>
+      {
+        jj.asientos.map((a0) => { const a = loc(a0, locale); return (
+          <li class="tarjeta" data-tarjeta>
+            <figure class="tarjeta-foto">
+              <img
+                src={ruta(`/img/${a.img}-1400.webp`)}
+                srcset={`${ruta(`/img/${a.img}-900.webp`)} 900w, ${ruta(`/img/${a.img}-1400.webp`)} 1400w`}
+                sizes="(min-width: 64rem) 38rem, 86vw"
+                alt={d.a11y.fotos[a.img as keyof typeof d.a11y.fotos] ?? d.a11y.fotoArchivo}
+                loading="lazy"
+                decoding="async"
+                width="1400"
+                height="1050"
+              />
+            </figure>
+            <div class="tarjeta-info">
+              <p class="tarjeta-num" aria-hidden="true">{a.num}</p>
+              <h3 class="tarjeta-rol">{a.rol}</h3>
+              <p class="tarjeta-l1">{a.linea1}</p>
+              <p class="tarjeta-l2">{a.linea2}</p>
+            </div>
+          </li>
+        ); })
+      }
+    </ul>
+  </div>
+</section>
+
+<!-- ============ LA LANDING — cada interior, presente en la portada ============ -->
+<section class="bloque b-libro seccion" data-bg="blanco">
+  <div class="wrap b-libro-grid">
+    <figure class="b-libro-cover reveal">
+      <picture>
+        <source type="image/webp" srcset={ruta('/img/book-cover-800.webp')} />
+        <img src={ruta('/img/book-cover-800.jpg')} alt={d.libro.coverAlt} width="1002" height="1500" loading="lazy" decoding="async" />
+      </picture>
+    </figure>
+    <div class="b-texto" data-reveal-grupo>
+      <p class="kicker reveal">{h.bloques.libro.kicker}</p>
+      <h2 class="b-titulo" data-split>{h.bloques.libro.titulo}</h2>
+      <p class="b-linea reveal">{h.bloques.libro.linea}</p>
+      <a class="accion reveal" href={lp('/libro')}>{h.bloques.libro.cta} <span class="flecha" aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="bloque b-ideas seccion" data-bg="crema">
+  <div class="wrap">
+    <p class="kicker reveal">{h.bloques.ideas.kicker}</p>
+    <h2 class="b-titulo" data-split>{h.bloques.ideas.titulo}</h2>
+    <ol class="indice b-indice" data-reveal-grupo>
+      {
+        /* los tres artículos más recientes, no titulares por escribir */
+        ideasRecientes.map((art, i) => {
+          const propio = art.data.tieneCuerpo;
+          const href = propio ? lp(`/ideas/${art.data.slug}`) : art.data.fuenteExterna;
+          return (
+            <li class="reveal">
+              <a class="fila" href={href} target={propio ? undefined : '_blank'} rel={propio ? undefined : 'noopener'}>
+                <span class="fila-num">{String(i + 1).padStart(2, '0')}</span>
+                <span class="fila-titulo">{locale === 'es' ? art.data.titulo : art.data.tituloEn}</span>
+                <span class="fila-meta">{art.data.medio ?? art.data.fecha.getFullYear()}</span>
+              </a>
+            </li>
+          );
+        })
+      }
+    </ol>
+    <a class="accion reveal" href={lp('/ideas')}>{h.bloques.ideas.cta} <span class="flecha" aria-hidden="true">→</span></a>
+  </div>
+</section>
+
+<section class="bloque b-escenarios sec--tinta seccion" data-bg="tinta">
+  <div class="wrap b-esc-inner" data-reveal-grupo>
+    <p class="kicker reveal">{h.bloques.escenarios.kicker}</p>
+    <h2 class="b-titulo b-titulo--grande" data-split>{h.bloques.escenarios.titulo}</h2>
+    <p class="b-linea reveal">{h.bloques.escenarios.linea}</p>
+    <a class="accion reveal" href={lp('/escenarios')}>{h.bloques.escenarios.cta} <span class="flecha" aria-hidden="true">→</span></a>
+  </div>
+</section>
+
+<section class="bloque b-duo seccion" data-bg="blanco">
+  <div class="wrap b-duo-grid">
+    <a class="b-carta reveal" href={lp('/mentoria')}>
+      <p class="kicker">{h.bloques.mentoria.kicker}</p>
+      <h2 class="b-carta-titulo">{h.bloques.mentoria.titulo}</h2>
+      <span class="accion">{h.bloques.mentoria.cta} <span class="flecha" aria-hidden="true">→</span></span>
+    </a>
+    <a class="b-carta b-carta--foto reveal" href={lp('/soy-jj')}>
+      <img src={ruta('/img/jj-retrato-1000.webp')} alt={d.a11y.fotos.retrato} loading="lazy" decoding="async" />
+      <div class="b-carta-velo"></div>
+      <div class="b-carta-sobre">
+        <p class="kicker">{h.bloques.soy.kicker}</p>
+        <h2 class="b-carta-titulo">{h.bloques.soy.titulo}</h2>
+        <span class="accion">{h.bloques.soy.cta} <span class="flecha" aria-hidden="true">→</span></span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- ============ El cierre — la puerta única ============ -->
+<section class="cierre seccion" data-bg="crema">
+  <div class="wrap-prosa cierre-inner" data-reveal-grupo>
+    <p class="kicker reveal">{h.cierreKicker}</p>
+    <p class="cierre-texto reveal">{h.cierre}</p>
+    <a class="accion accion-raven reveal" href={lp('/raven')}>
+      <RavenMark alto="0.92em" /> · {h.cierreCta} <span class="flecha" aria-hidden="true">→</span>
+    </a>
+  </div>
+</section>
+
+<style>
+  /* --- hero ------------------------------------------------ */
+  .hero {
+    position: relative;
+    min-height: 100svh;
+    display: grid;
+    align-items: center;
+    overflow: clip;
+    padding-block: 5.5rem 2.4rem;
+  }
+
+  .hero-inner {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+  }
+
+  .hero-eyebrow {
+    font-size: var(--t-sm);
+    font-weight: 560;
+    color: var(--tinta-2-ctx);
+    margin-bottom: var(--sp-md);
+  }
+
+  .hero-h1 {
+    font-size: var(--t-masivo);
+    font-weight: 750;
+    line-height: 0.9;
+    letter-spacing: var(--track-masivo);
+    display: grid;
+    justify-items: start;
+  }
+
+  .hero-linea {
+    display: block;
+  }
+
+  .hero-linea--acento {
+    color: var(--lapiz);
+  }
+
+  .hero-pie {
+    margin-top: clamp(1.2rem, 2.6svh, 2.2rem);
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: var(--sp-lg);
+    flex-wrap: wrap;
+  }
+
+  .hero-ctas {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-lg);
+    flex-wrap: wrap;
+  }
+
+  .hero-credencial {
+    font-size: var(--t-xs);
+    /* sobre foto, el gris de credencial se queda corto: un escalón más de luz */
+    color: var(--tinta-2-ctx);
+    max-width: 34ch;
+  }
+
+  /* el fondo a sangre: JJ en su oficina */
+  .hero-fondo {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: clip;
+    pointer-events: none;
+  }
+
+  .hero-foto {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* sesgado a la derecha: JJ no se pierde al recortar en pantallas altas */
+    object-position: 64% 6%;
+  }
+
+  /* el velo, en dos capas. La LATERAL hace el trabajo pesado: asienta la
+     columna de texto a la izquierda y se abre a la derecha para que JJ se
+     vea de verdad. La VERTICAL solo protege el nav arriba y cierra abajo
+     hacia la siguiente sección. */
+  .hero-velo {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(
+        to right,
+        oklch(22% 0.016 55 / 0.88) 0%,
+        oklch(22% 0.016 55 / 0.72) 28%,
+        oklch(22% 0.016 55 / 0.34) 52%,
+        oklch(22% 0.016 55 / 0.12) 72%,
+        oklch(22% 0.016 55 / 0.08) 100%
+      ),
+      linear-gradient(
+        to bottom,
+        oklch(22% 0.016 55 / 0.5) 0%,
+        oklch(22% 0.016 55 / 0.26) 20%,
+        oklch(22% 0.016 55 / 0.22) 52%,
+        oklch(22% 0.016 55 / 0.5) 80%,
+        oklch(22% 0.016 55 / 0.9) 100%
+      );
+  }
+
+  /* móvil: el titular ocupa todo el ancho sobre la sala */
+  @media (max-width: 48rem) {
+    .hero {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-top: 4.6rem;
+    }
+
+    .hero-h1 {
+      /* el titular ocupa el ancho entero del móvil */
+      font-size: clamp(3rem, 18.6vw, 5.6rem);
+    }
+
+    /* aquí el texto cruza todo el ancho: el velo lateral no sirve y JJ pasa a
+       ser atmósfera detrás del titular, así que manda el vertical con cuerpo */
+    .hero-velo {
+      background: linear-gradient(
+        to bottom,
+        oklch(22% 0.016 55 / 0.92) 0%,
+        oklch(22% 0.016 55 / 0.86) 18%,
+        oklch(22% 0.016 55 / 0.79) 46%,
+        oklch(22% 0.016 55 / 0.88) 74%,
+        oklch(22% 0.016 55 / 0.96) 100%
+      );
+    }
+
+    .hero-foto {
+      /* al recortar tanto en vertical, mantener a JJ dentro de cuadro */
+      object-position: 70% 4%;
+    }
+  }
+
+  /* --- sub -------------------------------------------------- */
+  .sub {
+    padding-block: var(--sp-3xl);
+  }
+
+  .sub-texto {
+    font-size: var(--t-xl);
+    font-weight: 480;
+    line-height: 1.42;
+    letter-spacing: -0.012em;
+  }
+
+  /* --- esencia (el momento oscuro) ---------------------------- */
+  .esencia {
+    min-height: 100svh;
+    display: grid;
+    /* columna explícita: el apoyo (max-content) no infla el track */
+    grid-template-columns: 100%;
+    align-content: center;
+    overflow: clip;
+  }
+
+  .esencia-centro {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 0.26em;
+    padding-inline: var(--gutter);
+    font-size: var(--t-palabra);
+    font-weight: 740;
+    line-height: 0.96;
+    letter-spacing: var(--track-masivo);
+  }
+
+  .esencia-palabra {
+    display: inline-block;
+    will-change: transform, opacity;
+  }
+
+  .esencia-palabra--final {
+    color: var(--lapiz);
+  }
+
+  .esencia-apoyo {
+    margin-top: var(--sp-lg);
+    padding-inline: var(--gutter);
+    font-size: var(--t-lg);
+    font-weight: 420;
+    line-height: 1.5;
+    color: var(--tinta-2-ctx);
+    max-width: 52ch;
+  }
+
+  /* --- la prueba: el raíl ---------------------------------------- */
+  .prueba {
+    padding-block: var(--sp-seccion) 0;
+    overflow: clip;
+  }
+
+  .prueba-cab {
+    display: grid;
+    gap: var(--sp-sm);
+    margin-bottom: var(--sp-xl);
+  }
+
+  .prueba-cab-fila {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--sp-lg);
+    flex-wrap: wrap;
+  }
+
+  .prueba-titulo {
+    font-size: var(--t-2xl);
+    font-weight: 700;
+    max-width: 16ch;
+  }
+
+  .prueba-paso {
+    font-size: var(--t-sm);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--tinta-3);
+  }
+
+  .prueba-paso b {
+    color: var(--lapiz-hondo);
+    font-weight: 700;
+  }
+
+  /* el hilo de progreso se dibuja con el viaje */
+  .prueba-progreso {
+    display: block;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--linea);
+    position: relative;
+    overflow: clip;
+  }
+
+  .prueba-progreso::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--lapiz);
+    transform: scaleX(var(--p, 0));
+    transform-origin: left center;
+  }
+
+  .prueba-cta {
+    justify-self: start;
+    margin-top: var(--sp-xs);
+    font-size: var(--t-base);
+  }
+
+  /* por defecto (táctil / sin JS): raíl nativo con snap, info visible */
+  .prueba-vista {
+    padding-bottom: var(--sp-seccion);
+  }
+
+  .prueba-pista {
+    list-style: none;
+    margin: 0;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: min(38rem, 86vw);
+    gap: clamp(1rem, 2vw, 1.8rem);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    padding-inline: max(var(--gutter), (100vw - 90rem) / 2 + var(--gutter));
+    will-change: transform;
+  }
+
+  .prueba-pista::-webkit-scrollbar {
+    display: none;
+  }
+
+  .prueba-pista > * {
+    scroll-snap-align: center;
+  }
+
+  /* con JS y puntero fino: el scroll vertical conduce el viaje.
+     La sección anclada mide EXACTAMENTE 100svh: cabecera compacta
+     arriba, tarjetas centradas en el resto — nada se corta jamás. */
+  .prueba.is-horizontal {
+    height: 100svh;
+    padding-block: 0;
+    display: grid;
+    /* columna explícita: la pista (max-content) no infla el track
+       y la cabecera centra sobre el viewport real */
+    grid-template-columns: 100%;
+    grid-template-rows: auto 1fr;
+  }
+
+  .prueba.is-horizontal .prueba-vista {
+    min-width: 0;
+  }
+
+  .prueba-fila-cab {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .prueba.is-horizontal .prueba-fila-cab {
+    padding-top: 5.6rem; /* hueco de la píldora */
+  }
+
+  .prueba.is-horizontal .prueba-cab {
+    margin-bottom: var(--sp-md);
+  }
+
+  .prueba.is-horizontal .prueba-vista {
+    min-height: 0;
+    display: grid;
+    align-items: center;
+    padding-bottom: var(--sp-lg);
+  }
+
+  .prueba.is-horizontal .prueba-pista {
+    overflow: visible;
+    scroll-snap-type: none;
+    width: max-content;
+    /* el ancho de tarjeta también se limita por la ALTURA disponible:
+       foto 16/9 + info (~14rem) caben en 100svh − cabecera (~17rem) */
+    grid-auto-columns: min(38rem, 86vw, calc((100svh - 34rem) * 1.72));
+  }
+
+  .tarjeta {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    background: var(--blanco);
+    border-radius: var(--radio-tarjeta);
+    overflow: clip;
+    box-shadow:
+      0 0 0 1px oklch(100% 0 0 / 0.65),
+      0 24px 60px -28px oklch(22% 0.016 55 / 0.28);
+  }
+
+  .tarjeta-foto {
+    margin: 0;
+    aspect-ratio: 16 / 9;
+    overflow: clip;
+  }
+
+  .tarjeta-foto img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    will-change: transform;
+  }
+
+  .tarjeta-info {
+    padding: clamp(1.2rem, 1rem + 1vw, 2rem);
+    display: grid;
+    gap: 0.45rem;
+    align-content: start;
+  }
+
+  .tarjeta-num {
+    font-size: var(--t-sm);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--lapiz-hondo);
+  }
+
+  .tarjeta-rol {
+    font-size: var(--t-xl);
+    font-weight: 720;
+    letter-spacing: var(--track-display);
+  }
+
+  .tarjeta-l1 {
+    margin-top: 0.35rem;
+    font-size: var(--t-base);
+    font-weight: 600;
+    max-width: 52ch;
+  }
+
+  .tarjeta-l2 {
+    font-size: var(--t-base);
+    font-weight: 380;
+    color: var(--tinta-2);
+    max-width: 52ch;
+  }
+
+  /* --- los bloques landing ------------------------------------- */
+  .b-titulo {
+    margin-top: var(--sp-sm);
+    font-size: var(--t-2xl);
+    font-weight: 700;
+    max-width: 16ch;
+  }
+
+  .b-titulo--grande {
+    font-size: var(--t-3xl);
+    font-weight: 740;
+    max-width: 12ch;
+  }
+
+  .b-linea {
+    margin-top: var(--sp-md);
+    font-size: var(--t-lg);
+    font-weight: 420;
+    color: var(--tinta-2);
+    max-width: 46ch;
+  }
+
+  .sec--tinta .b-linea {
+    color: var(--tinta-2-ctx);
+  }
+
+  .bloque .accion {
+    margin-top: var(--sp-lg);
+  }
+
+  /* libro: la portada inclinada presenta ----------------------- */
+  .b-libro-grid {
+    display: grid;
+    gap: var(--sp-2xl);
+    align-items: center;
+  }
+
+  @media (min-width: 56rem) {
+    .b-libro-grid {
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: clamp(2rem, 6vw, 7rem);
+    }
+  }
+
+  .b-libro-cover {
+    margin: 0;
+    justify-self: center;
+    width: min(17rem, 60vw);
+    rotate: -3deg;
+    transition: rotate var(--dur-3) var(--ease-out);
+  }
+
+  .b-libro-cover:hover {
+    rotate: 0deg;
+  }
+
+  .b-libro-cover img {
+    width: 100%;
+    height: auto;
+    border-radius: 4px 10px 10px 4px;
+    box-shadow:
+      inset 0 0 0 1px var(--linea),
+      0 32px 70px -28px oklch(22% 0.016 55 / 0.45);
+  }
+
+  .b-texto {
+    display: grid;
+    justify-items: start;
+  }
+
+  /* ideas: tres titulares y la puerta ---------------------------- */
+  .b-indice {
+    margin-top: var(--sp-lg);
+  }
+
+  /* escenarios: el momento oscuro intermedio --------------------- */
+  .b-esc-inner {
+    display: grid;
+    justify-items: start;
+  }
+
+  /* dúo mentoría + soy ------------------------------------------- */
+  .b-duo-grid {
+    display: grid;
+    gap: clamp(1rem, 2vw, 1.8rem);
+  }
+
+  @media (min-width: 56rem) {
+    .b-duo-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .b-carta {
+    position: relative;
+    display: grid;
+    align-content: end;
+    justify-items: start;
+    gap: var(--sp-sm);
+    min-height: clamp(18rem, 40vh, 24rem);
+    padding: clamp(1.5rem, 1.2rem + 1.5vw, 2.5rem);
+    border-radius: var(--radio-tarjeta);
+    background: var(--crema);
+    text-decoration: none;
+    color: inherit;
+    overflow: clip;
+    transition: translate var(--dur-3) var(--ease-out), box-shadow var(--dur-3) var(--ease-out);
+  }
+
+  .b-carta:hover {
+    translate: 0 -4px;
+    box-shadow: 0 28px 60px -28px oklch(22% 0.016 55 / 0.3);
+  }
+
+  .b-carta-titulo {
+    font-size: var(--t-xl);
+    font-weight: 720;
+    max-width: 18ch;
+  }
+
+  .b-carta .accion {
+    margin-top: var(--sp-2xs);
+    font-size: var(--t-base);
+  }
+
+  .b-carta--foto {
+    color: var(--blanco);
+  }
+
+  .b-carta--foto img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 70% 20%;
+    transition: scale 900ms var(--ease-out);
+  }
+
+  .b-carta--foto:hover img {
+    scale: 1.04;
+  }
+
+  .b-carta-velo {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, oklch(22% 0.016 55 / 0.78) 0%, oklch(22% 0.016 55 / 0.16) 55%, transparent 100%);
+  }
+
+  .b-carta-sobre {
+    position: relative;
+    display: grid;
+    justify-items: start;
+    gap: var(--sp-sm);
+  }
+
+  .b-carta--foto .kicker {
+    color: oklch(88% 0.01 80);
+  }
+
+  .b-carta--foto .accion {
+    color: var(--blanco);
+  }
+
+  /* --- cierre ------------------------------------------------ */
+  .cierre-inner {
+    display: grid;
+    gap: var(--sp-md);
+    justify-items: start;
+  }
+
+  .cierre-texto {
+    font-size: var(--t-xl);
+    font-weight: 480;
+    line-height: 1.4;
+  }
+
+  .accion-raven :global(.raven-mark) {
+    translate: 0 0.04em;
+  }
+
+  .hero-ctas .accion-raven {
+    font-size: var(--t-base);
+  }
+</style>

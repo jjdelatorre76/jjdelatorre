@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- jj. — el punto ortográfico es el activo de la marca -->
+  <rect width="64" height="64" rx="14" fill="#f4f1ea" />
+  <g fill="none" stroke="#3a342c" stroke-width="6" stroke-linecap="round">
+    <path d="M22 24 v15 a6.5 6.5 0 0 1 -6.5 6.5 H14" />
+    <path d="M37 24 v15 a6.5 6.5 0 0 1 -6.5 6.5 H29" />
+  </g>
+  <circle cx="22" cy="13.5" r="3.2" fill="#3a342c" />
+  <circle cx="37" cy="13.5" r="3.2" fill="#3a342c" />
+  <circle cx="50" cy="45.5" r="4.6" fill="#d24a23" />
+</svg>

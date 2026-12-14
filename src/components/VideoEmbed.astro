@@ -1,0 +1,140 @@
+---
+/**
+ * Embed de YouTube con carga DIFERIDA de verdad: hasta el clic no se pide nada
+ * a YouTube — ni el iframe ni la miniatura, porque el póster es una imagen
+ * nuestra. Al pulsar carga youtube-nocookie.
+ */
+import { ruta } from '@/i18n/designed';
+
+interface Props {
+  url: string;
+  titulo: string;
+  /** ruta del póster dentro de public/, p. ej. '/img/escenario-1400.webp' */
+  poster?: string;
+  /** variantes del póster por ancho: { 800: '/img/x-800.webp', 1400: '/img/x-1400.webp' } */
+  posterAnchos?: Record<number, string>;
+  etiquetaPlay: string;
+}
+
+const { url, titulo, poster, posterAnchos, etiquetaPlay } = Astro.props;
+const srcset = posterAnchos
+  ? Object.entries(posterAnchos)
+      .map(([w, p]) => `${ruta(p)} ${w}w`)
+      .join(', ')
+  : undefined;
+
+function idYoutube(u: string): string | null {
+  try {
+    const x = new URL(u);
+    if (x.hostname.includes('youtu.be')) return x.pathname.slice(1) || null;
+    return x.searchParams.get('v') ?? x.pathname.split('/').pop() ?? null;
+  } catch {
+    return null;
+  }
+}
+const vid = idYoutube(url);
+---
+
+{
+  vid && (
+    <div class="vembed" data-video={vid} data-titulo={titulo}>
+      <button class="vembed-boton" type="button" data-video-play>
+        {poster && (
+          <img
+            class="vembed-poster"
+            src={ruta(poster)}
+            srcset={srcset}
+            sizes={srcset ? '(min-width: 64rem) 62rem, 100vw' : undefined}
+            alt=""
+            loading="lazy"
+            decoding="async"
+            width="1400"
+            height="788"
+          />
+        )}
+        <span class="vembed-play" aria-hidden="true">▶</span>
+        <span class="visually-hidden">{etiquetaPlay}</span>
+      </button>
+    </div>
+  )
+}
+
+<style>
+  .vembed {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    border-radius: var(--radio-foto);
+    overflow: clip;
+    background: var(--tinta-fondo);
+  }
+
+  .vembed-boton {
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    position: relative;
+  }
+
+  /* el póster se ve casi entero: tiene que reconocerse quién sale (en el reel,
+     JJ en escena); solo se apaga lo justo para que el ▶ destaque */
+  .vembed-poster {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.88;
+    transition: opacity var(--dur-2) var(--ease-out), scale var(--dur-3) var(--ease-out);
+  }
+
+  .vembed-boton:hover .vembed-poster {
+    opacity: 1;
+    scale: 1.02;
+  }
+
+  .vembed-play {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-size: clamp(2.6rem, 6vw, 4rem);
+    color: var(--blanco);
+    text-shadow: 0 6px 30px oklch(22% 0.016 55 / 0.6);
+    transition: scale var(--dur-2) var(--ease-out);
+  }
+
+  .vembed-boton:hover .vembed-play {
+    scale: 1.08;
+  }
+
+  .vembed :global(iframe) {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+  }
+</style>
+
+<script>
+  const iniciar = () => {
+    document.querySelectorAll<HTMLElement>('[data-video]').forEach((caja) => {
+      const boton = caja.querySelector<HTMLButtonElement>('[data-video-play]');
+      if (!boton || caja.dataset.listo === '1') return;
+      caja.dataset.listo = '1';
+      boton.addEventListener('click', () => {
+        const id = caja.dataset.video;
+        if (!id) return;
+        const iframe = document.createElement('iframe');
+        iframe.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
+        iframe.title = caja.dataset.titulo ?? 'YouTube';
+        iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+        iframe.allowFullscreen = true;
+        caja.replaceChildren(iframe);
+      });
+    });
+  };
+  iniciar();
+  document.addEventListener('astro:page-load', iniciar);
+</script>

@@ -1,0 +1,11 @@
+---
+import Base from '@/layouts/Base.astro';
+import RavenView from '@/components/RavenView.astro';
+import { t } from '@/i18n/designed';
+
+const d = t('es');
+---
+
+<Base locale="es" title={d.meta.ravenTitle} description={d.meta.ravenDescription} path="/raven">
+  <RavenView locale="es" />
+</Base>

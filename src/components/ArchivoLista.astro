@@ -1,0 +1,186 @@
+---
+/**
+ * Lista histórica, en formato compacto para que no compita con las fichas.
+ *
+ * - En /ideas: las piezas cuyo enlace original ya no existe. Van SIN enlace:
+ *   mandar a alguien a un 404 es peor que no ofrecerle nada.
+ * - En /noticias (`conEnlaces`): la hemeroteca — lo anterior a 2020 más lo que
+ *   ya no tiene enlace. Donde el enlace sigue vivo, el titular se puede abrir.
+ */
+import { t, localePath, type Locale } from '@/i18n/designed';
+import { tienePaginaVideo } from '@/lib/archivo';
+
+interface Props {
+  entradas: any[];
+  locale: Locale;
+  kicker?: string;
+  nota?: string;
+  conEnlaces?: boolean;
+}
+
+const { entradas, locale, conEnlaces = false } = Astro.props;
+const d = t(locale);
+const es = locale === 'es';
+const kicker = Astro.props.kicker ?? d.archivo.historicoKicker;
+const nota = Astro.props.nota ?? d.archivo.historicoNota;
+
+/* adónde lleva cada titular (o a ningún sitio) */
+const destino = (a: any): { href: string; interna: boolean } | null => {
+  if (!conEnlaces) return null;
+  if (a.tieneCuerpo) return { href: localePath(locale, `/ideas/${a.slug}`), interna: true };
+  if (tienePaginaVideo(a)) return { href: localePath(locale, `/noticias/${a.slug}`), interna: true };
+  if (a.enlaceVivo && a.fuenteExterna) return { href: a.fuenteExterna, interna: false };
+  return null;
+};
+
+/* agrupadas por año, de más reciente a más antiguo */
+const porAnio = new Map<number, any[]>();
+for (const e of entradas) {
+  const y = e.data.fecha.getFullYear();
+  if (!porAnio.has(y)) porAnio.set(y, []);
+  porAnio.get(y)!.push(e);
+}
+const anios = [...porAnio.entries()].sort((a, b) => b[0] - a[0]);
+---
+
+{
+  entradas.length > 0 && (
+    <section class="historico seccion" data-bg="crema">
+      <div class="wrap">
+        <h2 class="kicker reveal">{kicker}</h2>
+        <p class="hist-nota reveal">{nota}</p>
+
+        <div class="hist-anios" data-reveal-grupo>
+          {anios.map(([anio, lista]) => (
+            <div class="hist-anio reveal">
+              <h3 class="hist-num">{anio}</h3>
+              <ul class="hist-lista">
+                {lista.map((e) => {
+                  const titulo = es ? e.data.titulo : e.data.tituloEn;
+                  const dst = destino(e.data);
+                  return (
+                    <li id={e.data.slug}>
+                      {dst ? (
+                        <a
+                          class="hist-titulo hist-enlace"
+                          href={dst.href}
+                          target={dst.interna ? undefined : '_blank'}
+                          rel={dst.interna ? undefined : 'noopener'}
+                        >
+                          {titulo}
+                          <span class="hist-flecha" aria-hidden="true">{dst.interna ? '→' : '↗'}</span>
+                          {!dst.interna && <span class="visually-hidden"> — {d.a11y.newTab}</span>}
+                        </a>
+                      ) : (
+                        <span class="hist-titulo">{titulo}</span>
+                      )}
+                      {e.data.medio && <span class="hist-medio">{e.data.medio}</span>}
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .historico {
+    padding-block: var(--sp-3xl);
+    border-top: 1px solid var(--linea);
+  }
+
+  .hist-nota {
+    margin: var(--sp-sm) 0 var(--sp-xl);
+    font-size: var(--t-sm);
+    color: var(--tinta-2);
+    max-width: 52ch;
+  }
+
+  .hist-anios {
+    display: grid;
+    gap: var(--sp-xl);
+  }
+
+  .hist-anio {
+    display: grid;
+    gap: 0.35rem;
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 48rem) {
+    .hist-anio {
+      grid-template-columns: 6rem 1fr;
+      gap: var(--sp-md);
+      align-items: start;
+    }
+  }
+
+  .hist-num {
+    font-size: var(--t-lg);
+    font-weight: 700;
+    color: var(--lapiz);
+    letter-spacing: var(--track-display);
+  }
+
+  .hist-lista {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .hist-lista li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.5em;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--linea);
+    line-height: 1.35;
+  }
+
+  .hist-titulo {
+    font-size: var(--t-sm);
+    font-weight: 560;
+    text-wrap: pretty;
+  }
+
+  .hist-lista li {
+    scroll-margin-top: 7rem; /* las 301 de Squarespace aterrizan en #slug */
+  }
+
+  .hist-enlace {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: color-mix(in oklab, var(--tinta) 22%, transparent);
+    text-underline-offset: 0.2em;
+    transition: text-decoration-color var(--dur-1) linear;
+  }
+
+  .hist-enlace:hover {
+    text-decoration-color: var(--lapiz);
+  }
+
+  .hist-flecha {
+    display: inline-block; /* fuera del subrayado del enlace */
+    margin-left: 0.3em;
+    font-weight: 400;
+    color: var(--tinta-3);
+  }
+
+  .hist-medio {
+    font-size: var(--t-xs);
+    color: var(--tinta-3);
+    white-space: nowrap;
+  }
+
+  .hist-medio::before {
+    content: '·';
+    margin-right: 0.5em;
+  }
+</style>

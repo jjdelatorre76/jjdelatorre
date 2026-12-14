@@ -1,0 +1,245 @@
+---
+/**
+ * Ficha de una entrada del archivo (Ideas o Noticias).
+ *
+ * Casi todas enlazan DIRECTAMENTE a la fuente en pestaña nueva: el cuerpo que
+ * guardaba Squarespace era el artículo del medio y no se republica. Solo los
+ * vídeos de YouTube tienen página propia, porque ahí el embed sí es contenido
+ * legítimo; los de otras webs (CBS, Telemadrid) enlazan a su página.
+ *
+ * `variante="lead"`: la primera de Prensa destacada. En la rejilla de tres
+ * columnas ocupa la fila entera, con la foto a la izquierda.
+ */
+import { t, ruta, localePath, type Locale } from '@/i18n/designed';
+import { tienePaginaVideo } from '@/lib/archivo';
+
+interface Props {
+  entrada: any;
+  locale: Locale;
+  variante?: 'normal' | 'lead';
+}
+
+const { entrada, locale, variante = 'normal' } = Astro.props;
+const d = t(locale);
+const a = entrada.data;
+
+const es = locale === 'es';
+const titulo = es ? a.titulo : a.tituloEn;
+const extracto = (es ? a.extracto : a.extractoEn) || a.extracto;
+
+/* página interna: texto propio de JJ o vídeo de YouTube; el resto, a la fuente */
+const videoInterno = tienePaginaVideo(a);
+const interna = videoInterno || a.tieneCuerpo;
+const href = a.tieneCuerpo
+  ? localePath(locale, `/ideas/${a.slug}`)
+  : videoInterno
+    ? localePath(locale, `/noticias/${a.slug}`)
+    : a.fuenteExterna;
+
+/* el verbo dice adónde lleva el clic, no qué tipo de pieza es */
+const accion = a.tieneCuerpo
+  ? d.archivo.leerCompleto
+  : videoInterno
+    ? d.archivo.verVideo
+    : a.tipoFuente === 'linkedin'
+      ? `${d.archivo.verEn} LinkedIn`
+      : `${a.tipoFuente === 'video' ? d.archivo.verEn : a.tipoFuente === 'podcast' ? d.archivo.escucharEn : d.archivo.leerEn} ${a.medio ?? ''}`.trim();
+
+const fechaLegible = new Intl.DateTimeFormat(es ? 'es-ES' : 'en-GB', {
+  year: 'numeric',
+  month: 'short',
+}).format(a.fecha);
+---
+
+<article class:list={['tarjeta-arch reveal', { 'tarjeta-arch--lead': variante === 'lead' }]} id={a.slug}>
+  <a
+    class="ta-enlace"
+    href={href}
+    target={interna ? undefined : '_blank'}
+    rel={interna ? undefined : 'noopener'}
+  >
+    {
+      a.imagenDestacada && (
+        <figure class="ta-foto">
+          <img
+            src={ruta(`/img/archivo/${a.imagenDestacada}`)}
+            alt=""
+            loading={variante === 'lead' ? 'eager' : 'lazy'}
+            decoding="async"
+            width="900"
+            height="600"
+          />
+        </figure>
+      )
+    }
+
+    <div class="ta-cuerpo">
+      <p class="ta-meta">
+        {a.medio && <span class="ta-medio">{a.medio}</span>}
+        <span class="ta-fecha">{fechaLegible}</span>
+      </p>
+
+      <h3 class="ta-titulo">{titulo}</h3>
+
+      {extracto && <p class="ta-extracto">{extracto}</p>}
+
+      <p class="ta-accion">
+        <span class="ta-verbo">{accion}</span>
+        <span class="ta-flecha" aria-hidden="true">{interna ? '→' : '↗'}</span>
+        {!interna && <span class="visually-hidden"> — {d.a11y.newTab}</span>}
+      </p>
+    </div>
+  </a>
+</article>
+
+<style>
+  .tarjeta-arch {
+    scroll-margin-top: 7rem; /* el ancla no queda bajo la píldora del nav */
+  }
+
+  .ta-enlace {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    height: 100%;
+    text-decoration: none;
+    color: inherit;
+    border-radius: var(--radio-tarjeta);
+    overflow: clip;
+    background: color-mix(in oklab, var(--blanco) 62%, transparent);
+    box-shadow: 0 0 0 1px var(--linea);
+    transition:
+      translate var(--dur-2) var(--ease-out),
+      box-shadow var(--dur-2) var(--ease-out);
+  }
+
+  .ta-enlace:hover {
+    translate: 0 -4px;
+    box-shadow:
+      0 0 0 1px color-mix(in oklab, var(--tinta) 22%, transparent),
+      0 26px 50px -28px oklch(23% 0.018 55 / 0.4);
+  }
+
+  .ta-foto {
+    margin: 0;
+    aspect-ratio: 3 / 2;
+    overflow: clip;
+    background: var(--crema);
+  }
+
+  .ta-foto img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: scale var(--dur-3) var(--ease-out);
+  }
+
+  .ta-enlace:hover .ta-foto img {
+    scale: 1.03;
+  }
+
+  .ta-cuerpo {
+    display: grid;
+    align-content: start;
+    gap: 0.55rem;
+    padding: var(--sp-md);
+  }
+
+  .ta-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.5em;
+    font-size: var(--t-xs);
+    color: var(--tinta-3);
+  }
+
+  .ta-medio {
+    font-weight: 650;
+    color: var(--lapiz-hondo, var(--lapiz));
+  }
+
+  .ta-fecha::before {
+    content: '·';
+    margin-right: 0.5em;
+  }
+
+  .ta-titulo {
+    font-size: var(--t-md, 1.15rem);
+    font-weight: 680;
+    line-height: 1.22;
+    letter-spacing: var(--track-display);
+    text-wrap: balance;
+  }
+
+  .ta-extracto {
+    font-size: var(--t-sm);
+    line-height: 1.5;
+    color: var(--tinta-2);
+  }
+
+  .ta-accion {
+    margin-top: 0.25rem;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.45em;
+    font-size: var(--t-xs);
+    font-weight: 620;
+  }
+
+  .ta-flecha {
+    transition: translate var(--dur-2) var(--ease-out);
+  }
+
+  .ta-enlace:hover .ta-flecha {
+    translate: 3px -1px;
+  }
+
+  /* --- lead: la primera destacada ocupa la fila, foto a la izquierda ---
+     Solo con tres columnas: con dos, diez fichas ya cuadran (5 × 2). */
+  @media (min-width: 68rem) {
+    .tarjeta-arch--lead {
+      grid-column: 1 / -1;
+    }
+
+    .tarjeta-arch--lead .ta-enlace {
+      grid-template-rows: none;
+      grid-template-columns: 1.15fr 1fr;
+    }
+
+    .tarjeta-arch--lead .ta-foto {
+      aspect-ratio: auto;
+      min-height: 100%;
+    }
+
+    .tarjeta-arch--lead .ta-cuerpo {
+      align-content: center;
+      gap: 0.8rem;
+      padding: clamp(1.6rem, 3vw, 3rem);
+    }
+
+    .tarjeta-arch--lead .ta-titulo {
+      font-size: var(--t-xl);
+      line-height: 1.12;
+      max-width: 26ch;
+    }
+
+    .tarjeta-arch--lead .ta-extracto {
+      font-size: var(--t-base);
+      max-width: 48ch;
+    }
+  }
+
+  /* sobre el momento oscuro */
+  :global(.sec--tinta) .ta-enlace {
+    background: color-mix(in oklab, var(--blanco) 7%, transparent);
+    box-shadow: 0 0 0 1px var(--linea-ctx);
+  }
+
+  :global(.sec--tinta) .ta-meta {
+    color: var(--tinta-3-ctx);
+  }
+
+  :global(.sec--tinta) .ta-extracto {
+    color: var(--tinta-2-ctx);
+  }
+</style>

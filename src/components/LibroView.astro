@@ -1,0 +1,234 @@
+---
+import { t, localePath, ruta, type Locale } from '@/i18n/designed';
+import jj from '@/data/jj.json';
+import { loc } from '@/lib/datos';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const d = t(locale);
+const l = d.libro;
+const capituloMail = `mailto:${jj.links.email}?subject=${encodeURIComponent(l.capituloMailSubject)}`;
+---
+
+<header class="cab seccion" data-bg="blanco">
+  <div class="wrap cab-grid">
+    <div class="cab-texto">
+      <p class="kicker reveal">{l.eyebrow}</p>
+      <h1 class="cab-h1" data-split>{l.h1}</h1>
+      <p class="lead reveal">{l.intro1}</p>
+      <p class="cab-intro2 reveal">{l.intro2}</p>
+      <div class="cab-ctas reveal">
+        <a class="accion-caja" href={jj.links.amazon} target="_blank" rel="noopener">
+          {l.ctaAmazon}<span class="visually-hidden"> — {d.a11y.newTab}</span>
+        </a>
+        <a class="accion" href={capituloMail}>{l.ctaCapitulo} <span class="flecha" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+
+    <figure class="cab-libro reveal" aria-hidden="false">
+      <picture>
+        <source type="image/webp" srcset={ruta('/img/book-cover-800.webp')} />
+        <img src={ruta('/img/book-cover-800.jpg')} alt={l.coverAlt} width="1002" height="1500" loading="eager" decoding="async" />
+      </picture>
+    </figure>
+  </div>
+</header>
+
+<!-- ============ EL RECORRIDO — seis capítulos, lista kinética ============ -->
+<section class="recorrido seccion" data-bg="crema">
+  <div class="wrap">
+    <h2 class="kicker reveal">{l.recorridoKicker}</h2>
+    <ol class="indice" data-reveal-grupo>
+      {
+        jj.capitulos.map((c0) => { const c = loc(c0, locale); return (
+          <li class="reveal">
+            <div class="fila fila--cap">
+              <span class="fila-num">{c.num}</span>
+              <div>
+                <h3 class="fila-titulo">{c.titulo}.</h3>
+                <p class="cap-cuerpo">{c.cuerpo}</p>
+              </div>
+            </div>
+          </li>
+        ); })
+      }
+    </ol>
+    <p class="prueba reveal">{l.pruebaSocial}</p>
+  </div>
+</section>
+
+<!-- ============ LO QUE VIENE — la siembra, sin anunciar nada ============ -->
+<section class="siembra seccion sec--tinta" data-bg="tinta">
+  <div class="wrap-prosa" data-reveal-grupo>
+    <h2 class="kicker reveal">{l.cierreKicker}</h2>
+    <p class="siembra-texto reveal">{l.cierre}</p>
+    <a class="accion reveal" href="#news-libro" data-news-ancla>{l.cierreCta} <span class="flecha" aria-hidden="true">↓</span></a>
+
+    <form
+      class="news-form reveal"
+      id="news-libro"
+      data-newsletter
+      novalidate
+      data-ok={d.ideas.newsOk}
+      data-error={d.ideas.newsError}
+      data-error-send={d.escenarios.errorSend}
+      data-subject={d.ideas.newsSubject}
+    >
+      <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="honey" aria-hidden="true" />
+      <div class="campo" data-campo>
+        <label for="libro-email">{d.ideas.newsLegend}</label>
+        <div class="news-fila">
+          <input id="libro-email" type="email" name="email" placeholder={d.ideas.newsPlaceholder} autocomplete="email" required />
+          <button class="accion-caja" type="submit">{d.ideas.newsCta}</button>
+        </div>
+      </div>
+      <p class="news-msg" data-msg aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+<style>
+  .cab {
+    padding-top: clamp(7rem, 14vh, 11rem);
+  }
+
+  .cab-grid {
+    display: grid;
+    gap: var(--sp-2xl);
+    align-items: center;
+  }
+
+  @media (min-width: 56rem) {
+    .cab-grid {
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: clamp(2rem, 6vw, 7rem);
+    }
+  }
+
+  .cab-texto {
+    display: grid;
+    gap: var(--sp-md);
+    justify-items: start;
+  }
+
+  .cab-h1 {
+    font-size: var(--t-3xl);
+    font-weight: 760;
+    line-height: 0.98;
+  }
+
+  .cab-intro2 {
+    color: var(--tinta-2);
+    max-width: 58ch;
+  }
+
+  .cab-ctas {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-lg);
+    flex-wrap: wrap;
+    margin-top: var(--sp-xs);
+  }
+
+  .cab-libro {
+    margin: 0;
+    justify-self: center;
+    width: min(22rem, 70vw);
+    rotate: 2deg;
+    transition: rotate var(--dur-3) var(--ease-out);
+  }
+
+  .cab-libro:hover {
+    rotate: 0deg;
+  }
+
+  .cab-libro img {
+    width: 100%;
+    height: auto;
+    border-radius: 4px 10px 10px 4px;
+    box-shadow:
+      inset 0 0 0 1px var(--linea),
+      0 36px 80px -32px oklch(23% 0.018 55 / 0.5);
+  }
+
+  /* --- recorrido ---------------------------------------------- */
+  .recorrido .kicker {
+    margin-bottom: var(--sp-md);
+  }
+
+  .fila--cap {
+    grid-template-columns: 3.2rem 1fr;
+  }
+
+  .cap-cuerpo {
+    margin-top: 0.4rem;
+    font-size: var(--t-sm);
+    font-weight: 380;
+    color: var(--tinta-2);
+    max-width: 56ch;
+  }
+
+  .prueba {
+    margin-top: var(--sp-xl);
+    font-size: var(--t-sm);
+    color: var(--tinta-3);
+    max-width: 60ch;
+  }
+
+  /* --- siembra ------------------------------------------------ */
+  .siembra {
+    border-top: 0;
+  }
+
+  .siembra .wrap-prosa {
+    display: grid;
+    gap: var(--sp-md);
+    justify-items: start;
+  }
+
+  .siembra-texto {
+    font-size: var(--t-xl);
+    font-weight: 460;
+    line-height: 1.4;
+  }
+
+  .news-msg[data-state='ok'] {
+    color: var(--blanco);
+  }
+
+  .news-form {
+    width: 100%;
+    max-width: 30rem;
+  }
+
+  .news-fila {
+    display: flex;
+    gap: var(--sp-sm);
+    align-items: end;
+    flex-wrap: wrap;
+  }
+
+  .news-fila input {
+    flex: 1;
+    min-width: 13rem;
+  }
+
+  .honey {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+  }
+
+  .news-msg {
+    font-size: var(--t-sm);
+    min-height: 1.3em;
+  }
+
+  .news-msg[data-state='error'] {
+    color: var(--lapiz-hondo);
+  }
+</style>

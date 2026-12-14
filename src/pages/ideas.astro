@@ -1,0 +1,13 @@
+---
+import Base from '@/layouts/Base.astro';
+import IdeasView from '@/components/IdeasView.astro';
+import { t } from '@/i18n/designed';
+import { schemaIdeas } from '@/lib/schema-paginas';
+
+const d = t('es');
+const ld = await schemaIdeas(Astro.site!, 'es');
+---
+
+<Base locale="es" title={d.meta.ideasTitle} description={d.meta.ideasDescription} path="/ideas" tipoPagina="CollectionPage" paginaExtra={ld.pagina} schema={ld.nodos}>
+  <IdeasView locale="es" />
+</Base>
